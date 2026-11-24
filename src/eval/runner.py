@@ -9,7 +9,7 @@ from pathlib import Path
 import numpy as np
 import torch
 
-from src.config import ensure_dir
+from src.config import ensure_dir, get_device
 from src.models.dataset import (Standardizer, block_sequences_indexed, build_sequences,
                                 load_labeled, to_matrix)
 from src.models.tcn_ae import TCNAutoencoder, reconstruction_error
@@ -22,7 +22,7 @@ def load_model(cfg: dict):
     m = cfg["model"]
     model = TCNAutoencoder(len(columns), m["residual_filters"], m["latent_dim"],
                            m["kernel_size"], tuple(m["dilations"]), m["dropout"])
-    dev = "cuda" if torch.cuda.is_available() else "cpu"
+    dev = get_device(cfg)
     model.load_state_dict(torch.load(md / "tcn_ae.pt", map_location=dev, weights_only=True))
     model.to(dev).eval()
     return model, scaler, columns

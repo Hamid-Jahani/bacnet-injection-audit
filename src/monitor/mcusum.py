@@ -55,25 +55,36 @@ class MCUSUM:
         return {"Y": Y, "alarm": alarms, "first_alarm": first, "H": H, "n_alarms": int(alarms.sum())}
 
     def calibrate_h(self, E_calib_ordered: np.ndarray, target_arl0: float,
-                    n_iter: int = 30) -> float:
-        """Binary-search H so the empirical in-control ARL (len / #alarms) on the
-        time-ordered calibration stream ~ target_arl0. Preserves autocorrelation."""
+                    n_iter: int = 60) -> float:
+        """Set H to the SMALLEST threshold whose alarm count on the time-ordered
+        calibration stream is at most floor(L / target_arl0).
+
+        When L < target_arl0 the allowance is zero alarms, and the answer has a closed
+        form: H = max_n Y_n of the un-thresholded chart. Proof: alarms are strict
+        (Y_n > H), so for H >= max Y no alarm fires, no reset happens, and the run is
+        identical to the un-thresholded one; for any H < max Y the first exceedance
+        alarms. Otherwise a bisection on the (monotone in H) alarm count is used and the
+        UPPER bracket is returned, so the allowance is never exceeded."""
         L = len(E_calib_ordered)
+        allowed = int(np.floor(L / target_arl0))
+        Y = self.run(E_calib_ordered, H=None, reset=False)["Y"]
+        if allowed == 0:
+            self.H = float(Y.max())
+            self.calibration_info = {"rule": "zero-alarm (L < ARL0)", "L": L,
+                                     "allowed_alarms": 0, "H": self.H}
+            return self.H
 
-        def arl(H: float) -> float:
-            a = self.run(E_calib_ordered, H, reset=True)["n_alarms"]
-            return L / a if a > 0 else float("inf")
+        def n_alarms(H: float) -> int:
+            return self.run(E_calib_ordered, H, reset=True)["n_alarms"]
 
-        lo, hi = 0.0, 1.0
-        for _ in range(40):
-            if arl(hi) >= target_arl0:
-                break
-            hi *= 1.5
+        lo, hi = 0.0, float(Y.max())
         for _ in range(n_iter):
             mid = 0.5 * (lo + hi)
-            if arl(mid) < target_arl0:
+            if n_alarms(mid) > allowed:
                 lo = mid
             else:
                 hi = mid
-        self.H = 0.5 * (lo + hi)
+        self.H = hi
+        self.calibration_info = {"rule": "bisection", "L": L, "allowed_alarms": allowed,
+                                 "H": self.H, "realised_alarms": n_alarms(hi)}
         return self.H

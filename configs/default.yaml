@@ -5,17 +5,26 @@
 seed: 42
 
 paths:
-  # Dataset re-extracted from the published archive (Kaggle) into a clean path: the
-  # original raw_dir carried a leading zero-width char in a parent folder name, which
-  # is why src/config.py:resolve_pcap keeps a glob fallback. Not needed at this path.
-  raw_dir: "D:/TCN and SHAP/BACnet dataset"
-  interim_dir: "D:/TCN and SHAP/data/interim"     # per-packet parquet
-  processed_dir: "D:/TCN and SHAP/data/processed"  # windowed features + labels
-  # Points at the committed model/scaler/split so re-runs reuse the trained TCN-AE
-  # behind the published tables instead of silently retraining into an empty dir.
-  results_dir: "H:/Anomaly paper/results"
-  tshark: "C:/Program Files/Wireshark/tshark.exe"
-  editcap: "C:/Program Files/Wireshark/editcap.exe"
+  # Relative paths are resolved against the repository root (src/config.py). Override
+  # the data location with the environment variable BACNET_DATA_DIR (it replaces the
+  # leading "data" of raw/interim/processed) and the results location with
+  # BACNET_RESULTS_DIR. Raw pcaps: the six files of the public BACnet attack dataset
+  # (Moosavi et al., Data in Brief 2024), checksums in data/SHA256SUMS.
+  raw_dir: "data/raw"
+  interim_dir: "data/interim"       # per-packet parquet
+  processed_dir: "data/processed"   # windowed features + labels
+  results_dir: "results"
+  # Wireshark tools: resolved on PATH, then at the default Windows install location.
+  tshark: "tshark"
+  editcap: "editcap"
+
+# Torch device. "cpu" is the canonical, bit-reproducible setting used for every number
+# in the paper; override with BACNET_DEVICE=cuda for speed (results then differ in the
+# last digits).
+device: cpu
+
+# Seeds used by every multi-seed experiment (stated once, here).
+seeds: [42, 1, 2, 3, 4, 5, 6, 7, 8, 9]
 
 bacnet:
   udp_port: 47808
@@ -146,11 +155,13 @@ model:           # TCN autoencoder (base paper sec 4.2)
   val_fraction: 0.1
 
 mcusum:
-  # H is set by a deterministic binary search on the ordered held-out calibration
-  # stream to the largest threshold giving ~ (length/arl0_target) alarms; since the
-  # calibration block is shorter than arl0_target, this resolves to a zero-false-alarm
-  # threshold on that block (reported honestly in the paper).
-  arl0_target: 1000      # target windows-between-false-alarms (capped by calib length)
+  # H is the SMALLEST threshold whose alarm count on the time-ordered held-out
+  # calibration stream does not exceed floor(L / arl0_target). With L = 71 calibration
+  # vectors < arl0_target this is the zero-alarm rule: H = max of the chart statistic
+  # over the calibration stream (src/monitor/mcusum.py:calibrate_h). An ARL0 of 1000
+  # cannot be certified from 71 vectors; the paper reports the realised false-alarm
+  # rate on the disjoint test block instead.
+  arl0_target: 1000
   k: 0.5                 # MCUSUM allowance (Mahalanobis units)
 
 shap:

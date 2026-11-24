@@ -16,6 +16,7 @@ subset semantics we want for fast iteration.
 from __future__ import annotations
 
 import argparse
+import json
 import subprocess
 from pathlib import Path
 
@@ -127,12 +128,20 @@ def main() -> None:
     pkt_out = interim / f"{stem}.packets.parquet"
     val_out = interim / f"{stem}.values.parquet"
 
-    if pkt_out.exists() and val_out.exists() and not args.force:
-        print(f"{stem}: cached ({pkt_out.name}, {val_out.name}) - skip extraction (use --force to redo)")
+    # The cache key includes the packet cap: a subset extraction can never satisfy a
+    # full (uncapped) request. A cache without the sidecar has unknown provenance.
+    meta_out = interim / f"{stem}.extract_meta.json"
+    cached_cap = json.load(open(meta_out)).get("max_packets", "unknown") if meta_out.exists() else "unknown"
+    if (pkt_out.exists() and val_out.exists() and not args.force and cached_cap != "unknown"
+            and (cached_cap is None or cached_cap == args.max_packets)):
+        print(f"{stem}: cached (max_packets={cached_cap}) - skip extraction (use --force to redo)")
         return
     pcap = resolve_pcap(args.file, cfg["paths"]["raw_dir"])
     pdf = extract_packets(pcap, pkt_out, tshark, args.max_packets)
     vdf = extract_values(pcap, val_out, tshark, args.max_packets)
+    json.dump({"max_packets": args.max_packets, "pcap": pcap.name,
+               "pcap_bytes": pcap.stat().st_size, "packets": pdf.height, "values": vdf.height},
+              open(meta_out, "w"))
     print(f"{stem}: packets={pdf.height:,} -> {pkt_out.name} | values={vdf.height:,} -> {val_out.name}")
 
 

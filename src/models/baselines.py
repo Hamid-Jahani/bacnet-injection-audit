@@ -12,6 +12,8 @@ from sklearn.decomposition import PCA
 from sklearn.ensemble import IsolationForest
 from sklearn.svm import OneClassSVM
 
+from src.config import get_device
+
 
 class PCADetector:
     def __init__(self, n_components: float = 0.95):
@@ -50,6 +52,11 @@ class OCSVMDetector:
 class _MLPAE(nn.Module):
     def __init__(self, d: int, h: int = 64, latent: int = 16):
         super().__init__()
+        # bottleneck rule (src/models/train.py:latent_for): for low-dimensional inputs a
+        # 64-unit hidden layer and a 16-D latent would exceed the input width and let
+        # the AE learn the identity; shrink both. d > 16 keeps the published sizes.
+        if d <= latent:
+            latent, h = max(2, d // 2), 4 * d
         self.enc = nn.Sequential(nn.Linear(d, h), nn.ReLU(), nn.Linear(h, latent), nn.ReLU())
         self.dec = nn.Sequential(nn.Linear(latent, h), nn.ReLU(), nn.Linear(h, d))
 
@@ -60,7 +67,7 @@ class _MLPAE(nn.Module):
 class DenseAEDetector:
     def __init__(self, epochs: int = 60, lr: float = 1e-3, seed: int = 42):
         self.epochs, self.lr, self.seed = epochs, lr, seed
-        self.dev = "cuda" if torch.cuda.is_available() else "cpu"
+        self.dev = get_device()
 
     def fit(self, Xn: np.ndarray):
         torch.manual_seed(self.seed)

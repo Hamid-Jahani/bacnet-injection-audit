@@ -79,6 +79,17 @@ class TCNAutoencoder(nn.Module):
         return self.out(self.decoder(h))
 
 
+def receptive_field(kernel: int = 3, dilations: tuple[int, ...] = (1, 2, 4),
+                    convs_per_block: int = 2, include_decoder: bool = True) -> int:
+    """Receptive field (in windows) of the causal stack. Each residual block applies
+    `convs_per_block` dilated causal convolutions; 1x1 convolutions add nothing. With
+    k = 3 and dilations (1, 2, 4) the encoder sees 1 + 2*2*(1+2+4) = 29 windows and the
+    full encoder-decoder 57, both longer than the T = 16 input: the last-step
+    reconstruction depends on every input window (the remainder is causal zero padding)."""
+    enc = convs_per_block * (kernel - 1) * sum(dilations)
+    return 1 + enc * (2 if include_decoder else 1)
+
+
 def reconstruction_error(model: nn.Module, seqs: torch.Tensor, device: str | None = None,
                          batch: int = 256) -> torch.Tensor:
     """Per-feature squared error at the LAST timestep of each sequence -> (N, d)."""
