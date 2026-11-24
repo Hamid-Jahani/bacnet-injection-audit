@@ -1,0 +1,36 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+*.egg-info/
+.pytest_cache/
+
+# Committed (small, reproducibility-critical): data/processed (features+labels),
+# results/ (model, scaler, error cache, metrics json, figures).
+# NOT committed: 3.9 GB raw pcaps, and the large per-packet interim parquet
+# (regenerable; kept on disk and reused via idempotent extraction -> no rerun).
+*.pcap
+data/interim/
+
+# Source documents (inputs; persist on disk, not committed)
+*.pdf
+*.docx
+
+# Raw dataset (referenced in place, not committed)
+/​BacNet/
+
+# Paper build
+paper/*.aux
+paper/*.log
+paper/*.out
+paper/*.bbl
+paper/*.blg
+paper/*.fls
+paper/*.fdb_latexmk
+paper/*.synctex.gz
+paper/sn-template/
+
+# OS
+Thumbs.db
+.DS_Store
+paper/*.spl

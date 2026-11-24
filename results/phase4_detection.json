@@ -1,0 +1,44 @@
+{
+  "H": 257.9504,
+  "arl0_target": 1000,
+  "held_out_benign_fpr": 0.0,
+  "n_test_windows": 69,
+  "captures": [
+    {
+      "stem": "Falsifying-in-chiller",
+      "n_windows": 2225,
+      "n_attack": 2225,
+      "n_normal": 0,
+      "tpr": 1.0,
+      "fpr": null,
+      "detected": true,
+      "latency_windows": 0,
+      "latency_s": 0,
+      "alarms": 2225
+    },
+    {
+      "stem": "Modifying-in-chiller",
+      "n_windows": 2928,
+      "n_attack": 2928,
+      "n_normal": 0,
+      "tpr": 1.0,
+      "fpr": null,
+      "detected": true,
+      "latency_windows": 0,
+      "latency_s": 0,
+      "alarms": 2928
+    },
+    {
+      "stem": "CCA-plaintext",
+      "n_windows": 2749,
+      "n_attack": 1174,
+      "n_normal": 1575,
+      "tpr": 1.0,
+      "fpr": 1.0,
+      "detected": true,
+      "latency_windows": 0,
+      "latency_s": 0,
+      "alarms": 2749
+    }
+  ]
+}

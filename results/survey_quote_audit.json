@@ -1,0 +1,1526 @@
+[
+ {
+  "i": 0,
+  "retrieved": "full_text",
+  "source_used": "https://arxiv.org/html/2607.20686v1",
+  "quotes": [
+   {
+    "item": "C1",
+    "status": "verbatim_found"
+   },
+   {
+    "item": "C2",
+    "status": "verbatim_found"
+   },
+   {
+    "item": "C3",
+    "status": "verbatim_found"
+   },
+   {
+    "item": "C4",
+    "status": "verbatim_found"
+   },
+   {
+    "item": "C6",
+    "status": "verbatim_found"
+   },
+   {
+    "item": "C8",
+    "status": "verbatim_found"
+   },
+   {
+    "item": "C9",
+    "status": "verbatim_found"
+   },
+   {
+    "item": "C10",
+    "status": "verbatim_found"
+   }
+  ],
+  "verdict": "all_quotes_check_out"
+ },
+ {
+  "i": 1,
+  "retrieved": "full_text",
+  "source_used": "https://www.techscience.com/cmc/v88n2/67614/html",
+  "quotes": [
+   {
+    "item": "C1",
+    "status": "verbatim_found"
+   },
+   {
+    "item": "C2",
+    "status": "verbatim_found"
+   },
+   {
+    "item": "C3",
+    "status": "verbatim_found"
+   },
+   {
+    "item": "C4",
+    "status": "verbatim_found"
+   },
+   {
+    "item": "C5",
+    "status": "verbatim_found"
+   },
+   {
+    "item": "C7",
+    "status": "verbatim_found"
+   },
+   {
+    "item": "C8",
+    "status": "verbatim_found"
+   },
+   {
+    "item": "C9",
+    "status": "verbatim_found"
+   },
+   {
+    "item": "C10",
+    "status": "verbatim_found"
+   }
+  ],
+  "verdict": "all_quotes_check_out"
+ },
+ {
+  "i": 2,
+  "retrieved": "full_text",
+  "source_used": "https://www.jucs.org/jucs_22_9/machine_learning_methods_for/jucs_22_09_1203_1224_tonejc.pdf",
+  "quotes": [
+   {
+    "item": "C1",
+    "status": "verbatim_found"
+   },
+   {
+    "item": "C3",
+    "status": "verbatim_found"
+   },
+   {
+    "item": "C4",
+    "status": "verbatim_found"
+   },
+   {
+    "item": "C5",
+    "status": "verbatim_found"
+   },
+   {
+    "item": "C6",
+    "status": "verbatim_found"
+   },
+   {
+    "item": "C7",
+    "status": "verbatim_found"
+   },
+   {
+    "item": "C8",
+    "status": "verbatim_found"
+   },
+   {
+    "item": "C9",
+    "status": "verbatim_found"
+   }
+  ],
+  "verdict": "all_quotes_check_out"
+ },
+ {
+  "i": 3,
+  "retrieved": "full_text",
+  "source_used": "https://ro.ecu.edu.au/cgi/viewcontent.cgi?article=1180&context=ism",
+  "quotes": [
+   {
+    "item": "C1",
+    "status": "verbatim_found"
+   },
+   {
+    "item": "C2",
+    "status": "verbatim_found"
+   },
+   {
+    "item": "C3",
+    "status": "verbatim_found"
+   },
+   {
+    "item": "C4",
+    "status": "verbatim_found"
+   },
+   {
+    "item": "C5",
+    "status": "verbatim_found"
+   },
+   {
+    "item": "C6",
+    "status": "verbatim_found"
+   },
+   {
+    "item": "C7",
+    "status": "verbatim_found"
+   },
+   {
+    "item": "C8",
+    "status": "verbatim_found"
+   },
+   {
+    "item": "C9",
+    "status": "verbatim_found"
+   }
+  ],
+  "verdict": "all_quotes_check_out"
+ },
+ {
+  "i": 4,
+  "retrieved": "full_text",
+  "source_used": "https://daniel-rs.github.io/files/publications/critis2018_paper.pdf",
+  "quotes": [
+   {
+    "item": "C1",
+    "status": "verbatim_found"
+   },
+   {
+    "item": "C2",
+    "status": "verbatim_found"
+   },
+   {
+    "item": "C3",
+    "status": "verbatim_found"
+   },
+   {
+    "item": "C4",
+    "status": "verbatim_found"
+   },
+   {
+    "item": "C5",
+    "status": "verbatim_found"
+   },
+   {
+    "item": "C6",
+    "status": "verbatim_found"
+   },
+   {
+    "item": "C7",
+    "status": "verbatim_found"
+   },
+   {
+    "item": "C8",
+    "status": "verbatim_found"
+   },
+   {
+    "item": "C9",
+    "status": "verbatim_found"
+   }
+  ],
+  "verdict": "all_quotes_check_out"
+ },
+ {
+  "i": 5,
+  "retrieved": "full_text",
+  "source_used": "https://daniel-rs.github.io/files/publications/dimva2019_paper.pdf",
+  "quotes": [
+   {
+    "item": "C1",
+    "status": "verbatim_found"
+   },
+   {
+    "item": "C2",
+    "status": "verbatim_found"
+   },
+   {
+    "item": "C3",
+    "status": "verbatim_found"
+   },
+   {
+    "item": "C4",
+    "status": "verbatim_found"
+   },
+   {
+    "item": "C5",
+    "status": "verbatim_found"
+   },
+   {
+    "item": "C7",
+    "status": "found_with_minor_diff"
+   },
+   {
+    "item": "C8",
+    "status": "verbatim_found"
+   },
+   {
+    "item": "C9",
+    "status": "verbatim_found"
+   }
+  ],
+  "verdict": "minor_discrepancies"
+ },
+ {
+  "i": 6,
+  "retrieved": "full_text",
+  "source_used": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC11683266/fullTextXML",
+  "quotes": [
+   {
+    "item": "C4",
+    "status": "verbatim_found"
+   },
+   {
+    "item": "C6",
+    "status": "verbatim_found"
+   }
+  ],
+  "verdict": "all_quotes_check_out"
+ },
+ {
+  "i": 8,
+  "retrieved": "full_text",
+  "source_used": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC9740645/fullTextXML",
+  "quotes": [
+   {
+    "item": "C1",
+    "status": "verbatim_found"
+   },
+   {
+    "item": "C3",
+    "status": "verbatim_found"
+   },
+   {
+    "item": "C7",
+    "status": "verbatim_found"
+   },
+   {
+    "item": "C9",
+    "status": "verbatim_found"
+   },
+   {
+    "item": "C10",
+    "status": "verbatim_found"
+   }
+  ],
+  "verdict": "all_quotes_check_out"
+ },
+ {
+  "i": 9,
+  "retrieved": "full_text",
+  "source_used": "https://arxiv.org/pdf/2208.02733v2; https://arxiv.org/pdf/2208.02733",
+  "quotes": [
+   {
+    "item": "C1",
+    "status": "verbatim_found"
+   },
+   {
+    "item": "C3",
+    "status": "verbatim_found"
+   },
+   {
+    "item": "C4",
+    "status": "verbatim_found"
+   },
+   {
+    "item": "C5",
+    "status": "verbatim_found"
+   },
+   {
+    "item": "C6",
+    "status": "verbatim_found"
+   },
+   {
+    "item": "C7",
+    "status": "verbatim_found"
+   },
+   {
+    "item": "C8",
+    "status": "verbatim_found"
+   },
+   {
+    "item": "C9",
+    "status": "verbatim_found"
+   }
+  ],
+  "verdict": "all_quotes_check_out"
+ },
+ {
+  "i": 10,
+  "retrieved": "full_text",
+  "source_used": "https://dl.acm.org/doi/fullHtml/10.1145/3600100.3623738",
+  "quotes": [
+   {
+    "item": "C4",
+    "status": "verbatim_found"
+   },
+   {
+    "item": "C7",
+    "status": "verbatim_found"
+   },
+   {
+    "item": "C9",
+    "status": "verbatim_found"
+   }
+  ],
+  "verdict": "all_quotes_check_out"
+ },
+ {
+  "i": 12,
+  "retrieved": "full_text",
+  "source_used": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC12736962/fullTextXML",
+  "quotes": [
+   {
+    "item": "C1",
+    "status": "verbatim_found"
+   },
+   {
+    "item": "C4",
+    "status": "verbatim_found"
+   },
+   {
+    "item": "C5",
+    "status": "verbatim_found"
+   },
+   {
+    "item": "C7",
+    "status": "verbatim_found"
+   },
+   {
+    "item": "C9",
+    "status": "verbatim_found"
+   }
+  ],
+  "verdict": "all_quotes_check_out"
+ },
+ {
+  "i": 13,
+  "retrieved": "full_text",
+  "source_used": "https://arxiv.org/html/2505.03559v1",
+  "quotes": [
+   {
+    "item": "C1",
+    "status": "verbatim_found"
+   },
+   {
+    "item": "C2",
+    "status": "verbatim_found"
+   },
+   {
+    "item": "C3",
+    "status": "verbatim_found"
+   },
+   {
+    "item": "C4",
+    "status": "verbatim_found"
+   },
+   {
+    "item": "C7",
+    "status": "verbatim_found"
+   },
+   {
+    "item": "C8",
+    "status": "verbatim_found"
+   },
+   {
+    "item": "C9",
+    "status": "verbatim_found"
+   }
+  ],
+  "verdict": "all_quotes_check_out"
+ },
+ {
+  "i": 14,
+  "retrieved": "full_text",
+  "source_used": "https://www.nature.com/articles/s41598-025-12775-0",
+  "quotes": [
+   {
+    "item": "C1",
+    "status": "verbatim_found"
+   },
+   {
+    "item": "C9",
+    "status": "verbatim_found"
+   }
+  ],
+  "verdict": "all_quotes_check_out"
+ },
+ {
+  "i": 15,
+  "retrieved": "full_text",
+  "source_used": "https://www.mdpi.com/2227-9717/13/9/2885",
+  "quotes": [
+   {
+    "item": "C1",
+    "status": "verbatim_found"
+   },
+   {
+    "item": "C3",
+    "status": "verbatim_found"
+   },
+   {
+    "item": "C4",
+    "status": "verbatim_found"
+   },
+   {
+    "item": "C7",
+    "status": "verbatim_found"
+   }
+  ],
+  "verdict": "all_quotes_check_out"
+ },
+ {
+  "i": 16,
+  "retrieved": "full_text",
+  "source_used": "https://arxiv.org/html/2404.18948v1",
+  "quotes": [
+   {
+    "item": "C1",
+    "status": "verbatim_found"
+   },
+   {
+    "item": "C2",
+    "status": "verbatim_found"
+   },
+   {
+    "item": "C4",
+    "status": "verbatim_found"
+   },
+   {
+    "item": "C8",
+    "status": "verbatim_found"
+   },
+   {
+    "item": "C9",
+    "status": "verbatim_found"
+   }
+  ],
+  "verdict": "all_quotes_check_out"
+ },
+ {
+  "i": 17,
+  "retrieved": "full_text",
+  "source_used": "https://www.mdpi.com/2078-2489/16/7/515",
+  "quotes": [
+   {
+    "item": "C1",
+    "status": "verbatim_found"
+   },
+   {
+    "item": "C3",
+    "status": "verbatim_found"
+   },
+   {
+    "item": "C4",
+    "status": "verbatim_found"
+   },
+   {
+    "item": "C5",
+    "status": "verbatim_found"
+   },
+   {
+    "item": "C7",
+    "status": "verbatim_found"
+   },
+   {
+    "item": "C9",
+    "status": "verbatim_found"
+   }
+  ],
+  "verdict": "all_quotes_check_out"
+ },
+ {
+  "i": 18,
+  "retrieved": "full_text",
+  "source_used": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC10935277/fullTextXML",
+  "quotes": [
+   {
+    "item": "C1",
+    "status": "verbatim_found"
+   },
+   {
+    "item": "C4",
+    "status": "verbatim_found"
+   },
+   {
+    "item": "C8",
+    "status": "verbatim_found"
+   },
+   {
+    "item": "C9",
+    "status": "verbatim_found"
+   }
+  ],
+  "verdict": "all_quotes_check_out"
+ },
+ {
+  "i": 19,
+  "retrieved": "full_text",
+  "source_used": "https://www.mdpi.com/2076-0825/14/5/210",
+  "quotes": [
+   {
+    "item": "C3",
+    "status": "verbatim_found"
+   },
+   {
+    "item": "C4",
+    "status": "verbatim_found"
+   },
+   {
+    "item": "C9",
+    "status": "verbatim_found"
+   },
+   {
+    "item": "C10",
+    "status": "verbatim_found"
+   }
+  ],
+  "verdict": "all_quotes_check_out"
+ },
+ {
+  "i": 20,
+  "retrieved": "full_text",
+  "source_used": "https://link.springer.com/article/10.1007/s40747-025-02119-w",
+  "quotes": [
+   {
+    "item": "C3",
+    "status": "verbatim_found"
+   },
+   {
+    "item": "C4",
+    "status": "verbatim_found"
+   },
+   {
+    "item": "C9",
+    "status": "verbatim_found"
+   },
+   {
+    "item": "C10",
+    "status": "verbatim_found"
+   }
+  ],
+  "verdict": "all_quotes_check_out"
+ },
+ {
+  "i": 21,
+  "retrieved": "full_text",
+  "source_used": "https://link.springer.com/article/10.1007/s40747-025-01839-3",
+  "quotes": [
+   {
+    "item": "C3",
+    "status": "verbatim_found"
+   },
+   {
+    "item": "C4",
+    "status": "verbatim_found"
+   },
+   {
+    "item": "C9",
+    "status": "verbatim_found"
+   }
+  ],
+  "verdict": "all_quotes_check_out"
+ },
+ {
+  "i": 22,
+  "retrieved": "full_text",
+  "source_used": "https://www.techscience.com/cmc/v81n1/58322/html; https://cdn.techscience.cn/files/cmc/2024/TSP_CMC-81-1/TSP_CMC_54826/TSP_CMC_54826/Images/table-4.png",
+  "quotes": [
+   {
+    "item": "C1",
+    "status": "verbatim_found"
+   },
+   {
+    "item": "C3",
+    "status": "verbatim_found"
+   },
+   {
+    "item": "C4",
+    "status": "verbatim_found"
+   },
+   {
+    "item": "C8",
+    "status": "verbatim_found"
+   },
+   {
+    "item": "C9",
+    "status": "verbatim_found"
+   }
+  ],
+  "verdict": "all_quotes_check_out"
+ },
+ {
+  "i": 23,
+  "retrieved": "full_text",
+  "source_used": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC9921147/fullTextXML",
+  "quotes": [
+   {
+    "item": "C1",
+    "status": "verbatim_found"
+   },
+   {
+    "item": "C3",
+    "status": "verbatim_found"
+   },
+   {
+    "item": "C4",
+    "status": "verbatim_found"
+   },
+   {
+    "item": "C7",
+    "status": "verbatim_found"
+   },
+   {
+    "item": "C8",
+    "status": "verbatim_found"
+   },
+   {
+    "item": "C9",
+    "status": "verbatim_found"
+   }
+  ],
+  "verdict": "all_quotes_check_out"
+ },
+ {
+  "i": 24,
+  "retrieved": "full_text",
+  "source_used": "https://www.frontiersin.org/journals/artificial-intelligence/articles/10.3389/frai.2024.1508821/full",
+  "quotes": [
+   {
+    "item": "C1",
+    "status": "verbatim_found"
+   },
+   {
+    "item": "C2",
+    "status": "verbatim_found"
+   },
+   {
+    "item": "C3",
+    "status": "verbatim_found"
+   },
+   {
+    "item": "C4",
+    "status": "verbatim_found"
+   },
+   {
+    "item": "C7",
+    "status": "verbatim_found"
+   },
+   {
+    "item": "C9",
+    "status": "verbatim_found"
+   },
+   {
+    "item": "C10",
+    "status": "verbatim_found"
+   }
+  ],
+  "verdict": "all_quotes_check_out"
+ },
+ {
+  "i": 25,
+  "retrieved": "full_text",
+  "source_used": "https://www.nature.com/articles/s41598-025-20625-2; https://www.ebi.ac.uk/europepmc/webservices/rest/PMC12615639/fullTextXML",
+  "quotes": [
+   {
+    "item": "C1",
+    "status": "verbatim_found"
+   },
+   {
+    "item": "C3",
+    "status": "verbatim_found"
+   },
+   {
+    "item": "C6",
+    "status": "verbatim_found"
+   },
+   {
+    "item": "C7",
+    "status": "verbatim_found"
+   },
+   {
+    "item": "C9",
+    "status": "verbatim_found"
+   }
+  ],
+  "verdict": "all_quotes_check_out"
+ },
+ {
+  "i": 26,
+  "retrieved": "full_text",
+  "source_used": "https://arxiv.org/html/2510.09616v2",
+  "quotes": [
+   {
+    "item": "C8",
+    "status": "verbatim_found"
+   },
+   {
+    "item": "C9",
+    "status": "verbatim_found"
+   },
+   {
+    "item": "C10",
+    "status": "verbatim_found"
+   }
+  ],
+  "verdict": "all_quotes_check_out"
+ },
+ {
+  "i": 27,
+  "retrieved": "full_text",
+  "source_used": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC8490144/fullTextXML",
+  "quotes": [
+   {
+    "item": "C1",
+    "status": "verbatim_found"
+   },
+   {
+    "item": "C3",
+    "status": "verbatim_found"
+   },
+   {
+    "item": "C7",
+    "status": "verbatim_found"
+   }
+  ],
+  "verdict": "all_quotes_check_out"
+ },
+ {
+  "i": 28,
+  "retrieved": "full_text",
+  "source_used": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC9865947/fullTextXML",
+  "quotes": [
+   {
+    "item": "C1",
+    "status": "verbatim_found"
+   },
+   {
+    "item": "C3",
+    "status": "verbatim_found"
+   },
+   {
+    "item": "C7",
+    "status": "verbatim_found"
+   },
+   {
+    "item": "C9",
+    "status": "verbatim_found"
+   }
+  ],
+  "verdict": "all_quotes_check_out"
+ },
+ {
+  "i": 29,
+  "retrieved": "full_text",
+  "source_used": "https://ieeexplore.ieee.org/document/11197504",
+  "quotes": [
+   {
+    "item": "C1",
+    "status": "verbatim_found"
+   },
+   {
+    "item": "C7",
+    "status": "verbatim_found"
+   },
+   {
+    "item": "C8",
+    "status": "verbatim_found"
+   },
+   {
+    "item": "C9",
+    "status": "verbatim_found"
+   }
+  ],
+  "verdict": "all_quotes_check_out"
+ },
+ {
+  "i": 30,
+  "retrieved": "full_text",
+  "source_used": "https://users.ece.cmu.edu/~lbauer/papers/2022/esorics2022-ics-anomaly-detection.pdf",
+  "verdict": "all_quotes_check_out",
+  "quotes": [
+   {
+    "item": "C1",
+    "status": "verbatim_found"
+   },
+   {
+    "item": "C2",
+    "status": "verbatim_found"
+   },
+   {
+    "item": "C3",
+    "status": "verbatim_found"
+   },
+   {
+    "item": "C4",
+    "status": "verbatim_found"
+   },
+   {
+    "item": "C7",
+    "status": "verbatim_found"
+   },
+   {
+    "item": "C8",
+    "status": "verbatim_found"
+   }
+  ]
+ },
+ {
+  "i": 31,
+  "retrieved": "full_text",
+  "source_used": "https://www.martinhenze.de/wp-content/papercite-data/pdf/wts+22.pdf",
+  "verdict": "all_quotes_check_out",
+  "quotes": [
+   {
+    "item": "C1",
+    "status": "verbatim_found"
+   },
+   {
+    "item": "C2",
+    "status": "verbatim_found"
+   },
+   {
+    "item": "C3",
+    "status": "verbatim_found"
+   },
+   {
+    "item": "C4",
+    "status": "verbatim_found"
+   },
+   {
+    "item": "C5",
+    "status": "verbatim_found"
+   },
+   {
+    "item": "C7",
+    "status": "verbatim_found"
+   },
+   {
+    "item": "C9",
+    "status": "verbatim_found"
+   },
+   {
+    "item": "C10",
+    "status": "verbatim_found"
+   }
+  ]
+ },
+ {
+  "i": 32,
+  "retrieved": "full_text",
+  "source_used": "https://arxiv.org/pdf/2205.09199v1",
+  "verdict": "all_quotes_check_out",
+  "quotes": [
+   {
+    "item": "C1",
+    "status": "verbatim_found"
+   },
+   {
+    "item": "C3",
+    "status": "verbatim_found"
+   },
+   {
+    "item": "C4",
+    "status": "verbatim_found"
+   },
+   {
+    "item": "C7",
+    "status": "verbatim_found"
+   },
+   {
+    "item": "C9",
+    "status": "verbatim_found"
+   }
+  ]
+ },
+ {
+  "i": 33,
+  "retrieved": "full_text",
+  "source_used": "https://www.ndss-symposium.org/wp-content/uploads/2024-216-paper.pdf",
+  "verdict": "all_quotes_check_out",
+  "quotes": [
+   {
+    "item": "C3",
+    "status": "verbatim_found"
+   },
+   {
+    "item": "C8",
+    "status": "verbatim_found"
+   },
+   {
+    "item": "C9",
+    "status": "verbatim_found"
+   },
+   {
+    "item": "C10",
+    "status": "verbatim_found"
+   }
+  ]
+ },
+ {
+  "i": 34,
+  "retrieved": "full_text",
+  "source_used": "https://arxiv.org/pdf/2109.05257v2",
+  "verdict": "all_quotes_check_out",
+  "quotes": [
+   {
+    "item": "C1",
+    "status": "verbatim_found"
+   },
+   {
+    "item": "C2",
+    "status": "verbatim_found"
+   },
+   {
+    "item": "C3",
+    "status": "verbatim_found"
+   },
+   {
+    "item": "C4",
+    "status": "verbatim_found"
+   },
+   {
+    "item": "C8",
+    "status": "verbatim_found"
+   }
+  ]
+ },
+ {
+  "i": 35,
+  "retrieved": "full_text",
+  "source_used": "https://arxiv.org/html/2608.02821v1",
+  "verdict": "all_quotes_check_out",
+  "quotes": [
+   {
+    "item": "C1",
+    "status": "verbatim_found"
+   },
+   {
+    "item": "C2",
+    "status": "verbatim_found"
+   },
+   {
+    "item": "C3",
+    "status": "verbatim_found"
+   },
+   {
+    "item": "C4",
+    "status": "verbatim_found"
+   },
+   {
+    "item": "C7",
+    "status": "verbatim_found"
+   },
+   {
+    "item": "C9",
+    "status": "verbatim_found"
+   }
+  ]
+ },
+ {
+  "i": 36,
+  "retrieved": "full_text",
+  "source_used": "https://arxiv.org/html/2607.11969v2",
+  "verdict": "all_quotes_check_out",
+  "quotes": [
+   {
+    "item": "C3",
+    "status": "verbatim_found"
+   },
+   {
+    "item": "C4",
+    "status": "verbatim_found"
+   },
+   {
+    "item": "C8",
+    "status": "verbatim_found"
+   },
+   {
+    "item": "C9",
+    "status": "verbatim_found"
+   }
+  ]
+ },
+ {
+  "i": 37,
+  "retrieved": "full_text",
+  "source_used": "https://arxiv.org/html/2503.01229v1",
+  "verdict": "all_quotes_check_out",
+  "quotes": [
+   {
+    "item": "C3",
+    "status": "verbatim_found"
+   },
+   {
+    "item": "C4",
+    "status": "verbatim_found"
+   },
+   {
+    "item": "C9",
+    "status": "verbatim_found"
+   },
+   {
+    "item": "C10",
+    "status": "verbatim_found"
+   }
+  ]
+ },
+ {
+  "i": 38,
+  "retrieved": "full_text",
+  "source_used": "https://arxiv.org/html/2506.01450v1",
+  "quotes": [
+   {
+    "item": "C1",
+    "status": "verbatim_found"
+   },
+   {
+    "item": "C2",
+    "status": "verbatim_found"
+   },
+   {
+    "item": "C3",
+    "status": "verbatim_found"
+   },
+   {
+    "item": "C4",
+    "status": "verbatim_found"
+   },
+   {
+    "item": "C7",
+    "status": "verbatim_found"
+   },
+   {
+    "item": "C8",
+    "status": "verbatim_found"
+   },
+   {
+    "item": "C9",
+    "status": "verbatim_found"
+   },
+   {
+    "item": "C10",
+    "status": "verbatim_found"
+   }
+  ],
+  "verdict": "all_quotes_check_out"
+ },
+ {
+  "i": 42,
+  "retrieved": "full_text",
+  "source_used": "https://arxiv.org/pdf/2205.01930",
+  "quotes": [
+   {
+    "item": "C3",
+    "status": "verbatim_found"
+   },
+   {
+    "item": "C4",
+    "status": "verbatim_found"
+   },
+   {
+    "item": "C7",
+    "status": "verbatim_found"
+   },
+   {
+    "item": "C9",
+    "status": "verbatim_found"
+   },
+   {
+    "item": "C10",
+    "status": "verbatim_found"
+   }
+  ],
+  "verdict": "all_quotes_check_out"
+ },
+ {
+  "i": 44,
+  "retrieved": "full_text",
+  "source_used": "https://web.archive.org/web/2024/https://downloads.hindawi.com/journals/ijis/2024/5459452.pdf",
+  "quotes": [
+   {
+    "item": "C3",
+    "status": "verbatim_found"
+   },
+   {
+    "item": "C4",
+    "status": "verbatim_found"
+   },
+   {
+    "item": "C9",
+    "status": "verbatim_found"
+   }
+  ],
+  "verdict": "all_quotes_check_out"
+ },
+ {
+  "i": 45,
+  "retrieved": "full_text",
+  "source_used": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC11359804/fullTextXML",
+  "quotes": [
+   {
+    "item": "C3",
+    "status": "verbatim_found"
+   },
+   {
+    "item": "C9",
+    "status": "verbatim_found"
+   },
+   {
+    "item": "C10",
+    "status": "verbatim_found"
+   }
+  ],
+  "verdict": "all_quotes_check_out"
+ },
+ {
+  "i": 46,
+  "retrieved": "full_text",
+  "source_used": "https://www.mdpi.com/2079-9292/14/15/3141",
+  "verdict": "all_quotes_check_out",
+  "quotes": [
+   {
+    "item": "C3",
+    "status": "verbatim_found"
+   },
+   {
+    "item": "C4",
+    "status": "verbatim_found"
+   },
+   {
+    "item": "C9",
+    "status": "verbatim_found"
+   }
+  ]
+ },
+ {
+  "i": 47,
+  "retrieved": "full_text",
+  "source_used": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC9030796/fullTextXML",
+  "verdict": "all_quotes_check_out",
+  "quotes": [
+   {
+    "item": "C1",
+    "status": "verbatim_found"
+   },
+   {
+    "item": "C2",
+    "status": "verbatim_found"
+   },
+   {
+    "item": "C3",
+    "status": "verbatim_found"
+   },
+   {
+    "item": "C4",
+    "status": "verbatim_found"
+   },
+   {
+    "item": "C9",
+    "status": "verbatim_found"
+   }
+  ]
+ },
+ {
+  "i": 48,
+  "retrieved": "full_text",
+  "source_used": "https://arxiv.org/html/2605.25135v1",
+  "verdict": "all_quotes_check_out",
+  "quotes": [
+   {
+    "item": "C1",
+    "status": "verbatim_found"
+   },
+   {
+    "item": "C2",
+    "status": "verbatim_found"
+   },
+   {
+    "item": "C3",
+    "status": "verbatim_found"
+   },
+   {
+    "item": "C4",
+    "status": "verbatim_found"
+   },
+   {
+    "item": "C7",
+    "status": "verbatim_found"
+   },
+   {
+    "item": "C8",
+    "status": "verbatim_found"
+   },
+   {
+    "item": "C10",
+    "status": "verbatim_found"
+   }
+  ]
+ },
+ {
+  "i": 49,
+  "retrieved": "full_text",
+  "source_used": "https://arxiv.org/html/2605.15874v1",
+  "verdict": "all_quotes_check_out",
+  "quotes": [
+   {
+    "item": "C1",
+    "status": "verbatim_found"
+   },
+   {
+    "item": "C2",
+    "status": "verbatim_found"
+   },
+   {
+    "item": "C3",
+    "status": "verbatim_found"
+   },
+   {
+    "item": "C4",
+    "status": "verbatim_found"
+   },
+   {
+    "item": "C5",
+    "status": "verbatim_found"
+   },
+   {
+    "item": "C7",
+    "status": "verbatim_found"
+   },
+   {
+    "item": "C8",
+    "status": "verbatim_found"
+   },
+   {
+    "item": "C9",
+    "status": "verbatim_found"
+   }
+  ]
+ },
+ {
+  "i": 50,
+  "retrieved": "full_text",
+  "source_used": "https://www.iieta.org/download/file/fid/72976",
+  "verdict": "all_quotes_check_out",
+  "quotes": [
+   {
+    "item": "C1",
+    "status": "verbatim_found"
+   },
+   {
+    "item": "C3",
+    "status": "verbatim_found"
+   },
+   {
+    "item": "C4",
+    "status": "verbatim_found"
+   },
+   {
+    "item": "C7",
+    "status": "verbatim_found"
+   },
+   {
+    "item": "C9",
+    "status": "verbatim_found"
+   }
+  ]
+ },
+ {
+  "i": 51,
+  "retrieved": "full_text",
+  "source_used": "https://ieeexplore.ieee.org/ielx7/6287639/9668973/09758754.pdf",
+  "verdict": "all_quotes_check_out",
+  "quotes": [
+   {
+    "item": "C6",
+    "status": "verbatim_found"
+   }
+  ]
+ },
+ {
+  "i": 52,
+  "retrieved": "full_text",
+  "source_used": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC9737659/fullTextXML",
+  "verdict": "all_quotes_check_out",
+  "quotes": [
+   {
+    "item": "C3",
+    "status": "verbatim_found"
+   },
+   {
+    "item": "C4",
+    "status": "verbatim_found"
+   },
+   {
+    "item": "C6",
+    "status": "verbatim_found"
+   },
+   {
+    "item": "C7",
+    "status": "verbatim_found"
+   },
+   {
+    "item": "C9",
+    "status": "verbatim_found"
+   }
+  ]
+ },
+ {
+  "i": 53,
+  "retrieved": "full_text",
+  "source_used": "https://mdpi-res.com/d_attachment/asi/asi-07-00018/article_deploy/asi-07-00018.pdf",
+  "verdict": "all_quotes_check_out",
+  "quotes": [
+   {
+    "item": "C1",
+    "status": "verbatim_found"
+   },
+   {
+    "item": "C3",
+    "status": "verbatim_found"
+   },
+   {
+    "item": "C4",
+    "status": "verbatim_found"
+   },
+   {
+    "item": "C8",
+    "status": "verbatim_found"
+   },
+   {
+    "item": "C9",
+    "status": "verbatim_found"
+   },
+   {
+    "item": "C10",
+    "status": "verbatim_found"
+   }
+  ]
+ },
+ {
+  "i": 54,
+  "retrieved": "full_text",
+  "source_used": "https://res.mdpi.com/d_attachment/IoT/IoT-06-00053/article_deploy/IoT-06-00053.pdf",
+  "verdict": "all_quotes_check_out",
+  "quotes": [
+   {
+    "item": "C1",
+    "status": "verbatim_found"
+   },
+   {
+    "item": "C3",
+    "status": "verbatim_found"
+   },
+   {
+    "item": "C4",
+    "status": "verbatim_found"
+   },
+   {
+    "item": "C9",
+    "status": "verbatim_found"
+   },
+   {
+    "item": "C10",
+    "status": "verbatim_found"
+   }
+  ]
+ },
+ {
+  "i": 55,
+  "retrieved": "full_text",
+  "source_used": "https://arxiv.org/html/2604.26079v1",
+  "verdict": "all_quotes_check_out",
+  "quotes": [
+   {
+    "item": "C1",
+    "status": "verbatim_found"
+   },
+   {
+    "item": "C3",
+    "status": "verbatim_found"
+   },
+   {
+    "item": "C6",
+    "status": "verbatim_found"
+   },
+   {
+    "item": "C7",
+    "status": "verbatim_found"
+   },
+   {
+    "item": "C8",
+    "status": "verbatim_found"
+   },
+   {
+    "item": "C10",
+    "status": "verbatim_found"
+   }
+  ]
+ },
+ {
+  "i": 56,
+  "retrieved": "full_text",
+  "source_used": "https://arxiv.org/pdf/2508.09162v4",
+  "verdict": "all_quotes_check_out",
+  "quotes": [
+   {
+    "item": "C1",
+    "status": "verbatim_found"
+   },
+   {
+    "item": "C2",
+    "status": "verbatim_found"
+   },
+   {
+    "item": "C3",
+    "status": "verbatim_found"
+   },
+   {
+    "item": "C4",
+    "status": "verbatim_found"
+   },
+   {
+    "item": "C6",
+    "status": "verbatim_found"
+   },
+   {
+    "item": "C8",
+    "status": "verbatim_found"
+   },
+   {
+    "item": "C9",
+    "status": "verbatim_found"
+   },
+   {
+    "item": "C10",
+    "status": "verbatim_found"
+   }
+  ]
+ },
+ {
+  "i": 57,
+  "retrieved": "full_text",
+  "source_used": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13018276&rettype=xml",
+  "verdict": "all_quotes_check_out",
+  "quotes": [
+   {
+    "item": "C1",
+    "status": "verbatim_found"
+   },
+   {
+    "item": "C3",
+    "status": "verbatim_found"
+   },
+   {
+    "item": "C5",
+    "status": "verbatim_found"
+   },
+   {
+    "item": "C7",
+    "status": "verbatim_found"
+   },
+   {
+    "item": "C8",
+    "status": "verbatim_found"
+   },
+   {
+    "item": "C9",
+    "status": "verbatim_found"
+   },
+   {
+    "item": "C10",
+    "status": "verbatim_found"
+   }
+  ]
+ }
+]

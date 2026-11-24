@@ -1,0 +1,23 @@
+# Core
+numpy
+pandas
+polars
+pyarrow
+pyyaml
+scipy
+scikit-learn
+matplotlib
+
+# Models / explanation
+torch
+# Pinned: KernelExplainer's l1_reg default has changed across releases (older versions used
+# "auto", 0.52 uses "num_features(10)"). src/explain/shap_ae.py sets l1_reg explicitly so the
+# attributions do not depend on that default, but the pin keeps the published numbers exactly
+# reproducible.
+shap==0.52.*
+lime
+
+# Test
+pytest
+
+# External (not pip): Wireshark/tshark on PATH for BACnet dissection.

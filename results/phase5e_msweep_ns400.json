@@ -1,0 +1,68 @@
+{
+  "depths": [
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "attacks": {
+    "falsifying": {
+      "direct_hit_by_M": {
+        "1": 0.0,
+        "2": 0.0,
+        "3": 0.05,
+        "4": 0.8,
+        "5": 1.0
+      },
+      "indirect_hit_by_M": {
+        "1": 1.0,
+        "2": 1.0,
+        "3": 1.0,
+        "4": 1.0,
+        "5": 1.0
+      },
+      "error_topK_direct_hit": 1.0,
+      "spread_over_M": 1.0,
+      "identical_to_error_topK_at_M_eq_K": true
+    },
+    "modifying": {
+      "direct_hit_by_M": {
+        "1": 1.0,
+        "2": 1.0,
+        "3": 1.0,
+        "4": 1.0,
+        "5": 1.0
+      },
+      "indirect_hit_by_M": {
+        "1": 1.0,
+        "2": 1.0,
+        "3": 1.0,
+        "4": 1.0,
+        "5": 1.0
+      },
+      "error_topK_direct_hit": 1.0,
+      "spread_over_M": 0.0,
+      "identical_to_error_topK_at_M_eq_K": true
+    },
+    "covert": {
+      "direct_hit_by_M": {
+        "1": 0.95,
+        "2": 0.95,
+        "3": 0.95,
+        "4": 0.95,
+        "5": 0.95
+      },
+      "indirect_hit_by_M": {
+        "1": 0.95,
+        "2": 0.95,
+        "3": 0.95,
+        "4": 0.95,
+        "5": 0.95
+      },
+      "error_topK_direct_hit": 0.95,
+      "spread_over_M": 0.0,
+      "identical_to_error_topK_at_M_eq_K": true
+    }
+  }
+}

@@ -1,0 +1,163 @@
+# Default configuration — Explainable BACnet anomaly detection (TCN-AE + MCUSUM + SHAP)
+# All timestamps are UTC. Object->feature maps derived empirically from the capture
+# (the simulation notebooks contain instance-number collisions; trust the pcap).
+
+seed: 42
+
+paths:
+  # Dataset re-extracted from the published archive (Kaggle) into a clean path: the
+  # original raw_dir carried a leading zero-width char in a parent folder name, which
+  # is why src/config.py:resolve_pcap keeps a glob fallback. Not needed at this path.
+  raw_dir: "D:/TCN and SHAP/BACnet dataset"
+  interim_dir: "D:/TCN and SHAP/data/interim"     # per-packet parquet
+  processed_dir: "D:/TCN and SHAP/data/processed"  # windowed features + labels
+  # Points at the committed model/scaler/split so re-runs reuse the trained TCN-AE
+  # behind the published tables instead of silently retraining into an empty dir.
+  results_dir: "H:/Anomaly paper/results"
+  tshark: "C:/Program Files/Wireshark/tshark.exe"
+  editcap: "C:/Program Files/Wireshark/editcap.exe"
+
+bacnet:
+  udp_port: 47808
+  # APDU type 3 = Complex-ACK; service 14 = readPropertyMultiple, 12 = readProperty.
+  # These carry sensor present-values (server at .70 polls controllers).
+  value_apdu_type: 3
+  property_present_value: 85   # BACnet property-identifier for present-value
+
+# Network identities (from Data-in-Brief Fig 3)
+controllers:
+  ahu:     { ip: "172.120.236.61", device_id: 1110, period_s: 5 }
+  chiller: { ip: "172.120.236.60", device_id: 1160, period_s: 2 }   # covert sim uses 180 s
+  vav:     { ip: "172.120.236.62", device_id: 1162, period_s: 5 }
+  weather: { ip: "172.120.236.63", device_id: 2330, period_s: 2 }
+hosts:
+  server_browser: "172.120.236.70"   # Yabe + Wireshark
+  switch_ntp:     "172.120.236.254"
+  remote_desktop: "172.120.236.50"
+
+# Object (objectType,instance) -> canonical feature name.
+# objectType: 0=analog-input, 4=binary-output. Chiller map VERIFIED from object-list packet.
+# AHU/VAV/Weather are PROVISIONAL (from sim) — re-derive in Phase 1 via derive_object_map.
+object_map:
+  chiller:
+    "0,7":   chw_supply_temp        # Falsifying attack target (+4..5 degC)
+    "0,12":  chw_return_temp
+    "0,760": chw_flow
+    "0,850": condenser_flow
+    "0,28":  condenser_return_temp
+    "0,32":  condenser_supply_temp
+    "0,420": cooling_tons
+    "0,1":   efficiency
+    "0,2":   power
+    "0,29":  cooling_tower7_temp
+    "0,30":  cooling_tower8_temp
+    "0,31":  cooling_tower9_temp
+    "4,0":   pump_status            # chilled-water pump (Modifying target)
+    "4,1":   condenser_pump_status  # (Modifying target)
+    "4,2":   chiller_on             # coded flip is a no-op in the sim
+  ahu:        # VERIFIED from capture present-values
+    "0,800": ahu_co2
+    "0,75":  ahu_humidity
+    "0,21":  ahu_offcoil_temp
+    "0,11":  ahu_static_press
+    "0,23":  ahu_supply_temp
+    "4,0":   ahu_on
+  weather:    # VERIFIED from capture present-values
+    "0,80":  outdoor_humidity
+    "0,25":  outdoor_wetbulb_temp
+    "0,26":  outdoor_temp
+  vav:        # VERIFIED from capture present-values (zone temps 24-30, airflows 800-807)
+    "0,24":  vav_zone1_temp
+    "0,25":  vav_zone2_temp
+    "0,26":  vav_zone3_temp
+    "0,27":  vav_zone4_temp
+    "0,28":  vav_zone5_temp
+    "0,29":  vav_zone6_temp
+    "0,30":  vav_zone7_temp
+    "0,800": vav_zone1_airflow
+    "0,801": vav_zone2_airflow
+    "0,802": vav_zone3_airflow
+    "0,803": vav_zone4_airflow
+    "0,804": vav_zone5_airflow
+    "0,805": vav_zone6_airflow
+    "0,806": vav_zone7_airflow
+    "0,807": vav_zone8_airflow
+
+# Per-file attack labeling from Data-in-Brief Table 3 (UTC). A window is labeled by
+# which [start,end) it falls in. Covert attack is a timing channel on the chiller stream.
+files:
+  - { name: "Normal-traffic.pcap",       attack: normal }
+  - { name: "Falsifying-in-chiller.pcap", attack: falsifying }
+  - { name: "Modifying-in-chiller.pcap",  attack: modifying }
+  - name: "CCA-plaintext.pcap"
+    segments:
+      - { type: covert,  start: "2012-03-12T02:06:23Z", end: "2012-03-12T12:00:23Z" }
+      - { type: normal,  start: "2012-03-12T12:00:23Z", end: "2012-03-13T01:07:54Z" }
+  - name: "CCA-hash.pcap"
+    segments:
+      - { type: covert,  start: "2012-03-13T01:47:48Z", end: "2012-03-14T03:17:48Z" }
+      - { type: normal,  start: "2012-03-14T03:17:48Z", end: "2012-03-15T08:19:29Z" }
+  - name: "CCA-encryption.pcap"
+    segments:
+      - { type: covert,  start: "2012-03-15T08:48:33Z", end: "2012-03-15T21:33:33Z" }
+      - { type: normal,  start: "2012-03-15T21:33:33Z", end: "2012-03-17T06:26:13Z" }
+
+windowing:
+  window_s: 60
+  stride_s: 30
+  k_rounds: 20   # trailing chiller poll-rounds for period-relative timing features
+  # covert timing features key off each chiller stream's nominal inter-arrival period.
+
+# Ground-truth feature attribution per attack. MUST match exactly what
+# src/attacks/inject.py writes, so the explanation metric is not biased by listing
+# features the injection never changes.
+attack_ground_truth:
+  falsifying:                         # injector writes: chw_supply_temp + recomputed delta_t/derived
+    direct:   [chw_supply_temp]
+    indirect: [delta_t, delta_t_negative, capacity_check, supply_temp]
+  modifying:                          # injector writes: both pump statuses + recomputed violation
+    direct:   [pump_status, condenser_pump_status]
+    indirect: [pump_flow_violation]
+  covert:                             # injector replaces only the PERIOD-RELATIVE timing cols;
+    # timing_peak_score = p_minus1 + p_plus1; with p_minus1 ~= 0 in the covert pool it
+    # duplicates timing_p_plus1, so it is dropped from the direct list to avoid
+    # double-counting the same signal in the top-K explanation metric.
+    direct:   [timing_iat_err_abs, timing_frac_ge_0p8, timing_p_plus1]
+    indirect: [timing_p_minus1]       # structurally ~0 at this ~1 s base period (dead)
+
+split:           # leakage-free, time-blocked split of the NORMAL capture
+  # With 20 integer blocks the INTERLEAVED assignment (test/calib spread at interior
+  # positions, not a single tail) realises 0.70/0.15/0.15 = 539/116/114 windows on the
+  # 769-window benign capture; reported as 0.70/0.15/0.15 in the paper. n_blocks=20 is
+  # the default in src/models/dataset.py:time_blocks.
+  fractions: [0.7, 0.15, 0.15]   # train (fit AE/scaler/baselines/mu0,Sigma) / calibrate H / test (negatives, FPR)
+
+model:           # TCN autoencoder (base paper sec 4.2)
+  seq_len: 16    # interleaved blocks are ~38 windows; 16 keeps enough within-block sequences
+  residual_filters: 64
+  latent_dim: 16
+  kernel_size: 3
+  dilations: [1, 2, 4]
+  dropout: 0.1
+  lr: 0.001
+  batch_size: 32
+  max_epochs: 50
+  early_stop_patience: 6
+  val_fraction: 0.1
+
+mcusum:
+  # H is set by a deterministic binary search on the ordered held-out calibration
+  # stream to the largest threshold giving ~ (length/arl0_target) alarms; since the
+  # calibration block is shorter than arl0_target, this resolves to a zero-false-alarm
+  # threshold on that block (reported honestly in the paper).
+  arl0_target: 1000      # target windows-between-false-alarms (capped by calib length)
+  k: 0.5                 # MCUSUM allowance (Mahalanobis units)
+
+shap:
+  background_size: 100   # normal windows as kernel-SHAP background
+  top_m_error_features: 2   # Antwarg integrated SHAP: # of high-error features to seed from
+  top_k_explain: 5
+
+subset:
+  # Phase 1-6 run on a bounded slice of each pcap for fast iteration.
+  max_packets: 1500000
