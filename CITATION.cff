@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "If you use this code or its results, please cite the article below."
+title: "BACnet injection-benchmark audit: code and results"
+type: software
+authors:
+  - family-names: Jahani
+    given-names: Hamid
+    affiliation: "Tarbiat Modares University"
+license: MIT
+version: "1.0.0"
+date-released: "2026-12-01"
+preferred-citation:
+  type: article
+  title: "When Injection Benchmarks Saturate: Diagnosing and Repairing the Evaluation of Explainable BACnet Intrusion Detection"
+  authors:
+    - family-names: Jahani
+      given-names: Hamid
+  journal: "International Journal of Critical Infrastructure Protection"
+  year: 2026
+  notes: "Under review (manuscript IJCIP-D-26-00675, revision 1)."

@@ -1,124 +1,116 @@
-# Explainable Real-Time Anomaly Detection for BACnet Building-Automation Networks
+# When injection benchmarks saturate — code and results
 
-Unsupervised anomaly detection on BACnet/IP HVAC traffic using a **TCN autoencoder**
-+ **MCUSUM** control chart for detection, and **SHAP** for explaining which features
-drive each detected anomaly. Adapts the audio-domain method of Behrooz, Ilbeigi &
-Rashidi (*Computer-Aided Civil & Infrastructure Eng.* 2025) to the BACnet domain and
-replaces its corr-max diagnosis with kernel SHAP (Antwarg et al. 2020).
+Code, configuration and results for the article *When Injection Benchmarks Saturate:
+Diagnosing and Repairing the Evaluation of Explainable BACnet Intrusion Detection*
+(International Journal of Critical Infrastructure Protection, under review).
 
-Dataset: Moosavi et al., *Data in Brief* 2024 — BACnet attack dataset (6 pcap, 3.9 GB):
-normal + Falsifying / Modifying / Covert-channel (plaintext, SHA3-256, AES-256) attacks.
-Published at [kaggle.com/datasets/78eb45aeaac481853135d90738672111e46fe2a4ce653573e8856fc920f3da68](https://www.kaggle.com/datasets/78eb45aeaac481853135d90738672111e46fe2a4ce653573e8856fc920f3da68);
-unzip so the six `.pcap` files sit flat in `paths.raw_dir`. The archive's simulation
-notebooks are reference material only — nothing in this pipeline reads them.
+The repository audits how an unsupervised BACnet intrusion detector is evaluated. The
+detector itself — windowed features, a TCN autoencoder, a multivariate CUSUM chart on its
+reconstruction errors, and SHAP / corr-max attribution — is the instrument; the subject is
+the evaluation protocol. Every number, table and figure in the article is regenerated from
+the raw captures by one command, and `experiments/make_tables.py` writes the numbers the
+manuscript prints.
 
-**What this repository actually argues.** The detector is the vehicle; the contribution is
-an audit of how such detectors are evaluated. The short version:
+## Main findings
 
-- At full attack strength the injection benchmark is **saturated** — PCA, the dense AE and
-  the TCN-AE are formally equivalent (TOST, δ=0.01), so it cannot rank detectors.
-- Sweeping attack **severity** repairs that and reverses the conclusion: the TCN-AE is the
-  most sensitive detector on the covert channel by 1.9×, which is invisible at s=1.
-- Part of the remaining saturation is supplied by **hand-built, attack-aligned features**;
-  removing them spreads falsifying from {1.000} to 0.289–0.979.
-- **Split leakage does not inflate this benchmark** (<0.05 AUC either way). A paired
-  injection design is largely invariant to it; controlling the negatives' provenance is
-  what matters.
-- **Cross-day drift does not repair.** Recalibration trades a 100% false-alarm rate for a
-  5% detection rate.
-- A reported **SHAP localisation score moves from 0.00 to 1.00** by changing one
-  undocumented seed-depth hyperparameter, with no SHAP value changing.
+- **Saturation at the documented attack strength.** PCA and both autoencoders reach ROC-AUC
+  1.000 on the falsifying and modifying attacks and are formally equivalent (TOST). The
+  falsifying offset displaces a window by a Mahalanobis distance of about 17, against about
+  5 for benign variation.
+- **Strength sweep.** Varying attack strength separates the detectors, but the ordering
+  depends on the attack and the seed. PCA is the most sensitive in most seeds; one-class SVM
+  ranks falsified windows *below* their originals over most of the range.
+- **The public captures do not match their documentation.** The falsifying capture carries
+  the *modifying* attack's pump–flow signature, and the modifying capture carries neither.
+  The covert timing channel (each 180 s value update moved by ±1 s) is unobservable in
+  CCA-plaintext (the chiller's values never change) and confounded with the mere presence of
+  updates in CCA-encryption; only CCA-hash contains it.
+- **Leakage below the ceiling.** Split leakage changes nothing at full strength but shifts
+  detection scores below it (up to about +0.14 AUC for the TCN autoencoder with the scored
+  windows held fixed).
+- **Out-of-day false alarms.** A threshold with no held-in false alarm flags all benign
+  windows recorded on other days; threshold, reference and model adaptation (including
+  fine-tuning and retraining the autoencoder) reach the target rate only when adaptation and
+  evaluation data are interleaved in time.
 
-## Pipeline
+## Data
 
-```
-pcap --tshark--> per-packet + per-value parquet --window--> features + labels
-   --> TCN-AE (train on normal) --> reconstruction error
-       --> MCUSUM (ARL0-calibrated) --> detect onset      [detection metrics]
-       --> SHAP on reconstruction error --> top-K features [explanation metrics]
-```
-
-## Layout
-
-| Path | Purpose |
-|---|---|
-| `configs/default.yaml` | paths, BACnet ports, controller IPs, object->feature maps, Table-3 label ranges, model/MCUSUM/SHAP params |
-| `src/pcap/extract.py` | tshark extraction -> packets & values parquet |
-| `src/features/` | windowed feature builder (README schema) |
-| `src/labels/` | per-window attack labels from Table-3 time ranges |
-| `src/models/` | TCN-AE + baselines |
-| `src/monitor/mcusum.py` | Mahalanobis MCUSUM + ARL0 threshold |
-| `src/explain/` | SHAP + corr-max + attribution evaluation |
-| `src/eval/` | detection & explanation metrics, significance tests |
-| `experiments/` | phase orchestration scripts |
-| `paper/` | LaTeX manuscript (not included in this repository) |
-
-### Audit experiments (the paper's methodological core)
-
-| Script | Question it answers |
-|---|---|
-| `phase5c_explanation_stats.py` | Exact uncertainty for the explanation table: Jeffreys/Clopper-Pearson intervals, and exact McNemar contrasts (Holm-corrected) from per-window hit indicators — or bounded from the margins alone when those are unavailable |
-| `phase5d_integrated_shap_audit.py` | Infers, from published summary metrics only, whether the integrated-SHAP top-K score is confounded with its seed depth `M` |
-| `phase5e_msweep_report.py` | Renders the measured integrated-SHAP sensitivity curve over `M` (run `phase5b` with `--top-m-sweep` first) |
-| `phase8_doseresponse.py` | De-saturates the benchmark by sweeping attack severity; yields per-detector detection thresholds and a zero-severity negative control |
-| `phase9_feature_ablation.py` | Whether saturation depends on hand-built, attack-aligned derived features; retrains the full stack per ablation |
-| `phase10_protocol_leakage.py` | How much of a headline number is split leakage vs the detector, isolating scaler scope and sequence containment on identical test windows |
-| `phase11_equivalence.py` | TOST equivalence tests, turning "no significant difference" into a positive claim (handles the zero-variance case explicitly) |
-| `phase12_drift_adaptation.py` | Whether the cross-day failure can be repaired by threshold recalibration, reference refitting, or an unsupervised rolling baseline |
-| `verify_paper_numbers.py` | Re-reads `results/*.json` and asserts every number quoted in the manuscript matches. Run before any submission |
-| `make_audit_figures.py` | Figures for the audit results (dose-response curves, seed-depth sweep, ablation, drift operating points) |
+Moosavi et al., *Data in Brief* 57 (2024) — BACnet attack dataset, six pcap files
+(3.9 GB), published on Kaggle
+(<https://www.kaggle.com/datasets/78eb45aeaac481853135d90738672111e46fe2a4ce653573e8856fc920f3da68>).
+The data are not redistributed here. Unzip so that the six `.pcap` files sit flat in
+`data/raw/` and check them against `data_SHA256SUMS.txt`. The archive's simulation notebooks
+are not used.
 
 ## Setup
 
-```powershell
-# Wireshark (tshark) must be on PATH for BACnet dissection.
+Python 3.12, CPU only (the published run is CPU and deterministic). Wireshark's `tshark`
+and `editcap` must be on `PATH` (or in `C:/Program Files/Wireshark` on Windows).
+
+```
 uv venv --python 3.12 .venv
-uv pip install --python .venv\Scripts\python.exe -r requirements.txt
+uv pip install -r requirements.lock       # exact versions of the published run
+pytest tests
 ```
 
-## Usage (subset-first)
+Paths are relative to the repository by default. Override with environment variables:
+`BACNET_DATA_DIR` (contains `raw/`, `interim/`, `processed/`), `BACNET_RESULTS_DIR`,
+`BACNET_DEVICE` (`cpu`), `BACNET_TORCH_THREADS` (the published run used 1).
 
-```powershell
-$py = ".venv\Scripts\python.exe"
-& $py -m src.pcap.extract --file Normal-traffic.pcap --max-packets 300000
-& $py -m experiments.phase1_characterize --file Normal-traffic.pcap
+## Reproduce
+
+```
+python -m experiments.run_all --full --retrain --jobs 4
 ```
 
-## Reproduce everything
+This extracts the captures, builds features and labels, trains the TCN autoencoder, runs
+every phase below, renders the figures and writes `paper/generated/` (all numbers and
+tables of the article). On a 12-core CPU the run takes a few hours; phases 6b and 12b are the
+longest. Every result file carries a `provenance` block (versions, git commit, config hash,
+data checksums), and per-window scores are saved under `results/scores/`.
 
-**`--full` is required, not optional.** The published numbers come from full extraction: the
-`subset.max_packets: 1500000` path yields 395 benign windows, whereas the paper's 769-window
-benign capture (split 539/116/114, 69 within-block test windows) needs the whole capture.
-Extraction is cheap — the benign capture is ~96 s, all six ~40 min.
+| Phase | Script | What it measures | Article |
+|---|---|---|---|
+| 3 | `phase3_train_tcnae` | train the TCN autoencoder; loss curves | Supp. S1 |
+| 4 | `phase4_mcusum` | MCUSUM calibration; held-in and raw-capture alarms | Sec. 4, 6.6 |
+| 5b–5e | `phase5b_inject_explain`, `phase5c_…`, `phase5d_…`, `phase5e_…` | attribution vs injected ground truth; seed-depth sweep | Sec. 6.7 |
+| 6, 7, 11 | `phase6_baselines`, `phase7_multiseed`, `phase11_equivalence` | detection at s = 1, 10 seeds, TOST | Sec. 6.1 |
+| 6b, 6d | `phase6b_covert_within`, `phase6d_covert_within_sweep` | covert detection within each capture | Sec. 6.3 |
+| 8 | `phase8_doseresponse` | detection vs attack severity | Sec. 6.2 |
+| 9 | `phase9_feature_ablation` | feature-provenance ablation | Sec. 6.2, Supp. S7 |
+| 10, 10b | `phase10_protocol_leakage`, `phase10b_leakage_stats` | leakage protocols below the ceiling | Sec. 6.5, Supp. S5 |
+| 12, 12b | `phase12_drift_adaptation`, `phase12b_feature_factorial` | out-of-day false alarms and adaptation | Sec. 6.6, Supp. S6 |
+| 13, 14 | `phase13_benign_controls`, `phase14_effect_size` | benign controls; attack size in σ and Mahalanobis units | Sec. 6.1–6.2 |
+| 15 | `phase15_shape_location` | shape vs location of the cross-capture shift | Sec. 6.6, Supp. S6 |
+| 16 | `phase16_signature_fidelity` | injected vs real attack signatures | Sec. 6.3, Supp. S4 |
+| 17 | `phase17_covert_observability` | is the covert channel observable in each capture? | Sec. 6.3, Supp. S3 |
+| — | `make_survey_stats` | survey prevalence of the checklist items | Sec. 7, Supp. S8 |
+| — | `make_tables`, `make_figures`, `make_audit_figures`, `make_revision_figures` | numbers, tables and figures | all |
 
-Omit `--retrain` to reuse the committed `results/model/tcn_ae.pt` behind the published tables;
-`--retrain` refits the autoencoder and will not reproduce them bit-for-bit on different hardware.
+## Layout
 
-```powershell
-$py = ".venv\Scripts\python.exe"
-& $py -m experiments.run_all --full             # extract -> features -> labels -> detect -> explain -> baselines
-& $py -m experiments.phase7_multiseed           # 6-seed AUC CIs + significance
-& $py -m experiments.make_figures               # all paper figures
-# paper: cd paper; latexmk -pdf main.tex
-```
-Extraction is idempotent (cached parquet) and per-window error vectors are cached, so re-runs are cheap. All computed artifacts (`data/`, `results/`) are committed; only the 3.9 GB raw pcaps are not.
+| Path | Contents |
+|---|---|
+| `configs/default.yaml` | network identities, object maps, attack time ranges, model and chart settings, seeds |
+| `src/pcap/` | `tshark` extraction to per-packet and per-value parquet |
+| `src/features/` | windowed features (`windowize.py`), feature groups (`groups.py`) |
+| `src/labels/` | window labels from the dataset's documented time ranges |
+| `src/attacks/inject.py` | documented attack transformations with a severity parameter |
+| `src/models/` | TCN autoencoder, training, baselines, dataset assembly |
+| `src/monitor/mcusum.py` | Crosier MCUSUM and threshold calibration |
+| `src/explain/` | SHAP, corr-max and attribution scoring |
+| `src/eval/` | held-out evaluation, statistics, effect sizes, two-sample tests, score logs |
+| `experiments/` | one script per phase (table above) |
+| `results/` | result JSON, per-window scores, model, figures, survey coding |
+| `tests/` | unit tests |
 
-## Results (leakage-free, held-out evaluation)
+## Survey data
 
-These are the honest numbers after the leakage-free refactor (an earlier leaky setup reported ~1.0 everywhere — see the paper's discussion).
+`results/survey_verified.json` (checklist verdicts with verbatim quotes) and
+`results/survey_gt_coding.json` (ground-truth source, attack-strength variation and headline
+score, independently verified) hold the coding of the surveyed papers; no third-party text
+beyond short quotes is included.
 
-These are the numbers in the manuscript (`results/*.json`); keep the two in sync when re-running.
+## Licence and citation
 
-- **Detection (held-out injection ROC-AUC, 6 seeds):** the benchmark is **saturated** — PCA, DenseAE and TCN-AE all sit at **1.000 ± 0.000** on both physical attacks, OC-SVM within 0.012, Isolation Forest trailing at 0.94–0.96. Differences fall inside their confidence intervals, so **this benchmark cannot rank detectors** and the deep model earns no measurable advantage.
-- **Covert channel** is the one non-saturated case. Measured *within* its own capture (not by cross-capture injection): best-detector mean **0.84** (OC-SVM), ranging 0.23 (PCA, plaintext capture — below chance) to 1.00 (hash capture).
-- **Held-out benign false-alarm rate: 0** (0 of 69 test windows). **Cross-day raw-capture detection fails**: the same calibrated chart alarms on 100% of windows, including the covert capture's own 1575 benign windows.
-- **Explanation (top-K, held-out injection, n=20/attack):** corr-max and reconstruction-error top-K localize the tampered feature (direct hit 0.95–1.00); total-error SHAP does not (0.00–0.05 on the physical attacks), an exact-McNemar difference at p≈2–4×10⁻⁶. Complementary, not "SHAP > corr-max." Note the *integrated* SHAP row is reported at seed depth M=2 and its top-K score is partly a function of M — see `experiments/phase5d_integrated_shap_audit.py`.
-- **Key caveat:** the test block is small (69 windows) and the dataset is a single simulated capture; the headline contribution is the *leakage-free benchmark, the named pitfalls + evaluation checklist, and an honest negative result* (simple baselines match the deep model), not a new state-of-the-art detector.
-
-## Notes
-
-- Object instance numbers are taken from the **capture** (the simulation notebooks contain
-  instance-number collisions); maps are verified in `configs/default.yaml`.
-- Timing features are **period-relative** (deviation from each stream's own nominal poll
-  period) so covert detection keys on the ±1 s modulation, not the 2 s-vs-180 s simulation
-  base-period artifact.
+MIT licence (`LICENSE`). Please cite the article (`CITATION.cff`).

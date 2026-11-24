@@ -12,7 +12,8 @@ from pathlib import Path
 import numpy as np
 import polars as pl
 
-META_COLS = {"_window_start", "_window_end", "attack_type", "attack_code", "is_attack"}
+META_COLS = {"_window_start", "_window_end", "_timing_ctx_start", "attack_type",
+             "attack_code", "is_attack"}
 
 
 def feature_columns(df: pl.DataFrame) -> list[str]:
@@ -105,6 +106,38 @@ def time_blocks(n: int, fracs: tuple[float, float, float] = (0.7, 0.15, 0.15),
         lo = bounds[b] + (embargo if b > 0 else 0)
         idx[lab].extend(range(lo, bounds[b + 1]))
     return tuple(np.array(sorted(v)) for v in idx)  # type: ignore
+
+
+def adapt_blocks(n: int, val_frac: float = 0.2, n_blocks: int = 10,
+                 min_block: int = 0) -> tuple[np.ndarray, np.ndarray]:
+    """Interleaved adapt-train / adapt-val split of a target capture's benign ADAPTATION
+    windows, given as time-ordered positions 0..n-1.
+
+    Used by the cross-capture adaptation study: whatever is fitted to the target capture
+    (scaler, chart reference, autoencoder weights) is fitted on adapt-train only, and the
+    alarm threshold is then set on the disjoint adapt-val chunks, so no threshold is chosen
+    in-sample. The n positions are cut into `n_blocks` contiguous chunks (fewer when a chunk
+    would be shorter than `min_block` positions); round(n_blocks * val_frac) of them (at
+    least 1, at most n_blocks - 1), at evenly spread INTERIOR positions, are adapt-val and
+    the rest adapt-train (the placement rule of time_blocks). Sequences are later built
+    within chunks, so chunk adjacency does not leak.
+
+    Returns (train_pos, val_pos): sorted int arrays of positions in [0, n). The caller maps
+    them to window indices, e.g. adapt_idx[train_pos]."""
+    if n < 2:
+        raise ValueError(f"adapt_blocks needs at least 2 positions, got {n}")
+    nb = int(n_blocks)
+    if min_block > 0:
+        nb = min(nb, n // int(min_block))
+    nb = max(2, min(nb, n))
+    n_val = int(min(nb - 1, max(1, round(nb * val_frac))))
+    bounds = np.linspace(0, n, nb + 1).astype(int)
+    val_chunks = set(np.unique(np.linspace(0, nb - 1, n_val + 2)[1:-1].round().astype(int)).tolist())
+    tr: list[int] = []
+    va: list[int] = []
+    for b in range(nb):
+        (va if b in val_chunks else tr).extend(range(bounds[b], bounds[b + 1]))
+    return np.array(tr, dtype=int), np.array(va, dtype=int)
 
 
 def contiguous_runs(idx: np.ndarray) -> list[np.ndarray]:

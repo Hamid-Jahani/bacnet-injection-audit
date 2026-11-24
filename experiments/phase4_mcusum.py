@@ -16,6 +16,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
 
+from src.provenance import provenance
 from src.config import load_config, ensure_dir
 from src.eval.runner import error_vectors, load_model, load_split, partition_errors
 from src.models.dataset import load_labeled, to_matrix
@@ -85,8 +86,16 @@ def main() -> None:
 
     out = {"H": round(H, 4), "arl0_target": cfg["mcusum"]["arl0_target"],
            "held_out_benign_fpr": round(fpr_benign, 4), "n_test_windows": len(te),
+           "n_test_alarms": int(test_run["alarm"].sum()),
+           "n_train_windows": len(split["train"]), "n_calib_windows": len(split["calib"]),
+           "n_test_windows_split": len(split["test"]),
+           "n_train_vectors": int(len(E_tr)), "n_calib_vectors": int(len(E_ca)),
+           "calibration_info": {k: (v if isinstance(v, (int, float, str, bool)) or v is None
+                                    else str(v)) for k, v in chart.calibration_info.items()},
            "captures": [{k: v for k, v in r.items() if not k.startswith("_")} for r in rows]}
-    json.dump(out, open(Path(res_dir) / "phase4_detection.json", "w"), indent=2)
+    out["provenance"] = provenance(cfg)
+    with open(Path(res_dir) / "phase4_detection.json", "w", encoding="utf-8") as f:
+        json.dump(out, f, indent=2)
 
     tgt = next((r for r in rows if r["_onset"] >= 0), None)
     if tgt:

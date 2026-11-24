@@ -34,3 +34,8 @@ paper/sn-template/
 Thumbs.db
 .DS_Store
 paper/*.spl
+
+# Local-only result archives (not part of the public release)
+results/_stale_pre_canonical/
+results/_published_backup/
+dev_results/

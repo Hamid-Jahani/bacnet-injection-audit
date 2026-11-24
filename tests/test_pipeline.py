@@ -24,30 +24,45 @@ def test_derived_features():
 
 
 def test_timing_clean_vs_covert():
-    cfg_apdu = 3
-    # one chiller round = a tight burst of 3 packets; rounds repeat every `period` s.
-    def make_packets(periods):
-        t, cur = [], 1000.0
-        for p in periods:
-            t += [cur, cur + 0.01, cur + 0.02]   # burst
-            cur += p
-        return pl.DataFrame({"src": ["10.0.0.1"] * len(t), "apdu_type": [cfg_apdu] * len(t),
-                             "time": t})
+    """Timing features follow the chiller's value-UPDATE instants (the covert channel shifts
+    each 180 s update by -1 s or +1 s), not the client's ~1 s polling cadence."""
+    cfg_apdu, ip = 3, "10.0.0.1"
 
-    # clean: 30 rounds at exactly 180 s -> near-zero +/-1 mass
-    clean = make_packets([180.0] * 30)
-    ws = np.array([clean["time"].max() - 60])
-    tc = _timing(clean, "10.0.0.1", cfg_apdu, ws, 60.0, 20)
+    def make(periods, objects=("0,1", "0,2")):
+        # polls every 1.0 s per object; every object's value changes at each update instant
+        ups = 1000.0 + np.concatenate([[0.0], np.cumsum(periods)])
+        t_end = ups[-1] + 30.0
+        rows = []
+        for j, ok in enumerate(objects):
+            for t in np.arange(1000.0 + 0.05 * j, t_end, 1.0):
+                rows.append((float(t), ok, float(np.searchsorted(ups, t, side="right"))))
+        vals = pl.DataFrame(rows, schema=["time", "obj_key", "value"], orient="row")
+        pkts = pl.DataFrame({"src": [ip] * vals.height, "apdu_type": [cfg_apdu] * vals.height,
+                             "time": vals["time"]})
+        return pkts, vals
+
+    # clean: 30 updates exactly 180 s apart -> no +/-1 s mass
+    pk, va = make([180.0] * 30)
+    ws = np.array([va["time"].max() - 60])
+    tc = _timing(pk, va, ip, cfg_apdu, ws, 60.0, 20)
     assert tc["timing_p_minus1"][0] == 0.0 and tc["timing_p_plus1"][0] == 0.0
     assert tc["timing_frac_ge_0p8"][0] == 0.0
+    assert abs(tc["timing_iat_mean"][0] - 180.0) < 1e-6
+    assert not np.isnan(tc["_timing_ctx_start"][0])
 
-    # covert: rounds modulated by +/-1 s (bits) -> high +/-1 mass
-    rng = [180.0 + (1.0 if i % 2 else -1.0) for i in range(30)]
-    cov = make_packets(rng)
-    wsc = np.array([cov["time"].max() - 60])
-    tv = _timing(cov, "10.0.0.1", cfg_apdu, wsc, 60.0, 20)
+    # covert: each update shifted by +/-1 s (bits) -> large +/-1 mass around the median
+    pkv, vav = make([180.0 + (1.0 if i % 2 else -1.0) for i in range(30)])
+    wsc = np.array([vav["time"].max() - 60])
+    tv = _timing(pkv, vav, ip, cfg_apdu, wsc, 60.0, 20)
     assert tv["timing_p_minus1"][0] + tv["timing_p_plus1"][0] > 0.8
     assert tv["timing_peak_score"][0] > tc["timing_peak_score"][0]
+
+    # constant values -> no update instants -> placeholder row, NaN look-back start
+    pk0, va0 = make([180.0] * 30)
+    va0 = va0.with_columns(pl.lit(1.0).alias("value"))
+    t0 = _timing(pk0, va0, ip, cfg_apdu, ws, 60.0, 20)
+    assert t0["timing_peak_score"][0] == 0.0 and np.isnan(t0["_timing_ctx_start"][0])
+    assert t0["timing_packet_count"][0] > 0
 
 
 def test_iso_epoch_and_codes():
@@ -119,6 +134,10 @@ def test_all_phase_modules_import():
               "experiments.phase5e_msweep_report", "experiments.phase8_doseresponse",
               "experiments.phase9_feature_ablation", "experiments.phase10_protocol_leakage",
               "experiments.phase11_equivalence", "experiments.phase12_drift_adaptation",
+              "experiments.phase6d_covert_within_sweep", "experiments.phase10b_leakage_stats",
+              "experiments.phase12b_feature_factorial", "experiments.phase13_benign_controls",
+              "experiments.phase14_effect_size", "experiments.phase15_shape_location",
+              "experiments.phase16_signature_fidelity", "experiments.phase17_covert_observability",
               "experiments.verify_paper_numbers",
               "experiments.make_figures", "experiments.run_all"]:
         importlib.import_module(m)

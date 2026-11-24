@@ -36,7 +36,7 @@ bacnet:
 # Network identities (from Data-in-Brief Fig 3)
 controllers:
   ahu:     { ip: "172.120.236.61", device_id: 1110, period_s: 5 }
-  chiller: { ip: "172.120.236.60", device_id: 1160, period_s: 2 }   # covert sim uses 180 s
+  chiller: { ip: "172.120.236.60", device_id: 1160, period_s: 2 }   # value-update period 180 s (10 s in CCA-encryption's covert segment)
   vav:     { ip: "172.120.236.62", device_id: 1162, period_s: 5 }
   weather: { ip: "172.120.236.63", device_id: 2330, period_s: 2 }
 hosts:
@@ -114,8 +114,9 @@ files:
 windowing:
   window_s: 60
   stride_s: 30
-  k_rounds: 20   # trailing chiller poll-rounds for period-relative timing features
-  # covert timing features key off each chiller stream's nominal inter-arrival period.
+  k_rounds: 20   # trailing chiller value-UPDATE intervals for the period-relative timing
+  # features (src/features/windowize.py:_timing); the covert channel shifts each update
+  # instant by -1 s or +1 s per bit, so features key off the stream's own update period.
 
 # Ground-truth feature attribution per attack. MUST match exactly what
 # src/attacks/inject.py writes, so the explanation metric is not biased by listing
@@ -127,12 +128,9 @@ attack_ground_truth:
   modifying:                          # injector writes: both pump statuses + recomputed violation
     direct:   [pump_status, condenser_pump_status]
     indirect: [pump_flow_violation]
-  covert:                             # injector replaces only the PERIOD-RELATIVE timing cols;
-    # timing_peak_score = p_minus1 + p_plus1; with p_minus1 ~= 0 in the covert pool it
-    # duplicates timing_p_plus1, so it is dropped from the direct list to avoid
-    # double-counting the same signal in the top-K explanation metric.
-    direct:   [timing_iat_err_abs, timing_frac_ge_0p8, timing_p_plus1]
-    indirect: [timing_p_minus1]       # structurally ~0 at this ~1 s base period (dead)
+  covert:                             # injector replaces the five PERIOD-RELATIVE timing cols
+    direct:   [timing_iat_err_abs, timing_frac_ge_0p8, timing_p_minus1, timing_p_plus1]
+    indirect: [timing_peak_score]     # = p_minus1 + p_plus1, derived from two direct columns
 
 split:           # leakage-free, time-blocked split of the NORMAL capture
   # With 20 integer blocks the INTERLEAVED assignment (test/calib spread at interior
