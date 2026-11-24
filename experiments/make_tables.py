@@ -161,7 +161,7 @@ def saturation(o: Out, res: Path) -> None:
         for a in ("falsifying", "modifying"):
             r = S[a][d]
             raw = p7["raw_auc"][a][d]
-            cells.append(f"{f3(r['mean'])} [{f3(min(raw))}, {f3(max(raw))}]")
+            cells.append(f3(r['mean']) + ("" if min(raw) >= 0.9995 else f" ({f3(min(raw))})"))
             o.m(f"sat{ATT_MAC[a]}{DET_MAC[d]}", f3(r["mean"]))
             if p11 and d != p11["reference"]:
                 eq = p11["attacks"][a][d]
@@ -437,8 +437,8 @@ def attribution(o: Out, res: Path) -> None:
     if not c:
         return
     I = c["intervals"]
-    meth = [("error_topK", "Reconstruction error, top-$K$"), ("corrmax", "Corr-max"),
-            ("shap_total", "SHAP, total error")]
+    meth = [("error_topK", "Recon.\\ error"), ("corrmax", "Corr-max"),
+            ("shap_total", "SHAP (total)")]
     rows = []
     for key, name in meth:
         cells = [name]
@@ -447,7 +447,7 @@ def attribution(o: Out, res: Path) -> None:
             cells += [f3(x["direct_hit@K"]["rate"], 2), f3(x["indirect_hit@K"]["rate"], 2)]
         rows.append(" & ".join(cells) + r" \\")
     if e:
-        cells = [r"SHAP, integrated ($M{=}1\ldots K$)"]
+        cells = [r"SHAP (integr.)"]
         for a in ("falsifying", "modifying", "covert"):
             dm = e["attacks"][a]["direct_hit_by_M"]
             im = e["attacks"][a]["indirect_hit_by_M"]
@@ -613,7 +613,7 @@ def shift(o: Out, res: Path) -> None:
     b = load(res, "phase12b_feature_factorial")
     nb = None
     if b:
-        nb = (b.get("summary") or {}).get("neither")
+        nb = (b.get("cells", {}).get("neither") or {}).get("strategies_summary")
     caps = d["captures"]
     n = sum(c["strategies"]["source"]["n_eval_scored"] for c in caps.values())
     al = sum(c["strategies"]["source"]["alarms_eval"] for c in caps.values())
@@ -760,9 +760,131 @@ def supplementary(o: Out, res: Path) -> None:
         o.table("tabS_survey_rows.tex", "\n".join(rows))
 
 
+def factorial(o: Out, res: Path) -> None:
+    d = load(res, "phase12b_feature_factorial")
+    if not d:
+        return
+    CELL = {"all": "All", "no_calendar": "NoCal", "no_placeholder": "NoPlace", "neither": "Neither"}
+    for cell, C in CELL.items():
+        t = d["table"].get(cell)
+        if not t:
+            continue
+        ben = [t[f"{c}_benign_alarm"] for c in CAP_MAC]
+        o.m(f"fac{C}N", str(t["n_features"]))
+        o.m(f"fac{C}BenMin", f3(min(ben), 2))
+        o.m(f"fac{C}BenMax", f3(max(ben), 2))
+        ss = d["cells"][cell].get("strategies_summary") or {}
+        for st, M in STRAT_MAC.items():
+            if st in ss:
+                o.m(f"fac{C}{M}Fpr", f3(ss[st]["fpr_heldout_benign"], 2))
+                o.m(f"fac{C}{M}Tpr", f3(ss[st]["tpr_covert"], 2))
+    dg = d.get("diagnostic_published_model", {}).get("captures", {})
+    shares = {}
+    const = []
+    for cap, v in dg.items():
+        cm = v["benign"]["corrmax"]["share_G2"]
+        for g, x in cm.items():
+            shares.setdefault(g, []).append(x)
+        for k, x in v["benign"].items():
+            if "constant" in k and isinstance(x, dict) and "share_G2" in x:
+                const.append(x["share_G2"])
+    for g, M in (("calendar", "Cal"), ("placeholder", "Place"), ("hvac_other", "Hvac")):
+        if g in shares:
+            o.m(f"diag{M}Min", fpct(min(shares[g])))
+            o.m(f"diag{M}Max", fpct(max(shares[g])))
+    if const:
+        o.m("diagConstMin", fpct(min(const)))
+        o.m("diagConstMax", fpct(max(const)))
+
+def review_fixes(o: Out, res: Path, cfg: dict) -> None:
+    """Macros added after the internal review: leakage magnitudes, exact CP bounds,
+    shape-location in the reduced space, survey counts, evaluation-half weekdays,
+    supplementary tables for the feature factorial and the benign controls."""
+    from src.eval.stats import clopper_pearson_ci
+    b = load(res, "phase10b_leakage_stats")
+    if b:
+        fam = b["summary"]["global_scaler"]["family"]["severities"]
+        for p_, P in (("random_split_pinned", "Pin"), ("random_split", "Rs")):
+            vals = [abs(x["delta"]["mean"]) for a in b["cells"][p_].values() for sv, cc in a.items()
+                    if float(sv) in fam for x in cc.values()]
+            o.m(f"leak{P}AbsMax", f3(max(vals), 2))
+        # detectors that change at s = 1 under the pinned protocol
+        c1 = [abs(b["cells"]["random_split_pinned"][a]["1.0"][d]["delta"]["mean"])
+              for a in b["cells"]["random_split_pinned"] for d in DET
+              if "1.0" in b["cells"]["random_split_pinned"][a]]
+        if c1:
+            o.m("leakPinAtOneMax", f3(max(c1), 2))
+    p4 = load(res, "phase4_detection")
+    if p4:
+        n, k = p4["n_test_windows"], p4["n_test_alarms"]
+        lo, hi = clopper_pearson_ci(k, n)
+        lo1, hi1 = clopper_pearson_ci(k, n, level=0.90)
+        o.m("cpTwo", fpct(hi, 1))
+        o.m("cpOne", fpct(hi1, 1))
+    d15 = load(res, "phase15_shape_location")
+    if d15:
+        sp = d15["summary"]["by_kind_and_space"]["cross_capture"].get("error_neither")
+        if sp:
+            o.m("slNeitherSupported", f"{sp['supported']} of {sp['n']}")
+    sv = load(res, "survey_stats")
+    if sv:
+        o.m("surveyUnscored", str(sv["frame_n"] - sv["scored_n"]))
+    d12 = load(res, "phase12_drift_adaptation")
+    if d12:
+        o.m("nModelSeeds", str(len(d12["model_seeds"]) if isinstance(d12["model_seeds"], list) else d12["model_seeds"]))
+    # weekdays present in the evaluation half but absent from the adaptation half
+    import datetime as dt
+    import polars as pl
+    from src.models.dataset import load_labeled
+    days = set()
+    for stem in CAP_MAC:
+        try:
+            df = load_labeled(stem, cfg["paths"]["processed_dir"]).filter(pl.col("attack_type") == "normal")
+        except Exception:
+            continue
+        ws = df["_window_start"].cast(pl.Float64).to_numpy()
+        # the phase-12 benign segment is the longest contiguous run (the stray window 0 is excluded)
+        brk = np.where(np.diff(ws) > 1.5 * cfg["windowing"]["stride_s"])[0] + 1
+        runs = np.split(ws, brk)
+        seg = max(runs, key=len)
+        h = len(seg) // 2
+        wd = lambda a: {dt.datetime.fromtimestamp(x, dt.timezone.utc).strftime("%A") for x in a}
+        days |= wd(seg[h:]) - wd(seg[:h])
+    if days:
+        order = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"]
+        dd = [x for x in order if x in days]
+        o.m("shiftNewDays", ", ".join(dd[:-1]) + (" and " if len(dd) > 1 else "") + dd[-1])
+    # supplementary: feature factorial per capture
+    f12 = load(res, "phase12b_feature_factorial")
+    if f12:
+        rows = []
+        for cell, name in (("all", "All"), ("no_calendar", "No calendar"),
+                           ("no_placeholder", "No placeholder"), ("neither", "Neither")):
+            t = f12["table"].get(cell)
+            if not t:
+                continue
+            cells = [name, str(t["n_features"]), f"{t['held_in_fpr']:.2f}"]
+            for c in CAP_MAC:
+                cells += [f"{t[f'{c}_benign_alarm']:.2f}", f"{t[f'{c}_covert_alarm']:.2f}"]
+            ss = f12["cells"][cell].get("strategies_summary") or {}
+            for st in ("refit_reference", "retrain"):
+                cells.append(f"{ss[st]['fpr_heldout_benign']:.2f}" if st in ss else "--")
+            rows.append(" & ".join(cells) + r" \\")
+        o.table("tabS_factorial_rows.tex", "\n".join(rows))
+    # supplementary: benign controls
+    d13 = load(res, "phase13_benign_controls")
+    if d13:
+        rows = []
+        for fam in ("falsifying", "modifying", "covert"):
+            e = d13["equivalence"][fam]
+            for name, dval in e.get("controls_ranked_by_D", [])[:6]:
+                rows.append(" & ".join([fam, name.replace("_", r"\_"), f3(dval, 2)]) + r" \\")
+        o.table("tabS_controls_rows.tex", "\n".join(rows))
+
+
 SECTIONS = [data_numbers, saturation, dose, effect, survey, leakage, observability, controls,
             attribution, shapeloc, signature, covert_within, ablation, shift, pitfalls,
-            supplementary]
+            supplementary, factorial, review_fixes]
 
 
 def main() -> None:
@@ -777,7 +899,7 @@ def main() -> None:
     out_dir = Path(args.out) if args.out else Path(__file__).resolve().parents[1] / "paper" / "generated"
     o = Out(out_dir)
     for fn in SECTIONS:
-        fn(o, res, cfg) if fn is data_numbers else fn(o, res)
+        fn(o, res, cfg) if fn in (data_numbers, review_fixes) else fn(o, res)
     files = o.render()
     if args.check:
         stale = [n for n, t in files.items()

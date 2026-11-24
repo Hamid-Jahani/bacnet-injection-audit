@@ -1,64 +1,869 @@
 {
+  "phase": "phase9_feature_ablation",
   "seeds": [
     42,
     1,
     2,
     3,
     4,
-    5
+    5,
+    6,
+    7,
+    8,
+    9
   ],
+  "severity": 1.0,
+  "detectors": [
+    "PCA",
+    "IsolationForest",
+    "OCSVM",
+    "DenseAE",
+    "TCN-AE"
+  ],
+  "n_features_full": 71,
+  "feature_groups_source": "src/features/groups.py",
+  "auc_estimator": "Mann-Whitney ROC-AUC (ties count 1/2), src/eval/stats.py:auc",
+  "injection_rng": "one np.random.default_rng(seed) per (mode, seed), drawn in the attack order falsifying, modifying, covert",
   "modes": {
     "all": {
+      "description": "every feature (the published configuration)",
       "n_features": 71,
       "auc": {
         "falsifying": {
           "PCA": 1.0,
-          "IsolationForest": 0.9602,
-          "OCSVM": 0.9875,
-          "DenseAE": 0.9977,
+          "IsolationForest": 0.9299,
+          "OCSVM": 0.9841,
+          "DenseAE": 0.9984,
           "TCN-AE": 1.0
         },
         "modifying": {
           "PCA": 1.0,
-          "IsolationForest": 0.9405,
+          "IsolationForest": 0.9186,
           "OCSVM": 1.0,
           "DenseAE": 1.0,
           "TCN-AE": 1.0
         },
         "covert": {
-          "PCA": 0.9975,
-          "IsolationForest": 0.9384,
-          "OCSVM": 0.9981,
-          "DenseAE": 0.9969,
-          "TCN-AE": 1.0
+          "PCA": 0.9934,
+          "IsolationForest": 0.8938,
+          "OCSVM": 0.9475,
+          "DenseAE": 0.948,
+          "TCN-AE": 0.9891
         }
       },
-      "dropped": []
+      "auc_per_seed": {
+        "falsifying": {
+          "PCA": [
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "IsolationForest": [
+            0.919187,
+            0.953686,
+            0.994329,
+            0.897921,
+            0.89414,
+            0.949905,
+            0.896503,
+            0.947543,
+            0.881853,
+            0.963611
+          ],
+          "OCSVM": [
+            0.986767,
+            0.982042,
+            0.986767,
+            0.988185,
+            0.977316,
+            0.985822,
+            0.975425,
+            0.984877,
+            0.98724,
+            0.986295
+          ],
+          "DenseAE": [
+            1.0,
+            0.984405,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "TCN-AE": [
+            1.0,
+            0.999527,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        "modifying": {
+          "PCA": [
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "IsolationForest": [
+            0.970699,
+            0.904537,
+            0.902647,
+            0.911626,
+            0.816635,
+            0.98913,
+            0.849716,
+            0.992439,
+            0.939509,
+            0.90879
+          ],
+          "OCSVM": [
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "DenseAE": [
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "TCN-AE": [
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        "covert": {
+          "PCA": [
+            0.988238,
+            0.99958,
+            0.990128,
+            0.997059,
+            0.99832,
+            0.995169,
+            0.985927,
+            0.99979,
+            0.982147,
+            0.99811
+          ],
+          "IsolationForest": [
+            0.877967,
+            0.869565,
+            0.912833,
+            0.901071,
+            0.888259,
+            0.930477,
+            0.910733,
+            0.924176,
+            0.820941,
+            0.902331
+          ],
+          "OCSVM": [
+            0.976896,
+            0.950641,
+            0.971435,
+            0.925436,
+            0.926906,
+            0.941609,
+            0.955892,
+            0.939929,
+            0.918294,
+            0.967654
+          ],
+          "DenseAE": [
+            0.942659,
+            0.986767,
+            0.951061,
+            0.931527,
+            0.94749,
+            0.950011,
+            0.970594,
+            0.926696,
+            0.918084,
+            0.955051
+          ],
+          "TCN-AE": [
+            1.0,
+            0.979836,
+            1.0,
+            0.974165,
+            1.0,
+            0.99958,
+            0.996009,
+            1.0,
+            0.941609,
+            1.0
+          ]
+        }
+      },
+      "auc_summary": {
+        "falsifying": {
+          "PCA": {
+            "mean": 1.0,
+            "sd": 0.0,
+            "min": 1.0,
+            "max": 1.0,
+            "ci95_t": [
+              1.0,
+              1.0
+            ],
+            "n_seeds": 10
+          },
+          "IsolationForest": {
+            "mean": 0.9299,
+            "sd": 0.0371,
+            "min": 0.8819,
+            "max": 0.9943,
+            "ci95_t": [
+              0.9033,
+              0.9564
+            ],
+            "n_seeds": 10
+          },
+          "OCSVM": {
+            "mean": 0.9841,
+            "sd": 0.0044,
+            "min": 0.9754,
+            "max": 0.9882,
+            "ci95_t": [
+              0.9809,
+              0.9872
+            ],
+            "n_seeds": 10
+          },
+          "DenseAE": {
+            "mean": 0.9984,
+            "sd": 0.0049,
+            "min": 0.9844,
+            "max": 1.0,
+            "ci95_t": [
+              0.9949,
+              1.002
+            ],
+            "n_seeds": 10
+          },
+          "TCN-AE": {
+            "mean": 1.0,
+            "sd": 0.0001,
+            "min": 0.9995,
+            "max": 1.0,
+            "ci95_t": [
+              0.9998,
+              1.0001
+            ],
+            "n_seeds": 10
+          }
+        },
+        "modifying": {
+          "PCA": {
+            "mean": 1.0,
+            "sd": 0.0,
+            "min": 1.0,
+            "max": 1.0,
+            "ci95_t": [
+              1.0,
+              1.0
+            ],
+            "n_seeds": 10
+          },
+          "IsolationForest": {
+            "mean": 0.9186,
+            "sd": 0.0571,
+            "min": 0.8166,
+            "max": 0.9924,
+            "ci95_t": [
+              0.8777,
+              0.9594
+            ],
+            "n_seeds": 10
+          },
+          "OCSVM": {
+            "mean": 1.0,
+            "sd": 0.0,
+            "min": 1.0,
+            "max": 1.0,
+            "ci95_t": [
+              1.0,
+              1.0
+            ],
+            "n_seeds": 10
+          },
+          "DenseAE": {
+            "mean": 1.0,
+            "sd": 0.0,
+            "min": 1.0,
+            "max": 1.0,
+            "ci95_t": [
+              1.0,
+              1.0
+            ],
+            "n_seeds": 10
+          },
+          "TCN-AE": {
+            "mean": 1.0,
+            "sd": 0.0,
+            "min": 1.0,
+            "max": 1.0,
+            "ci95_t": [
+              1.0,
+              1.0
+            ],
+            "n_seeds": 10
+          }
+        },
+        "covert": {
+          "PCA": {
+            "mean": 0.9934,
+            "sd": 0.0063,
+            "min": 0.9821,
+            "max": 0.9998,
+            "ci95_t": [
+              0.9889,
+              0.998
+            ],
+            "n_seeds": 10
+          },
+          "IsolationForest": {
+            "mean": 0.8938,
+            "sd": 0.032,
+            "min": 0.8209,
+            "max": 0.9305,
+            "ci95_t": [
+              0.8709,
+              0.9167
+            ],
+            "n_seeds": 10
+          },
+          "OCSVM": {
+            "mean": 0.9475,
+            "sd": 0.0205,
+            "min": 0.9183,
+            "max": 0.9769,
+            "ci95_t": [
+              0.9328,
+              0.9621
+            ],
+            "n_seeds": 10
+          },
+          "DenseAE": {
+            "mean": 0.948,
+            "sd": 0.0203,
+            "min": 0.9181,
+            "max": 0.9868,
+            "ci95_t": [
+              0.9334,
+              0.9625
+            ],
+            "n_seeds": 10
+          },
+          "TCN-AE": {
+            "mean": 0.9891,
+            "sd": 0.0192,
+            "min": 0.9416,
+            "max": 1.0,
+            "ci95_t": [
+              0.9754,
+              1.0029
+            ],
+            "n_seeds": 10
+          }
+        }
+      },
+      "n_windows": {
+        "falsifying": 46,
+        "modifying": 46,
+        "covert": 69
+      },
+      "dropped": [],
+      "calendar_features_kept": true,
+      "kept_calendar_features": [
+        "dow_cos",
+        "dow_sin",
+        "hour_cos",
+        "hour_sin"
+      ],
+      "attack_columns_changed": {
+        "falsifying": [
+          "capacity_check",
+          "chw_supply_temp",
+          "delta_t",
+          "delta_t_negative",
+          "supply_temp"
+        ],
+        "modifying": [
+          "condenser_pump_status",
+          "pump_flow_violation",
+          "pump_status"
+        ],
+        "covert": [
+          "timing_frac_ge_0p8",
+          "timing_iat_err_abs",
+          "timing_p_minus1",
+          "timing_p_plus1",
+          "timing_peak_score"
+        ]
+      },
+      "attack_columns_visible": {
+        "falsifying": [
+          "capacity_check",
+          "chw_supply_temp",
+          "delta_t",
+          "delta_t_negative",
+          "supply_temp"
+        ],
+        "modifying": [
+          "condenser_pump_status",
+          "pump_flow_violation",
+          "pump_status"
+        ],
+        "covert": [
+          "timing_frac_ge_0p8",
+          "timing_iat_err_abs",
+          "timing_p_minus1",
+          "timing_p_plus1",
+          "timing_peak_score"
+        ]
+      },
+      "structural_null": {
+        "falsifying": false,
+        "modifying": false,
+        "covert": false
+      }
     },
     "no_derived": {
+      "description": "drop the hand-built consistency features (src/features/groups.py:DERIVED)",
       "n_features": 63,
       "auc": {
         "falsifying": {
-          "PCA": 0.9792,
-          "IsolationForest": 0.6019,
-          "OCSVM": 0.2888,
-          "DenseAE": 0.7001,
-          "TCN-AE": 0.8774
+          "PCA": 0.9956,
+          "IsolationForest": 0.5946,
+          "OCSVM": 0.2675,
+          "DenseAE": 0.7112,
+          "TCN-AE": 0.9287
         },
         "modifying": {
           "PCA": 1.0,
-          "IsolationForest": 0.8679,
+          "IsolationForest": 0.9432,
           "OCSVM": 1.0,
-          "DenseAE": 1.0,
+          "DenseAE": 0.9991,
           "TCN-AE": 1.0
         },
         "covert": {
-          "PCA": 0.9968,
-          "IsolationForest": 0.981,
-          "OCSVM": 0.9981,
-          "DenseAE": 0.999,
+          "PCA": 0.9956,
+          "IsolationForest": 0.9289,
+          "OCSVM": 0.9737,
+          "DenseAE": 0.9791,
           "TCN-AE": 1.0
         }
+      },
+      "auc_per_seed": {
+        "falsifying": {
+          "PCA": [
+            0.996219,
+            0.996692,
+            0.99811,
+            0.996219,
+            0.993856,
+            0.993856,
+            0.995747,
+            0.996692,
+            0.997637,
+            0.991021
+          ],
+          "IsolationForest": [
+            0.589792,
+            0.376181,
+            0.64603,
+            0.582231,
+            0.69896,
+            0.634216,
+            0.651701,
+            0.589792,
+            0.575142,
+            0.602079
+          ],
+          "OCSVM": [
+            0.269376,
+            0.267486,
+            0.266068,
+            0.265595,
+            0.269376,
+            0.269849,
+            0.269376,
+            0.266541,
+            0.26465,
+            0.266541
+          ],
+          "DenseAE": [
+            0.536862,
+            0.839319,
+            0.849244,
+            0.892722,
+            0.664934,
+            0.717864,
+            0.793951,
+            0.699433,
+            0.585066,
+            0.533081
+          ],
+          "TCN-AE": [
+            0.952268,
+            0.870983,
+            0.967864,
+            0.917769,
+            0.880907,
+            0.951796,
+            0.937618,
+            0.922495,
+            0.943762,
+            0.941399
+          ]
+        },
+        "modifying": {
+          "PCA": [
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "IsolationForest": [
+            0.902647,
+            0.978261,
+            0.94896,
+            0.937618,
+            0.867202,
+            0.978733,
+            0.912571,
+            0.994329,
+            0.936673,
+            0.974953
+          ],
+          "OCSVM": [
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "DenseAE": [
+            0.991021,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "TCN-AE": [
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        "covert": {
+          "PCA": [
+            0.986978,
+            1.0,
+            0.988448,
+            1.0,
+            1.0,
+            1.0,
+            0.992439,
+            1.0,
+            0.988028,
+            1.0
+          ],
+          "IsolationForest": [
+            0.925856,
+            0.901491,
+            0.916824,
+            0.914094,
+            0.927326,
+            0.94581,
+            0.94854,
+            0.962403,
+            0.881643,
+            0.964713
+          ],
+          "OCSVM": [
+            0.978576,
+            0.989078,
+            0.981516,
+            0.968284,
+            0.961353,
+            0.976265,
+            0.979416,
+            0.972275,
+            0.94476,
+            0.985507
+          ],
+          "DenseAE": [
+            0.984667,
+            0.989498,
+            0.987398,
+            0.966814,
+            0.989498,
+            0.996219,
+            0.969964,
+            0.991388,
+            0.958412,
+            0.956732
+          ],
+          "TCN-AE": [
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            0.99958,
+            1.0
+          ]
+        }
+      },
+      "auc_summary": {
+        "falsifying": {
+          "PCA": {
+            "mean": 0.9956,
+            "sd": 0.0021,
+            "min": 0.991,
+            "max": 0.9981,
+            "ci95_t": [
+              0.9941,
+              0.9971
+            ],
+            "n_seeds": 10
+          },
+          "IsolationForest": {
+            "mean": 0.5946,
+            "sd": 0.0861,
+            "min": 0.3762,
+            "max": 0.699,
+            "ci95_t": [
+              0.533,
+              0.6562
+            ],
+            "n_seeds": 10
+          },
+          "OCSVM": {
+            "mean": 0.2675,
+            "sd": 0.0019,
+            "min": 0.2647,
+            "max": 0.2698,
+            "ci95_t": [
+              0.2661,
+              0.2688
+            ],
+            "n_seeds": 10
+          },
+          "DenseAE": {
+            "mean": 0.7112,
+            "sd": 0.1315,
+            "min": 0.5331,
+            "max": 0.8927,
+            "ci95_t": [
+              0.6172,
+              0.8053
+            ],
+            "n_seeds": 10
+          },
+          "TCN-AE": {
+            "mean": 0.9287,
+            "sd": 0.0314,
+            "min": 0.871,
+            "max": 0.9679,
+            "ci95_t": [
+              0.9062,
+              0.9511
+            ],
+            "n_seeds": 10
+          }
+        },
+        "modifying": {
+          "PCA": {
+            "mean": 1.0,
+            "sd": 0.0,
+            "min": 1.0,
+            "max": 1.0,
+            "ci95_t": [
+              1.0,
+              1.0
+            ],
+            "n_seeds": 10
+          },
+          "IsolationForest": {
+            "mean": 0.9432,
+            "sd": 0.0402,
+            "min": 0.8672,
+            "max": 0.9943,
+            "ci95_t": [
+              0.9144,
+              0.972
+            ],
+            "n_seeds": 10
+          },
+          "OCSVM": {
+            "mean": 1.0,
+            "sd": 0.0,
+            "min": 1.0,
+            "max": 1.0,
+            "ci95_t": [
+              1.0,
+              1.0
+            ],
+            "n_seeds": 10
+          },
+          "DenseAE": {
+            "mean": 0.9991,
+            "sd": 0.0028,
+            "min": 0.991,
+            "max": 1.0,
+            "ci95_t": [
+              0.9971,
+              1.0011
+            ],
+            "n_seeds": 10
+          },
+          "TCN-AE": {
+            "mean": 1.0,
+            "sd": 0.0,
+            "min": 1.0,
+            "max": 1.0,
+            "ci95_t": [
+              1.0,
+              1.0
+            ],
+            "n_seeds": 10
+          }
+        },
+        "covert": {
+          "PCA": {
+            "mean": 0.9956,
+            "sd": 0.0059,
+            "min": 0.987,
+            "max": 1.0,
+            "ci95_t": [
+              0.9914,
+              0.9998
+            ],
+            "n_seeds": 10
+          },
+          "IsolationForest": {
+            "mean": 0.9289,
+            "sd": 0.0267,
+            "min": 0.8816,
+            "max": 0.9647,
+            "ci95_t": [
+              0.9097,
+              0.948
+            ],
+            "n_seeds": 10
+          },
+          "OCSVM": {
+            "mean": 0.9737,
+            "sd": 0.013,
+            "min": 0.9448,
+            "max": 0.9891,
+            "ci95_t": [
+              0.9644,
+              0.983
+            ],
+            "n_seeds": 10
+          },
+          "DenseAE": {
+            "mean": 0.9791,
+            "sd": 0.0146,
+            "min": 0.9567,
+            "max": 0.9962,
+            "ci95_t": [
+              0.9686,
+              0.9895
+            ],
+            "n_seeds": 10
+          },
+          "TCN-AE": {
+            "mean": 1.0,
+            "sd": 0.0001,
+            "min": 0.9996,
+            "max": 1.0,
+            "ci95_t": [
+              0.9999,
+              1.0001
+            ],
+            "n_seeds": 10
+          }
+        }
+      },
+      "n_windows": {
+        "falsifying": 46,
+        "modifying": 46,
+        "covert": 69
       },
       "dropped": [
         "capacity_check",
@@ -69,9 +874,59 @@
         "pump_flow_violation",
         "return_temp",
         "supply_temp"
-      ]
+      ],
+      "calendar_features_kept": true,
+      "kept_calendar_features": [
+        "dow_cos",
+        "dow_sin",
+        "hour_cos",
+        "hour_sin"
+      ],
+      "attack_columns_changed": {
+        "falsifying": [
+          "capacity_check",
+          "chw_supply_temp",
+          "delta_t",
+          "delta_t_negative",
+          "supply_temp"
+        ],
+        "modifying": [
+          "condenser_pump_status",
+          "pump_flow_violation",
+          "pump_status"
+        ],
+        "covert": [
+          "timing_frac_ge_0p8",
+          "timing_iat_err_abs",
+          "timing_p_minus1",
+          "timing_p_plus1",
+          "timing_peak_score"
+        ]
+      },
+      "attack_columns_visible": {
+        "falsifying": [
+          "chw_supply_temp"
+        ],
+        "modifying": [
+          "condenser_pump_status",
+          "pump_status"
+        ],
+        "covert": [
+          "timing_frac_ge_0p8",
+          "timing_iat_err_abs",
+          "timing_p_minus1",
+          "timing_p_plus1",
+          "timing_peak_score"
+        ]
+      },
+      "structural_null": {
+        "falsifying": false,
+        "modifying": false,
+        "covert": false
+      }
     },
     "no_physical": {
+      "description": "keep only network, BACnet, timing and calendar columns (groups.NETWORKISH_PREFIX / NETWORKISH_EXACT); calendar sin/cos are kept",
       "n_features": 24,
       "auc": {
         "falsifying": {
@@ -89,12 +944,378 @@
           "TCN-AE": 0.5
         },
         "covert": {
-          "PCA": 0.9959,
-          "IsolationForest": 0.9972,
-          "OCSVM": 0.9962,
-          "DenseAE": 0.9955,
+          "PCA": 0.9968,
+          "IsolationForest": 0.8955,
+          "OCSVM": 0.9928,
+          "DenseAE": 0.982,
           "TCN-AE": 1.0
         }
+      },
+      "auc_per_seed": {
+        "falsifying": {
+          "PCA": [
+            0.5,
+            0.5,
+            0.5,
+            0.5,
+            0.5,
+            0.5,
+            0.5,
+            0.5,
+            0.5,
+            0.5
+          ],
+          "IsolationForest": [
+            0.5,
+            0.5,
+            0.5,
+            0.5,
+            0.5,
+            0.5,
+            0.5,
+            0.5,
+            0.5,
+            0.5
+          ],
+          "OCSVM": [
+            0.5,
+            0.5,
+            0.5,
+            0.5,
+            0.5,
+            0.5,
+            0.5,
+            0.5,
+            0.5,
+            0.5
+          ],
+          "DenseAE": [
+            0.5,
+            0.5,
+            0.5,
+            0.5,
+            0.5,
+            0.5,
+            0.5,
+            0.5,
+            0.5,
+            0.5
+          ],
+          "TCN-AE": [
+            0.5,
+            0.5,
+            0.5,
+            0.5,
+            0.5,
+            0.5,
+            0.5,
+            0.5,
+            0.5,
+            0.5
+          ]
+        },
+        "modifying": {
+          "PCA": [
+            0.5,
+            0.5,
+            0.5,
+            0.5,
+            0.5,
+            0.5,
+            0.5,
+            0.5,
+            0.5,
+            0.5
+          ],
+          "IsolationForest": [
+            0.5,
+            0.5,
+            0.5,
+            0.5,
+            0.5,
+            0.5,
+            0.5,
+            0.5,
+            0.5,
+            0.5
+          ],
+          "OCSVM": [
+            0.5,
+            0.5,
+            0.5,
+            0.5,
+            0.5,
+            0.5,
+            0.5,
+            0.5,
+            0.5,
+            0.5
+          ],
+          "DenseAE": [
+            0.5,
+            0.5,
+            0.5,
+            0.5,
+            0.5,
+            0.5,
+            0.5,
+            0.5,
+            0.5,
+            0.5
+          ],
+          "TCN-AE": [
+            0.5,
+            0.5,
+            0.5,
+            0.5,
+            0.5,
+            0.5,
+            0.5,
+            0.5,
+            0.5,
+            0.5
+          ]
+        },
+        "covert": {
+          "PCA": [
+            0.990758,
+            0.99916,
+            0.988868,
+            1.0,
+            1.0,
+            1.0,
+            0.9979,
+            1.0,
+            0.991808,
+            1.0
+          ],
+          "IsolationForest": [
+            0.900441,
+            0.885948,
+            0.922705,
+            0.878807,
+            0.901281,
+            0.885738,
+            0.920815,
+            0.8933,
+            0.856123,
+            0.909473
+          ],
+          "OCSVM": [
+            0.987188,
+            1.0,
+            0.987398,
+            0.995169,
+            0.99895,
+            0.9979,
+            0.982567,
+            0.99958,
+            0.982147,
+            0.996639
+          ],
+          "DenseAE": [
+            0.979836,
+            0.990968,
+            0.965133,
+            0.983827,
+            0.992018,
+            0.965974,
+            0.986347,
+            0.99916,
+            0.973955,
+            0.982357
+          ],
+          "TCN-AE": [
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ]
+        }
+      },
+      "auc_summary": {
+        "falsifying": {
+          "PCA": {
+            "mean": 0.5,
+            "sd": 0.0,
+            "min": 0.5,
+            "max": 0.5,
+            "ci95_t": [
+              0.5,
+              0.5
+            ],
+            "n_seeds": 10
+          },
+          "IsolationForest": {
+            "mean": 0.5,
+            "sd": 0.0,
+            "min": 0.5,
+            "max": 0.5,
+            "ci95_t": [
+              0.5,
+              0.5
+            ],
+            "n_seeds": 10
+          },
+          "OCSVM": {
+            "mean": 0.5,
+            "sd": 0.0,
+            "min": 0.5,
+            "max": 0.5,
+            "ci95_t": [
+              0.5,
+              0.5
+            ],
+            "n_seeds": 10
+          },
+          "DenseAE": {
+            "mean": 0.5,
+            "sd": 0.0,
+            "min": 0.5,
+            "max": 0.5,
+            "ci95_t": [
+              0.5,
+              0.5
+            ],
+            "n_seeds": 10
+          },
+          "TCN-AE": {
+            "mean": 0.5,
+            "sd": 0.0,
+            "min": 0.5,
+            "max": 0.5,
+            "ci95_t": [
+              0.5,
+              0.5
+            ],
+            "n_seeds": 10
+          }
+        },
+        "modifying": {
+          "PCA": {
+            "mean": 0.5,
+            "sd": 0.0,
+            "min": 0.5,
+            "max": 0.5,
+            "ci95_t": [
+              0.5,
+              0.5
+            ],
+            "n_seeds": 10
+          },
+          "IsolationForest": {
+            "mean": 0.5,
+            "sd": 0.0,
+            "min": 0.5,
+            "max": 0.5,
+            "ci95_t": [
+              0.5,
+              0.5
+            ],
+            "n_seeds": 10
+          },
+          "OCSVM": {
+            "mean": 0.5,
+            "sd": 0.0,
+            "min": 0.5,
+            "max": 0.5,
+            "ci95_t": [
+              0.5,
+              0.5
+            ],
+            "n_seeds": 10
+          },
+          "DenseAE": {
+            "mean": 0.5,
+            "sd": 0.0,
+            "min": 0.5,
+            "max": 0.5,
+            "ci95_t": [
+              0.5,
+              0.5
+            ],
+            "n_seeds": 10
+          },
+          "TCN-AE": {
+            "mean": 0.5,
+            "sd": 0.0,
+            "min": 0.5,
+            "max": 0.5,
+            "ci95_t": [
+              0.5,
+              0.5
+            ],
+            "n_seeds": 10
+          }
+        },
+        "covert": {
+          "PCA": {
+            "mean": 0.9968,
+            "sd": 0.0045,
+            "min": 0.9889,
+            "max": 1.0,
+            "ci95_t": [
+              0.9936,
+              1.0001
+            ],
+            "n_seeds": 10
+          },
+          "IsolationForest": {
+            "mean": 0.8955,
+            "sd": 0.0202,
+            "min": 0.8561,
+            "max": 0.9227,
+            "ci95_t": [
+              0.881,
+              0.9099
+            ],
+            "n_seeds": 10
+          },
+          "OCSVM": {
+            "mean": 0.9928,
+            "sd": 0.0072,
+            "min": 0.9821,
+            "max": 1.0,
+            "ci95_t": [
+              0.9876,
+              0.9979
+            ],
+            "n_seeds": 10
+          },
+          "DenseAE": {
+            "mean": 0.982,
+            "sd": 0.0111,
+            "min": 0.9651,
+            "max": 0.9992,
+            "ci95_t": [
+              0.974,
+              0.9899
+            ],
+            "n_seeds": 10
+          },
+          "TCN-AE": {
+            "mean": 1.0,
+            "sd": 0.0,
+            "min": 1.0,
+            "max": 1.0,
+            "ci95_t": [
+              1.0,
+              1.0
+            ],
+            "n_seeds": 10
+          }
+        }
+      },
+      "n_windows": {
+        "falsifying": 46,
+        "modifying": 46,
+        "covert": 69
       },
       "dropped": [
         "ahu_co2",
@@ -144,7 +1365,525 @@
         "vav_zone7_airflow",
         "vav_zone7_temp",
         "vav_zone8_airflow"
-      ]
+      ],
+      "calendar_features_kept": true,
+      "kept_calendar_features": [
+        "dow_cos",
+        "dow_sin",
+        "hour_cos",
+        "hour_sin"
+      ],
+      "attack_columns_changed": {
+        "falsifying": [
+          "capacity_check",
+          "chw_supply_temp",
+          "delta_t",
+          "delta_t_negative",
+          "supply_temp"
+        ],
+        "modifying": [
+          "condenser_pump_status",
+          "pump_flow_violation",
+          "pump_status"
+        ],
+        "covert": [
+          "timing_frac_ge_0p8",
+          "timing_iat_err_abs",
+          "timing_p_minus1",
+          "timing_p_plus1",
+          "timing_peak_score"
+        ]
+      },
+      "attack_columns_visible": {
+        "falsifying": [],
+        "modifying": [],
+        "covert": [
+          "timing_frac_ge_0p8",
+          "timing_iat_err_abs",
+          "timing_p_minus1",
+          "timing_p_plus1",
+          "timing_peak_score"
+        ]
+      },
+      "structural_null": {
+        "falsifying": true,
+        "modifying": true,
+        "covert": false
+      }
+    },
+    "no_calendar": {
+      "description": "drop the calendar sin/cos features (groups.CALENDAR)",
+      "n_features": 67,
+      "auc": {
+        "falsifying": {
+          "PCA": 1.0,
+          "IsolationForest": 0.9587,
+          "OCSVM": 0.9852,
+          "DenseAE": 0.999,
+          "TCN-AE": 1.0
+        },
+        "modifying": {
+          "PCA": 1.0,
+          "IsolationForest": 0.953,
+          "OCSVM": 1.0,
+          "DenseAE": 1.0,
+          "TCN-AE": 1.0
+        },
+        "covert": {
+          "PCA": 0.992,
+          "IsolationForest": 0.9104,
+          "OCSVM": 0.9485,
+          "DenseAE": 0.9586,
+          "TCN-AE": 0.996
+        }
+      },
+      "auc_per_seed": {
+        "falsifying": {
+          "PCA": [
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "IsolationForest": [
+            0.971172,
+            0.972117,
+            0.930057,
+            0.973062,
+            0.909263,
+            0.991021,
+            0.971645,
+            0.951323,
+            0.936673,
+            0.981096
+          ],
+          "OCSVM": [
+            0.988185,
+            0.982987,
+            0.987713,
+            0.98913,
+            0.978261,
+            0.986767,
+            0.976843,
+            0.986295,
+            0.987713,
+            0.988185
+          ],
+          "DenseAE": [
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            0.989603,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "TCN-AE": [
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        "modifying": {
+          "PCA": [
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "IsolationForest": [
+            0.972117,
+            0.946125,
+            0.945652,
+            0.973535,
+            0.960775,
+            0.934783,
+            0.996219,
+            0.87949,
+            0.950851,
+            0.970699
+          ],
+          "OCSVM": [
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "DenseAE": [
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "TCN-AE": [
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        "covert": {
+          "PCA": [
+            0.986347,
+            0.99937,
+            0.983197,
+            0.995589,
+            0.99811,
+            0.994119,
+            0.986978,
+            0.99958,
+            0.981096,
+            0.995589
+          ],
+          "IsolationForest": [
+            0.938878,
+            0.919765,
+            0.94497,
+            0.836799,
+            0.888469,
+            0.939929,
+            0.938668,
+            0.891619,
+            0.900651,
+            0.904432
+          ],
+          "OCSVM": [
+            0.978576,
+            0.951271,
+            0.973115,
+            0.925646,
+            0.929217,
+            0.941609,
+            0.956312,
+            0.940769,
+            0.920605,
+            0.967654
+          ],
+          "DenseAE": [
+            0.9477,
+            0.94623,
+            0.959672,
+            0.94476,
+            0.957992,
+            0.992018,
+            0.978366,
+            0.964923,
+            0.9477,
+            0.94686
+          ],
+          "TCN-AE": [
+            0.992649,
+            1.0,
+            1.0,
+            1.0,
+            0.995169,
+            0.994749,
+            0.992018,
+            0.991808,
+            1.0,
+            0.993279
+          ]
+        }
+      },
+      "auc_summary": {
+        "falsifying": {
+          "PCA": {
+            "mean": 1.0,
+            "sd": 0.0,
+            "min": 1.0,
+            "max": 1.0,
+            "ci95_t": [
+              1.0,
+              1.0
+            ],
+            "n_seeds": 10
+          },
+          "IsolationForest": {
+            "mean": 0.9587,
+            "sd": 0.0259,
+            "min": 0.9093,
+            "max": 0.991,
+            "ci95_t": [
+              0.9402,
+              0.9773
+            ],
+            "n_seeds": 10
+          },
+          "OCSVM": {
+            "mean": 0.9852,
+            "sd": 0.0044,
+            "min": 0.9768,
+            "max": 0.9891,
+            "ci95_t": [
+              0.9821,
+              0.9883
+            ],
+            "n_seeds": 10
+          },
+          "DenseAE": {
+            "mean": 0.999,
+            "sd": 0.0033,
+            "min": 0.9896,
+            "max": 1.0,
+            "ci95_t": [
+              0.9966,
+              1.0013
+            ],
+            "n_seeds": 10
+          },
+          "TCN-AE": {
+            "mean": 1.0,
+            "sd": 0.0,
+            "min": 1.0,
+            "max": 1.0,
+            "ci95_t": [
+              1.0,
+              1.0
+            ],
+            "n_seeds": 10
+          }
+        },
+        "modifying": {
+          "PCA": {
+            "mean": 1.0,
+            "sd": 0.0,
+            "min": 1.0,
+            "max": 1.0,
+            "ci95_t": [
+              1.0,
+              1.0
+            ],
+            "n_seeds": 10
+          },
+          "IsolationForest": {
+            "mean": 0.953,
+            "sd": 0.0314,
+            "min": 0.8795,
+            "max": 0.9962,
+            "ci95_t": [
+              0.9306,
+              0.9755
+            ],
+            "n_seeds": 10
+          },
+          "OCSVM": {
+            "mean": 1.0,
+            "sd": 0.0,
+            "min": 1.0,
+            "max": 1.0,
+            "ci95_t": [
+              1.0,
+              1.0
+            ],
+            "n_seeds": 10
+          },
+          "DenseAE": {
+            "mean": 1.0,
+            "sd": 0.0,
+            "min": 1.0,
+            "max": 1.0,
+            "ci95_t": [
+              1.0,
+              1.0
+            ],
+            "n_seeds": 10
+          },
+          "TCN-AE": {
+            "mean": 1.0,
+            "sd": 0.0,
+            "min": 1.0,
+            "max": 1.0,
+            "ci95_t": [
+              1.0,
+              1.0
+            ],
+            "n_seeds": 10
+          }
+        },
+        "covert": {
+          "PCA": {
+            "mean": 0.992,
+            "sd": 0.0069,
+            "min": 0.9811,
+            "max": 0.9996,
+            "ci95_t": [
+              0.987,
+              0.997
+            ],
+            "n_seeds": 10
+          },
+          "IsolationForest": {
+            "mean": 0.9104,
+            "sd": 0.0336,
+            "min": 0.8368,
+            "max": 0.945,
+            "ci95_t": [
+              0.8864,
+              0.9344
+            ],
+            "n_seeds": 10
+          },
+          "OCSVM": {
+            "mean": 0.9485,
+            "sd": 0.0203,
+            "min": 0.9206,
+            "max": 0.9786,
+            "ci95_t": [
+              0.9339,
+              0.963
+            ],
+            "n_seeds": 10
+          },
+          "DenseAE": {
+            "mean": 0.9586,
+            "sd": 0.0159,
+            "min": 0.9448,
+            "max": 0.992,
+            "ci95_t": [
+              0.9473,
+              0.97
+            ],
+            "n_seeds": 10
+          },
+          "TCN-AE": {
+            "mean": 0.996,
+            "sd": 0.0036,
+            "min": 0.9918,
+            "max": 1.0,
+            "ci95_t": [
+              0.9934,
+              0.9986
+            ],
+            "n_seeds": 10
+          }
+        }
+      },
+      "n_windows": {
+        "falsifying": 46,
+        "modifying": 46,
+        "covert": 69
+      },
+      "dropped": [
+        "dow_cos",
+        "dow_sin",
+        "hour_cos",
+        "hour_sin"
+      ],
+      "calendar_features_kept": false,
+      "kept_calendar_features": [],
+      "attack_columns_changed": {
+        "falsifying": [
+          "capacity_check",
+          "chw_supply_temp",
+          "delta_t",
+          "delta_t_negative",
+          "supply_temp"
+        ],
+        "modifying": [
+          "condenser_pump_status",
+          "pump_flow_violation",
+          "pump_status"
+        ],
+        "covert": [
+          "timing_frac_ge_0p8",
+          "timing_iat_err_abs",
+          "timing_p_minus1",
+          "timing_p_plus1",
+          "timing_peak_score"
+        ]
+      },
+      "attack_columns_visible": {
+        "falsifying": [
+          "capacity_check",
+          "chw_supply_temp",
+          "delta_t",
+          "delta_t_negative",
+          "supply_temp"
+        ],
+        "modifying": [
+          "condenser_pump_status",
+          "pump_flow_violation",
+          "pump_status"
+        ],
+        "covert": [
+          "timing_frac_ge_0p8",
+          "timing_iat_err_abs",
+          "timing_p_minus1",
+          "timing_p_plus1",
+          "timing_peak_score"
+        ]
+      },
+      "structural_null": {
+        "falsifying": false,
+        "modifying": false,
+        "covert": false
+      }
+    }
+  },
+  "calendar_group": [
+    "hour_sin",
+    "hour_cos",
+    "dow_sin",
+    "dow_cos"
+  ],
+  "provenance": {
+    "utc": "2026-11-24T21:56:27+00:00",
+    "python": "3.12.13",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "torch": "2.15.0+cpu",
+    "numpy": "2.5.5",
+    "sklearn": "1.9.1",
+    "torch_threads": 1,
+    "device": "cpu",
+    "git": "5161d85+dirty",
+    "config_sha256": "fb32b8b32a7e4173fa50a9cb4d51ad41eb44f0ee480869fb904b650c1b430dad",
+    "data": {
+      "CCA-encryption.labeled.parquet": "c4a9147716cc3c33",
+      "CCA-hash.labeled.parquet": "97fa7a83bdc4d874",
+      "CCA-plaintext.labeled.parquet": "75f7c3316ae39090",
+      "Falsifying-in-chiller.labeled.parquet": "6b5654dbd256d567",
+      "Modifying-in-chiller.labeled.parquet": "d225b2e90cc72aec",
+      "Normal-traffic.labeled.parquet": "988a19c19a385823"
     }
   }
 }

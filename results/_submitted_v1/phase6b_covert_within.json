@@ -1,0 +1,99 @@
+{
+  "within_capture": true,
+  "subspace": "period_relative_timing",
+  "seeds": [
+    42,
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "timing_cols": [
+    "timing_iat_err_abs",
+    "timing_frac_ge_0p8",
+    "timing_p_minus1",
+    "timing_p_plus1",
+    "timing_peak_score"
+  ],
+  "per_capture": {
+    "CCA-plaintext": {
+      "n_benign_test": 235,
+      "n_covert": 1188,
+      "median_iat_err_abs": {
+        "covert": 0.2857,
+        "benign": 0.2857
+      },
+      "PCA": {
+        "mean": 0.2329,
+        "ci95": 0.0
+      },
+      "IsolationForest": {
+        "mean": 0.6073,
+        "ci95": 0.0033
+      },
+      "OCSVM": {
+        "mean": 0.6801,
+        "ci95": 0.0
+      },
+      "DenseAE": {
+        "mean": 0.4008,
+        "ci95": 0.3882
+      }
+    },
+    "CCA-hash": {
+      "n_benign_test": 523,
+      "n_covert": 3060,
+      "median_iat_err_abs": {
+        "covert": 0.0003,
+        "benign": 2.7494
+      },
+      "PCA": {
+        "mean": 0.9984,
+        "ci95": 0.0
+      },
+      "IsolationForest": {
+        "mean": 1.0,
+        "ci95": 0.0
+      },
+      "OCSVM": {
+        "mean": 1.0,
+        "ci95": 0.0
+      },
+      "DenseAE": {
+        "mean": 0.9995,
+        "ci95": 0.0009
+      }
+    },
+    "CCA-encryption": {
+      "n_benign_test": 591,
+      "n_covert": 1530,
+      "median_iat_err_abs": {
+        "covert": 0.0,
+        "benign": 1.3208
+      },
+      "PCA": {
+        "mean": 0.4268,
+        "ci95": 0.0
+      },
+      "IsolationForest": {
+        "mean": 0.6512,
+        "ci95": 0.0022
+      },
+      "OCSVM": {
+        "mean": 0.8359,
+        "ci95": 0.0
+      },
+      "DenseAE": {
+        "mean": 0.8572,
+        "ci95": 0.0946
+      }
+    }
+  },
+  "mean_over_captures": {
+    "PCA": 0.5527,
+    "IsolationForest": 0.7528,
+    "OCSVM": 0.8387,
+    "DenseAE": 0.7525
+  }
+}

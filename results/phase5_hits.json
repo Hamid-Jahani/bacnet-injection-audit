@@ -290,10 +290,10 @@
         1
       ],
       "shap_integrated_M4|direct": [
+        1,
+        1,
+        1,
         0,
-        0,
-        1,
-        0,
         1,
         1,
         1,
@@ -309,7 +309,7 @@
         1,
         1,
         1,
-        0
+        1
       ],
       "shap_integrated_M4|indirect": [
         1,

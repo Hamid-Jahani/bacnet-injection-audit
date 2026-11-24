@@ -3,15 +3,15 @@
     "error_topK": {
       "direct_hit@K": 1.0,
       "indirect_hit@K": 1.0,
-      "direct_mrr": 0.244,
-      "precision@K": 0.79,
+      "direct_mrr": 0.252,
+      "precision@K": 0.8,
       "n": 20
     },
     "corrmax": {
       "direct_hit@K": 1.0,
       "indirect_hit@K": 1.0,
-      "direct_mrr": 0.249,
-      "precision@K": 0.79,
+      "direct_mrr": 0.252,
+      "precision@K": 0.8,
       "n": 20
     },
     "shap_total": {
@@ -25,35 +25,35 @@
       "direct_hit@K": 0.0,
       "indirect_hit@K": 1.0,
       "direct_mrr": 0.0,
-      "precision@K": 0.31,
+      "precision@K": 0.39,
       "n": 20
     },
     "shap_integrated_M2": {
       "direct_hit@K": 0.0,
       "indirect_hit@K": 1.0,
       "direct_mrr": 0.0,
-      "precision@K": 0.4,
+      "precision@K": 0.45,
       "n": 20
     },
     "shap_integrated_M3": {
       "direct_hit@K": 0.05,
       "indirect_hit@K": 1.0,
       "direct_mrr": 0.017,
-      "precision@K": 0.57,
+      "precision@K": 0.59,
       "n": 20
     },
     "shap_integrated_M4": {
-      "direct_hit@K": 0.8,
+      "direct_hit@K": 0.95,
       "indirect_hit@K": 1.0,
-      "direct_mrr": 0.204,
-      "precision@K": 0.75,
+      "direct_mrr": 0.242,
+      "precision@K": 0.78,
       "n": 20
     },
     "shap_integrated_M5": {
       "direct_hit@K": 1.0,
       "indirect_hit@K": 1.0,
-      "direct_mrr": 0.244,
-      "precision@K": 0.79,
+      "direct_mrr": 0.252,
+      "precision@K": 0.8,
       "n": 20
     }
   },
@@ -61,22 +61,22 @@
     "error_topK": {
       "direct_hit@K": 1.0,
       "indirect_hit@K": 1.0,
-      "direct_mrr": 0.492,
-      "precision@K": 0.57,
+      "direct_mrr": 0.5,
+      "precision@K": 0.6,
       "n": 20
     },
     "corrmax": {
       "direct_hit@K": 1.0,
       "indirect_hit@K": 1.0,
-      "direct_mrr": 0.483,
-      "precision@K": 0.57,
+      "direct_mrr": 0.5,
+      "precision@K": 0.6,
       "n": 20
     },
     "shap_total": {
       "direct_hit@K": 1.0,
       "indirect_hit@K": 1.0,
       "direct_mrr": 0.5,
-      "precision@K": 0.52,
+      "precision@K": 0.56,
       "n": 20
     },
     "shap_integrated_M1": {
@@ -89,29 +89,29 @@
     "shap_integrated_M2": {
       "direct_hit@K": 1.0,
       "indirect_hit@K": 1.0,
-      "direct_mrr": 0.492,
+      "direct_mrr": 0.5,
       "precision@K": 0.4,
       "n": 20
     },
     "shap_integrated_M3": {
       "direct_hit@K": 1.0,
       "indirect_hit@K": 1.0,
-      "direct_mrr": 0.492,
-      "precision@K": 0.5,
+      "direct_mrr": 0.5,
+      "precision@K": 0.6,
       "n": 20
     },
     "shap_integrated_M4": {
       "direct_hit@K": 1.0,
       "indirect_hit@K": 1.0,
-      "direct_mrr": 0.492,
-      "precision@K": 0.51,
+      "direct_mrr": 0.5,
+      "precision@K": 0.6,
       "n": 20
     },
     "shap_integrated_M5": {
       "direct_hit@K": 1.0,
       "indirect_hit@K": 1.0,
-      "direct_mrr": 0.492,
-      "precision@K": 0.57,
+      "direct_mrr": 0.5,
+      "precision@K": 0.6,
       "n": 20
     }
   },
@@ -119,57 +119,57 @@
     "error_topK": {
       "direct_hit@K": 0.95,
       "indirect_hit@K": 0.95,
-      "direct_mrr": 0.8,
-      "precision@K": 0.38,
+      "direct_mrr": 0.95,
+      "precision@K": 0.61,
       "n": 20
     },
     "corrmax": {
       "direct_hit@K": 0.95,
       "indirect_hit@K": 0.95,
-      "direct_mrr": 0.575,
-      "precision@K": 0.38,
+      "direct_mrr": 0.95,
+      "precision@K": 0.62,
       "n": 20
     },
     "shap_total": {
       "direct_hit@K": 0.95,
       "indirect_hit@K": 0.95,
-      "direct_mrr": 0.8,
-      "precision@K": 0.38,
+      "direct_mrr": 0.95,
+      "precision@K": 0.48,
       "n": 20
     },
     "shap_integrated_M1": {
       "direct_hit@K": 0.95,
       "indirect_hit@K": 0.95,
-      "direct_mrr": 0.787,
-      "precision@K": 0.29,
+      "direct_mrr": 0.95,
+      "precision@K": 0.46,
       "n": 20
     },
     "shap_integrated_M2": {
       "direct_hit@K": 0.95,
       "indirect_hit@K": 0.95,
-      "direct_mrr": 0.8,
-      "precision@K": 0.35,
+      "direct_mrr": 0.95,
+      "precision@K": 0.61,
       "n": 20
     },
     "shap_integrated_M3": {
       "direct_hit@K": 0.95,
       "indirect_hit@K": 0.95,
-      "direct_mrr": 0.8,
-      "precision@K": 0.38,
+      "direct_mrr": 0.95,
+      "precision@K": 0.62,
       "n": 20
     },
     "shap_integrated_M4": {
       "direct_hit@K": 0.95,
       "indirect_hit@K": 0.95,
-      "direct_mrr": 0.8,
-      "precision@K": 0.38,
+      "direct_mrr": 0.95,
+      "precision@K": 0.61,
       "n": 20
     },
     "shap_integrated_M5": {
       "direct_hit@K": 0.95,
       "indirect_hit@K": 0.95,
-      "direct_mrr": 0.8,
-      "precision@K": 0.38,
+      "direct_mrr": 0.95,
+      "precision@K": 0.61,
       "n": 20
     }
   }

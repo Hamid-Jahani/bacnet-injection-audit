@@ -1,0 +1,484 @@
+{
+  "reference": "TCN-AE",
+  "margins": [
+    0.01,
+    0.02,
+    0.05
+  ],
+  "attacks": {
+    "falsifying": {
+      "PCA": {
+        "0.01": {
+          "n": 6,
+          "mean_diff": 0.0,
+          "sd": 0.0,
+          "mode": "exact_zero",
+          "ci90": [
+            0.0,
+            0.0
+          ],
+          "equivalent": true,
+          "p_tost": 0.0,
+          "note": "all paired differences identically zero on every seed; equivalence holds for any positive margin"
+        },
+        "0.02": {
+          "n": 6,
+          "mean_diff": 0.0,
+          "sd": 0.0,
+          "mode": "exact_zero",
+          "ci90": [
+            0.0,
+            0.0
+          ],
+          "equivalent": true,
+          "p_tost": 0.0,
+          "note": "all paired differences identically zero on every seed; equivalence holds for any positive margin"
+        },
+        "0.05": {
+          "n": 6,
+          "mean_diff": 0.0,
+          "sd": 0.0,
+          "mode": "exact_zero",
+          "ci90": [
+            0.0,
+            0.0
+          ],
+          "equivalent": true,
+          "p_tost": 0.0,
+          "note": "all paired differences identically zero on every seed; equivalence holds for any positive margin"
+        }
+      },
+      "IsolationForest": {
+        "0.01": {
+          "n": 6,
+          "mean_diff": 0.0397763074984247,
+          "sd": 0.0290977440572186,
+          "mode": "tost",
+          "ci90": [
+            0.015839337767113174,
+            0.06371327722973623
+          ],
+          "equivalent": false,
+          "p_tost": 0.9729743411418053
+        },
+        "0.02": {
+          "n": 6,
+          "mean_diff": 0.0397763074984247,
+          "sd": 0.0290977440572186,
+          "mode": "tost",
+          "ci90": [
+            0.015839337767113174,
+            0.06371327722973623
+          ],
+          "equivalent": false,
+          "p_tost": 0.921582382147565
+        },
+        "0.05": {
+          "n": 6,
+          "mean_diff": 0.0397763074984247,
+          "sd": 0.0290977440572186,
+          "mode": "tost",
+          "ci90": [
+            0.015839337767113174,
+            0.06371327722973623
+          ],
+          "equivalent": false,
+          "p_tost": 0.2143816866917242
+        }
+      },
+      "OCSVM": {
+        "0.01": {
+          "n": 6,
+          "mean_diff": 0.012523629489602969,
+          "sd": 0.0034307545203934972,
+          "mode": "tost",
+          "ci90": [
+            0.00970135340700589,
+            0.015345905572200048
+          ],
+          "equivalent": false,
+          "p_tost": 0.9342754441449712
+        },
+        "0.02": {
+          "n": 6,
+          "mean_diff": 0.012523629489602969,
+          "sd": 0.0034307545203934972,
+          "mode": "tost",
+          "ci90": [
+            0.00970135340700589,
+            0.015345905572200048
+          ],
+          "equivalent": true,
+          "p_tost": 0.0015471848520335536
+        },
+        "0.05": {
+          "n": 6,
+          "mean_diff": 0.012523629489602969,
+          "sd": 0.0034307545203934972,
+          "mode": "tost",
+          "ci90": [
+            0.00970135340700589,
+            0.015345905572200048
+          ],
+          "equivalent": true,
+          "p_tost": 6.81677572093417e-07
+        }
+      },
+      "DenseAE": {
+        "0.01": {
+          "n": 6,
+          "mean_diff": 0.002284183994959036,
+          "sd": 0.005595085266281661,
+          "mode": "tost",
+          "ci90": [
+            -0.0023185572484764965,
+            0.006886925238394568
+          ],
+          "equivalent": true,
+          "p_tost": 0.009859279943721764
+        },
+        "0.02": {
+          "n": 6,
+          "mean_diff": 0.002284183994959036,
+          "sd": 0.005595085266281661,
+          "mode": "tost",
+          "ci90": [
+            -0.0023185572484764965,
+            0.006886925238394568
+          ],
+          "equivalent": true,
+          "p_tost": 0.0002849188393415489
+        },
+        "0.05": {
+          "n": 6,
+          "mean_diff": 0.002284183994959036,
+          "sd": 0.005595085266281661,
+          "mode": "tost",
+          "ci90": [
+            -0.0023185572484764965,
+            0.006886925238394568
+          ],
+          "equivalent": true,
+          "p_tost": 2.3281613811596653e-06
+        }
+      }
+    },
+    "modifying": {
+      "PCA": {
+        "0.01": {
+          "n": 6,
+          "mean_diff": 0.0,
+          "sd": 0.0,
+          "mode": "exact_zero",
+          "ci90": [
+            0.0,
+            0.0
+          ],
+          "equivalent": true,
+          "p_tost": 0.0,
+          "note": "all paired differences identically zero on every seed; equivalence holds for any positive margin"
+        },
+        "0.02": {
+          "n": 6,
+          "mean_diff": 0.0,
+          "sd": 0.0,
+          "mode": "exact_zero",
+          "ci90": [
+            0.0,
+            0.0
+          ],
+          "equivalent": true,
+          "p_tost": 0.0,
+          "note": "all paired differences identically zero on every seed; equivalence holds for any positive margin"
+        },
+        "0.05": {
+          "n": 6,
+          "mean_diff": 0.0,
+          "sd": 0.0,
+          "mode": "exact_zero",
+          "ci90": [
+            0.0,
+            0.0
+          ],
+          "equivalent": true,
+          "p_tost": 0.0,
+          "note": "all paired differences identically zero on every seed; equivalence holds for any positive margin"
+        }
+      },
+      "IsolationForest": {
+        "0.01": {
+          "n": 6,
+          "mean_diff": 0.05946754883427855,
+          "sd": 0.02800096179666053,
+          "mode": "tost",
+          "ci90": [
+            0.03643283612059671,
+            0.08250226154796039
+          ],
+          "equivalent": false,
+          "p_tost": 0.9962409524893275
+        },
+        "0.02": {
+          "n": 6,
+          "mean_diff": 0.05946754883427855,
+          "sd": 0.02800096179666053,
+          "mode": "tost",
+          "ci90": [
+            0.03643283612059671,
+            0.08250226154796039
+          ],
+          "equivalent": false,
+          "p_tost": 0.9909064199899097
+        },
+        "0.05": {
+          "n": 6,
+          "mean_diff": 0.05946754883427855,
+          "sd": 0.02800096179666053,
+          "mode": "tost",
+          "ci90": [
+            0.03643283612059671,
+            0.08250226154796039
+          ],
+          "equivalent": false,
+          "p_tost": 0.7773644171624527
+        }
+      },
+      "OCSVM": {
+        "0.01": {
+          "n": 6,
+          "mean_diff": 0.0,
+          "sd": 0.0,
+          "mode": "exact_zero",
+          "ci90": [
+            0.0,
+            0.0
+          ],
+          "equivalent": true,
+          "p_tost": 0.0,
+          "note": "all paired differences identically zero on every seed; equivalence holds for any positive margin"
+        },
+        "0.02": {
+          "n": 6,
+          "mean_diff": 0.0,
+          "sd": 0.0,
+          "mode": "exact_zero",
+          "ci90": [
+            0.0,
+            0.0
+          ],
+          "equivalent": true,
+          "p_tost": 0.0,
+          "note": "all paired differences identically zero on every seed; equivalence holds for any positive margin"
+        },
+        "0.05": {
+          "n": 6,
+          "mean_diff": 0.0,
+          "sd": 0.0,
+          "mode": "exact_zero",
+          "ci90": [
+            0.0,
+            0.0
+          ],
+          "equivalent": true,
+          "p_tost": 0.0,
+          "note": "all paired differences identically zero on every seed; equivalence holds for any positive margin"
+        }
+      },
+      "DenseAE": {
+        "0.01": {
+          "n": 6,
+          "mean_diff": 0.0,
+          "sd": 0.0,
+          "mode": "exact_zero",
+          "ci90": [
+            0.0,
+            0.0
+          ],
+          "equivalent": true,
+          "p_tost": 0.0,
+          "note": "all paired differences identically zero on every seed; equivalence holds for any positive margin"
+        },
+        "0.02": {
+          "n": 6,
+          "mean_diff": 0.0,
+          "sd": 0.0,
+          "mode": "exact_zero",
+          "ci90": [
+            0.0,
+            0.0
+          ],
+          "equivalent": true,
+          "p_tost": 0.0,
+          "note": "all paired differences identically zero on every seed; equivalence holds for any positive margin"
+        },
+        "0.05": {
+          "n": 6,
+          "mean_diff": 0.0,
+          "sd": 0.0,
+          "mode": "exact_zero",
+          "ci90": [
+            0.0,
+            0.0
+          ],
+          "equivalent": true,
+          "p_tost": 0.0,
+          "note": "all paired differences identically zero on every seed; equivalence holds for any positive margin"
+        }
+      }
+    },
+    "covert": {
+      "PCA": {
+        "0.01": {
+          "n": 6,
+          "mean_diff": 0.0024854722397255427,
+          "sd": 0.004052010432727129,
+          "mode": "tost",
+          "ci90": [
+            -0.0008478738399024317,
+            0.0058188183193535175
+          ],
+          "equivalent": true,
+          "p_tost": 0.0030769478856421603
+        },
+        "0.02": {
+          "n": 6,
+          "mean_diff": 0.0024854722397255427,
+          "sd": 0.004052010432727129,
+          "mode": "tost",
+          "ci90": [
+            -0.0008478738399024317,
+            0.0058188183193535175
+          ],
+          "equivalent": true,
+          "p_tost": 6.495586691998157e-05
+        },
+        "0.05": {
+          "n": 6,
+          "mean_diff": 0.0024854722397255427,
+          "sd": 0.004052010432727129,
+          "mode": "tost",
+          "ci90": [
+            -0.0008478738399024317,
+            0.0058188183193535175
+          ],
+          "equivalent": true,
+          "p_tost": 4.791735529102734e-07
+        }
+      },
+      "IsolationForest": {
+        "0.01": {
+          "n": 6,
+          "mean_diff": 0.06159420289855074,
+          "sd": 0.03639366454806249,
+          "mode": "tost",
+          "ci90": [
+            0.0316553167434792,
+            0.09153308905362229
+          ],
+          "equivalent": false,
+          "p_tost": 0.9910999052087334
+        },
+        "0.02": {
+          "n": 6,
+          "mean_diff": 0.06159420289855074,
+          "sd": 0.03639366454806249,
+          "mode": "tost",
+          "ci90": [
+            0.0316553167434792,
+            0.09153308905362229
+          ],
+          "equivalent": false,
+          "p_tost": 0.9809922908320274
+        },
+        "0.05": {
+          "n": 6,
+          "mean_diff": 0.06159420289855074,
+          "sd": 0.03639366454806249,
+          "mode": "tost",
+          "ci90": [
+            0.0316553167434792,
+            0.09153308905362229
+          ],
+          "equivalent": false,
+          "p_tost": 0.7647529771031373
+        }
+      },
+      "OCSVM": {
+        "0.01": {
+          "n": 6,
+          "mean_diff": 0.001890359168241947,
+          "sd": 0.002955523478149578,
+          "mode": "tost",
+          "ci90": [
+            -0.0005409728242839887,
+            0.004321691160767882
+          ],
+          "equivalent": true,
+          "p_tost": 0.0005523342593702341
+        },
+        "0.02": {
+          "n": 6,
+          "mean_diff": 0.001890359168241947,
+          "sd": 0.002955523478149578,
+          "mode": "tost",
+          "ci90": [
+            -0.0005409728242839887,
+            0.004321691160767882
+          ],
+          "equivalent": true,
+          "p_tost": 1.1887250952601954e-05
+        },
+        "0.05": {
+          "n": 6,
+          "mean_diff": 0.001890359168241947,
+          "sd": 0.002955523478149578,
+          "mode": "tost",
+          "ci90": [
+            -0.0005409728242839887,
+            0.004321691160767882
+          ],
+          "equivalent": true,
+          "p_tost": 9.353729999395936e-08
+        }
+      },
+      "DenseAE": {
+        "0.01": {
+          "n": 6,
+          "mean_diff": 0.00308058531120912,
+          "sd": 0.004818421078621313,
+          "mode": "tost",
+          "ci90": [
+            -0.0008832408632485022,
+            0.007044411485666742
+          ],
+          "equivalent": true,
+          "p_tost": 0.008481700434781067
+        },
+        "0.02": {
+          "n": 6,
+          "mean_diff": 0.00308058531120912,
+          "sd": 0.004818421078621313,
+          "mode": "tost",
+          "ci90": [
+            -0.0008832408632485022,
+            0.007044411485666742
+          ],
+          "equivalent": true,
+          "p_tost": 0.00017521285323149035
+        },
+        "0.05": {
+          "n": 6,
+          "mean_diff": 0.00308058531120912,
+          "sd": 0.004818421078621313,
+          "mode": "tost",
+          "ci90": [
+            -0.0008832408632485022,
+            0.007044411485666742
+          ],
+          "equivalent": true,
+          "p_tost": 1.2064578522439995e-06
+        }
+      }
+    }
+  }
+}

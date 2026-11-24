@@ -25,7 +25,7 @@ BANNED = [r"stable (detector )?order", r"consistently the least", r"routinely",
           r"operational drift", r"drown", r"cheap fix", r"independent confirmation",
           r"tracks training", r"reasonable request", r"\b0\.065\b", r"1\.9\s*\$?\\times",
           r"Wilson", r"fifteen"]
-SKIP_FILES = {"body_v1.tex", "calibrate_dc.tex"}
+SKIP_FILES = {"body_v1.tex", "calibrate_dc.tex", "ijcip_dc_diff.tex", "_test.tex"}
 GENERATED_LIKE = re.compile(
     r"\\((?:sat|thr|Dthr|eff|benign|leak|obs|cw|trHash|ctl|abl|sh(?=[A-Z])|sl(?=[A-Z])|sig(?=[A-Z])|attr|survey|"
     r"p(?:One|Two|Three|Four|Five)|n[A-Z]|cap[A-Z]|train[A-Z]|val[A-Z]|kendall|mostSens|"

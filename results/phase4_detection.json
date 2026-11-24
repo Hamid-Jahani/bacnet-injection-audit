@@ -1,8 +1,20 @@
 {
-  "H": 257.9504,
+  "H": 280.4759,
   "arl0_target": 1000,
   "held_out_benign_fpr": 0.0,
   "n_test_windows": 69,
+  "n_test_alarms": 0,
+  "n_train_windows": 539,
+  "n_calib_windows": 116,
+  "n_test_windows_split": 114,
+  "n_train_vectors": 479,
+  "n_calib_vectors": 71,
+  "calibration_info": {
+    "rule": "zero-alarm (L < ARL0)",
+    "L": 71,
+    "allowed_alarms": 0,
+    "H": 280.4758681605543
+  },
   "captures": [
     {
       "stem": "Falsifying-in-chiller",
@@ -40,5 +52,25 @@
       "latency_s": 0,
       "alarms": 2749
     }
-  ]
+  ],
+  "provenance": {
+    "utc": "2026-11-24T21:02:34+00:00",
+    "python": "3.12.13",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "torch": "2.15.0+cpu",
+    "numpy": "2.5.5",
+    "sklearn": "1.9.1",
+    "torch_threads": 6,
+    "device": "cpu",
+    "git": "8dc498c+dirty",
+    "config_sha256": "fb32b8b32a7e4173fa50a9cb4d51ad41eb44f0ee480869fb904b650c1b430dad",
+    "data": {
+      "CCA-encryption.labeled.parquet": "c4a9147716cc3c33",
+      "CCA-hash.labeled.parquet": "97fa7a83bdc4d874",
+      "CCA-plaintext.labeled.parquet": "75f7c3316ae39090",
+      "Falsifying-in-chiller.labeled.parquet": "6b5654dbd256d567",
+      "Modifying-in-chiller.labeled.parquet": "d225b2e90cc72aec",
+      "Normal-traffic.labeled.parquet": "988a19c19a385823"
+    }
+  }
 }

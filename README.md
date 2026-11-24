@@ -67,7 +67,10 @@ This extracts the captures, builds features and labels, trains the TCN autoencod
 every phase below, renders the figures and writes `paper/generated/` (all numbers and
 tables of the article). On a 12-core CPU the run takes a few hours; phases 6b and 12b are the
 longest. Every result file carries a `provenance` block (versions, git commit, config hash,
-data checksums), and per-window scores are saved under `results/scores/`.
+data checksums), and per-window scores are saved under `results/scores/`. The run is
+deterministic on CPU: a second complete run of phases 5c, 5e, 6, 7, 8, 9, 10, 10b, 11 and
+14 reproduced every result file bit for bit (phase 10 with a different number of worker
+processes).
 
 | Phase | Script | What it measures | Article |
 |---|---|---|---|

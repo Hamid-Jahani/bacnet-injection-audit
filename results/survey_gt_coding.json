@@ -1,0 +1,1560 @@
+{
+ "note": "second coding pass of the scored survey papers; each record re-checked against the full text (fields in 'verification'); corrected values applied",
+ "records": [
+  {
+   "i": 0,
+   "title": "Enhancing Attack Detection Capabilities in BACnet/IP Networks Using Machine-Learning Models",
+   "text_obtained": true,
+   "domain": "BAS",
+   "datasets": [
+    "Authors' Docker/bacpypes3 simulated BACnet/IP HVAC testbed (controller, AHU, 2 VAVs, chiller, attacker container), tcpdump pcaps parsed by modified Zeek icsnpp-bacnet; baseline + 6 attack datasets (DoS Read, DoS Who-Is, FDI Replay, FDI Sudden, Reconnaissance, Tampering)"
+   ],
+   "ground_truth_source": "simulated_testbed_attacks",
+   "gt_quote": "Second, a simulated BACnet/IP testbed is developed using bacpypes3 to model a small commercial HVAC system with physics-based device behavior, schedule-aware controller logic, and per-packet attack labeling.",
+   "gt_locator": "Abstract; Sec. IV-A Architecture; Sec. IV-C Attack Scripts (Table I 'Description of simulated testbed attacks'); Sec. IV-D Labeling",
+   "attack_strength_varied": "no",
+   "strength_quote": "FDI attacks overwrite sensor values; the sudden attack immediately changes a sensor value by a large amount.",
+   "headline_metric": "F1 (average across six attack datasets, One-Class SVM)",
+   "headline_value": 0.864,
+   "headline_quote": "One-Class SVM achieved the strongest overall performance, with an average F1 score of 0.864 across all attacks and F1 scores above 0.99 for high-volume denial-of-service and reconnaissance attacks.",
+   "headline_locator": "Abstract; Table IV (Sec. VI Results)",
+   "near_ceiling": false,
+   "injection_description": "Not injected offline: attack scripts (bacpypes3) run from an attacker container inside the emulated Docker network; traffic captured with tcpdump and labeled per packet from a session manifest. FDI Replay/Sudden and Tampering are Write-Property attacks executed live in the simulation.",
+   "notes": "Coded simulated_testbed_attacks because devices, physics and attacker are all emulated containers (Docker + bacpypes3), not a physical testbed. Headline uses the aggregate main result (avg F1 0.864; Table IV 0.8644). Per-attack F1 reaches 0.9929 (OCSVM, DoS Read) and 0.9930 (SGD OCSVM, DoS Read), so the near-ceiling values hold only for high-volume attacks. FDI/tampering F1 was about 0.68-0.79. Hyperparameters were grid-searched by F1 on the FDI Sudden attack dataset, which is also an evaluation set (the Table II validation F1 equals the Table III test F1, e.g. 0.7733). IP/port features were dropped to avoid trivially detecting the attacker IP. Two FDI variants (replay vs sudden) are different attack kinds, not graded magnitudes. Inconsistency: the abstract claims F1 above 0.99 for reconnaissance, but Table III gives a best reconnaissance F1 of 0.9589 (OCSVM). Only the DoS datasets exceed 0.99.",
+   "verification": {
+    "i": 0,
+    "gt_quote_verbatim": true,
+    "gt_verdict_correct": true,
+    "headline_verbatim": true,
+    "headline_correct": true,
+    "strength_correct": true
+   }
+  },
+  {
+   "i": 1,
+   "title": "Towards Threat Identification for the BACnet Protocol Using Large Language Models",
+   "text_obtained": true,
+   "domain": "BAS",
+   "datasets": [
+    "Moosavi et al. (2024) Comprehensive BACnet Attack Dataset (Data in Brief), balanced 40,000-sample subset: 10k normal, 10k Modify, 10k Falsify, 10k Covert Channel"
+   ],
+   "ground_truth_source": "simulated_testbed_attacks",
+   "gt_quote": "this study adopts the Comprehensive BACnet Attack Dataset released by Moosavi et al. [31] as the benchmark dataset for evaluation.",
+   "gt_locator": "Sec. 4.1 Dataset; Sec. 4.2 Experimental Setup (Table 1)",
+   "attack_strength_varied": "no",
+   "strength_quote": "Falsifying Attacks involve the injection of forged sensor readings into controllers",
+   "headline_metric": "F1 (also accuracy 0.9512)",
+   "headline_value": 0.96,
+   "headline_quote": "the Full_System consistently achieved the best performance across all evaluation metrics, attaining an accuracy of 95.12% and an F1-score of 0.96 as shown in Table 2.",
+   "headline_locator": "Sec. 4.3.1 Overall System Performance; Table 2",
+   "near_ceiling": false,
+   "injection_description": "No injection by the authors. They inherit Moosavi's simulated attacks: falsifying adds 4-5 °C to chilled-water supply temperature, modifying flips pump on/off status, and covert channels shift timing by ±1 s.",
+   "notes": "Coded simulated_testbed_attacks per the coding rule for the Moosavi dataset. The paper describes that dataset as 'constructed from real Building Management System (BMS) traffic collected at the Tampines College Global Campus'. In fact, real BMS sensor values were replayed as BACnet packets through simulated VM controllers, and the attacks were simulated, so the paper overstates the realism. There is an internal inconsistency: the headline F1 is 0.96, but Sec. 4.2 says the optimal Mistral-7B configuration 'consistently achieved an F1-score of 0.9185 with a standard deviation 0.0203' while also claiming identical results across 10 runs. Evaluation is ablation-only, with no classical ML/IDS baselines. All 40k samples were used as the test set (no training).",
+   "verification": {
+    "i": 1,
+    "gt_quote_verbatim": true,
+    "gt_verdict_correct": true,
+    "headline_verbatim": true,
+    "headline_correct": true,
+    "strength_correct": true
+   }
+  },
+  {
+   "i": 2,
+   "title": "Machine Learning Methods for Anomaly Detection in BACnet Networks",
+   "text_obtained": true,
+   "domain": "BAS",
+   "datasets": [
+    "Fraunhofer FKIE BAS lab BACnet/IP captures (~20 devices; day 1 normal, day 2 with BACeye network scans; ~1.2M packets each)",
+    "Synthetic files: lab traffic from another day with inserted anomalous records (CCM, CCR, WP, IB) at 0.1/0.5/1/2%, 33 files of 100,000 records"
+   ],
+   "ground_truth_source": "mixed",
+   "gt_quote": "As a basis we took the traffic recordings from our lab for a different day, then added various levels of synthetically generated anomalous traffic.",
+   "gt_locator": "Sec. 4.1 Data sources",
+   "attack_strength_varied": "no",
+   "strength_quote": "The proportion of the anomalous traffic was 0.1%, 0.5%, 1% and 2%, with anomalous records either bunched up or roughly uniformly dispersed throughout the files",
+   "headline_metric": "F1 (also MCC and specificity)",
+   "headline_value": 1,
+   "headline_quote": "PRF | no-BACeye | IB-0.1% | 1.0 | 1.0 | 1.0",
+   "headline_locator": "Table 1 (Sec. 5.1 Evaluation of machine learning methods)",
+   "near_ceiling": true,
+   "injection_description": "Synthetic anomalous records were inserted after the fact into recorded benign lab traffic in the 54-column per-packet intermediate (feature) format, not as live packets. Types: covert channel via message types (CCM), covert channel via reserved bits (CCR), WriteProperty/modify-object service choices (WP), and incorrect bit combinations/address lengths (IB). Inserted at 0.1%, 0.5%, 1% and 2% of records, either bunched or dispersed. Timing channels, DoS and router spoofing were not simulated.",
+   "notes": "Coded mixed: (a) real scans recorded on the lab ('we performed several scans of the BACnet network using a free demo version of a tool called BACeye') and (b) offline synthetic insertion into recorded traffic. 'Strength varied' = yes only in the sense that the proportion/prevalence of anomalous records was varied (0.1-2%), not per-packet magnitude. Table 1 shows mostly 0.1% results plus some 2% rows ('The results for 0.5%, 1% and 2% are generally better'). Several configurations reach F1 = MCC = 1.0 (km5, Pkm5, PRF). PCA was fit jointly on training and test data. Clustering was trained on data containing the anomalies. One-class SVM 'yielded no useful results'. [Recoded in the author's consistency check: the paper varies the PROPORTION of inserted anomalous records (0.1-2%), not the magnitude of an attack, so under the coding rule ('more than one attack magnitude/intensity for the same attack type') attack_strength_varied = no.]",
+   "verification": {
+    "i": 2,
+    "gt_quote_verbatim": true,
+    "gt_verdict_correct": true,
+    "headline_verbatim": true,
+    "headline_correct": true,
+    "strength_correct": true,
+    "recoded": "attack_strength_varied yes -> no (proportion, not magnitude)"
+   }
+  },
+  {
+   "i": 3,
+   "title": "Timing attack detection on BACnet via a machine learning approach",
+   "text_obtained": true,
+   "domain": "BAS",
+   "datasets": [
+    "Authors' simulated BACnet HVAC environment (SCADA Engine BACnet Device Simulator 2.0 VM + Open-source BACnet Stack 0.8.2 VM): 3 h, 25,000 frames, reduced to 1000 write events (500 train / 500 test)"
+   ],
+   "ground_truth_source": "simulated_testbed_attacks",
+   "gt_quote": "Simulation was chosen as the method of data collection, due to the limitation of available BACnet data sources, and the proof of concept nature of the research.",
+   "gt_locator": "Experimental Environment section",
+   "attack_strength_varied": "no",
+   "strength_quote": "A dormant threat in the controller pseudo-randomly interacted with the fan, sending legitimate fan speed change commands in quick succession of each other",
+   "headline_metric": "accuracy",
+   "headline_value": 1,
+   "headline_quote": "In this ANN, the training time was 5.718 seconds with a classification accuracy of 100.0% (classification time 0.006 sec.).",
+   "headline_locator": "Results section",
+   "near_ceiling": true,
+   "injection_description": "Not injected offline. A 'dormant threat' coded into the simulated controller sends rapid legitimate fan-speed WriteProperty commands inside the VM simulation. The feature is the time since the last write (Δt).",
+   "notes": "Single attack type, single feature (Δt between write events), and a three-node simulated HVAC system (1 sensor, 1 fan, 1 controller). Only accuracy is reported, with no class balance, precision/recall or F1. The single-hidden-layer ANN gave 90.4%. Two and three hidden layers gave 100.0%. The authors call it a proof of concept.",
+   "verification": {
+    "i": 3,
+    "gt_quote_verbatim": true,
+    "gt_verdict_correct": true,
+    "headline_verbatim": true,
+    "headline_correct": true,
+    "strength_correct": true
+   }
+  },
+  {
+   "i": 4,
+   "title": "Leveraging Semantics for Actionable Intrusion Detection in Building Automation Systems",
+   "text_obtained": true,
+   "domain": "BAS",
+   "datasets": [
+    "Dataset 1: real BACnet network of a Dutch university (9 days, 106 GB, ~20M messages; attack-free, used only for false-positive evaluation; D1.1 and D1.2 splits)",
+    "Dataset 2: authors' BACnet testbed with real devices (10 min normal traffic) plus 6 scripted attacks launched from a Raspberry Pi"
+   ],
+   "ground_truth_source": "recorded_attack_captures",
+   "gt_quote": "To run attacks and test our intrusion detection approach, we developed a testbed modeling a lighting and temperature control system in a small building, and containing the following real devices:",
+   "gt_locator": "Sec. 4 Implementation (BACnet testbed; Attacks); Sec. 5 Experiments",
+   "attack_strength_varied": "no",
+   "strength_quote": "we then send a WriteProperty request to the same controller to increase this value by five degrees.",
+   "headline_metric": "attack-level detection rate (attacks alerted / attacks launched)",
+   "headline_value": 0.833,
+   "headline_quote": "Our IDS managed to raise alerts for 5 out of 6 attacks",
+   "headline_locator": "Sec. 5 Experiments, Results paragraph",
+   "near_ceiling": false,
+   "injection_description": "No offline injection. Attacks (Snooping, Tampering1, Tampering2, Spoofing1, Spoofing2, Reflected DDoS) were executed with bacpypes scripts from a Raspberry Pi on a physical testbed (Wago/BMT I/O, BACnet router, MS/TP and IP).",
+   "notes": "The authors call these 'synthetic attacks', but the word means scripted attacks executed live on real testbed devices, not data injection. The real university data had no attacks ('We could not use the infrastructure of the university to perform attacks') and was used only to count false positives (about 0.06 FP/h for the value-range detector with t=20% on D1.2). There are no packet-level precision/recall/F1 figures. Detection is reported per attack (5/6; Tampering1 missed). 0.833 = 5/6.",
+   "verification": {
+    "i": 4,
+    "gt_quote_verbatim": true,
+    "gt_verdict_correct": true,
+    "headline_verbatim": true,
+    "headline_correct": true,
+    "strength_correct": true
+   }
+  },
+  {
+   "i": 5,
+   "title": "Role Inference + Anomaly Detection = Situational Awareness in BACnet Networks",
+   "text_obtained": true,
+   "domain": "BAS",
+   "datasets": [
+    "Dataset 1: authors' BACnet Lab with real devices (Wago 750-831 controller, FS-QS-1010 router, Metz BMT MS/TP I/O, 2 workstations, Raspberry Pi attacker), 10 min",
+    "Dataset 2: real BACnet network of a Dutch university campus (9 days, 106 GB, ~20M messages; 241 devices)"
+   ],
+   "ground_truth_source": "recorded_attack_captures",
+   "gt_quote": "All the attacks were launched using a Raspberry Pi. The Pi represents a device that has been compromised by an attacker",
+   "gt_locator": "Sec. 4.3 Intrusion detection results (also Sec. 4.1 Datasets)",
+   "attack_strength_varied": "no",
+   "strength_quote": "We send a WriteProperty request to the Metz Connect module governing the light bulb, turning the bulb off.",
+   "headline_metric": "attack-level detection (attacks alerted / attacks launched)",
+   "headline_value": 1,
+   "headline_quote": "Both attacks caused the Role-based Intrusion Detection module to raise alerts.",
+   "headline_locator": "Sec. 4.3 Intrusion detection results",
+   "near_ceiling": true,
+   "injection_description": "No offline injection. Two scripted attacks (Snooping, Tampering) were launched from a Raspberry Pi on the physical lab. The Pi was 'forcibly' assigned a role (Controller or Field Device) in the classifier to model a compromised device.",
+   "notes": "Only n=2 attacks were evaluated for intrusion detection (1.0 = 2/2). The other quantitative headline is role classification: 'Both methods had over 99% classification accuracy' (240/241 on Dataset 2 with HBC+DBC). The real university data had no attacks and was used only for false positives: 0 FP for the specification detector and 304 FP (~6.4 FP/h) for the number-of-messages detector. The lab is described as 'a simulation environment containing real devices'. Attack traffic was real packets on physical devices, so it is coded recorded_attack_captures. The testbed and datasets are reused from the CRITIS 2018 paper (i=4).",
+   "verification": {
+    "i": 5,
+    "gt_quote_verbatim": true,
+    "gt_verdict_correct": true,
+    "headline_verbatim": true,
+    "headline_correct": true,
+    "strength_correct": true
+   }
+  },
+  {
+   "i": 6,
+   "title": "Developing a comprehensive BACnet attack dataset: A step towards improved cybersecurity in building automation systems",
+   "text_obtained": true,
+   "domain": "BAS",
+   "datasets": [
+    "Moosavi BACnet attack dataset: Tampines College Global Campus (Singapore) BMS data replayed as BACnet/IP traffic from 4 simulated controller VMs plus a server VM; pcaps for Normal, Falsifying, Modifying, and Covert Channel (plaintext, SHA3-256, AES-256)"
+   ],
+   "ground_truth_source": "simulated_testbed_attacks",
+   "gt_quote": "For simulating these attacks, we designed two types of attacks on the chiller virtual machine.",
+   "gt_locator": "Experimental design: 'Falsifying and Modifying Attacks' and 'Covert Channel Attacks' subsections; Specifications Table",
+   "attack_strength_varied": "not_applicable",
+   "strength_quote": "In this attack, a random value between 4 and 5 degrees Celsius was added to the Chilled Water Supply Temperature feature of the chiller controller.",
+   "headline_metric": "none (dataset paper; no detector evaluated)",
+   "headline_value": null,
+   "headline_quote": "",
+   "headline_locator": "",
+   "near_ceiling": false,
+   "injection_description": "Attacks were generated inside the VM simulation by changing the replayed real BMS values: falsifying adds a random 4-5 °C to Chilled Water Supply Temperature; modifying inverts chilled/condenser pump on/off status; covert channels delay or advance chiller packet transmission by ±1 s per bit of 'Hello Bob I am Alice'. The traffic was captured with Wireshark on the server VM.",
+   "notes": "Coded simulated_testbed_attacks per the coding rule. In character it is a hybrid: real recorded BMS sensor data, altered offline-style (value offsets, status flips) inside Python controller simulators on VMs, then sent as BACnet packets and captured. The paper reports no detection model or metrics (its Limitations section reads 'Not applicable'), so headline is null and strength variation is not applicable. Ground truth is file-level only, plus attack-vs-normal time windows listed in Table 3 for the mixed covert-channel files. There are no per-packet labels. Falsification uses one magnitude band (4-5 °C). The covert-channel variants differ in payload encoding, not intensity. Paper i=0 notes the dataset lacks per-packet labels.",
+   "verification": {
+    "i": 6,
+    "gt_quote_verbatim": true,
+    "gt_verdict_correct": true,
+    "headline_verbatim": true,
+    "headline_correct": true,
+    "strength_correct": true
+   }
+  },
+  {
+   "i": 8,
+   "title": "A Proactive Attack Detection for HVAC System Using Explainable XGBoost",
+   "text_obtained": true,
+   "domain": "BAS",
+   "datasets": [
+    "Elnour et al. HVAC system attack detection dataset (TRNSYS 12-zone, 3-floor simulation; logs 2 and 3 combined)"
+   ],
+   "ground_truth_source": "simulated_testbed_attacks",
+   "gt_quote": "The dataset was acquired using the Transient System Simulation Tool (TRNSYS). This tool presents the behavioral simulation of dynamic systems using mass balance, energy, and mass balance equations.",
+   "gt_locator": "Section 3.1 Dataset Description",
+   "attack_strength_varied": "no",
+   "strength_quote": "Normal and attack (16 different attacks with different severity measures)",
+   "headline_metric": "ROC-AUC (also ACC 0.9998, F1 0.9998, precision 1.000, recall 0.9996)",
+   "headline_value": 0.9999,
+   "headline_quote": "the XGBoost classifier has produced the best result with 0.9999 Area Under the Curve (AUC), 0.9998, accuracy (ACC), 0.9996 Recall, 1.000 Precision and 0.9998 F1 Score",
+   "headline_locator": "Abstract; Table 8 (Experiment III, SMOTE + selected features); Table 10",
+   "near_ceiling": true,
+   "injection_description": "Attacks come from the Elnour et al. TRNSYS simulation: 16 attacks in log 3 (20 days), in four kinds: setpoint changes, sensor freezing or bias, control-signal freezing or bias, and modified component commands. They were inserted inside the closed-loop simulation, not added to recorded data afterwards. This paper gives no magnitudes. It calls them 'injected', but the injection happens inside the simulator.",
+   "notes": "This paper reuses a public simulated dataset and generates no data of its own. Table 2 says the attacks have 'different severity measures', but results are reported only in aggregate, so attack strength was not varied in the evaluation. The headline 0.9999 is after SMOTE oversampling. The methods text suggests resampling came before the 75:25 holdout split, so the test set may contain synthetic minority samples (possible leakage). Other XGBoost results: original data with all features F1=0.9945 (Table 6); 24 selected features without resampling F1=0.8882 (Table 7). The class-imbalance description is internally odd (it says the 'not attack' class is the smaller one).",
+   "verification": {
+    "i": 8,
+    "gt_quote_verbatim": true,
+    "gt_verdict_correct": true,
+    "headline_verbatim": true,
+    "headline_correct": true,
+    "strength_correct": true
+   }
+  },
+  {
+   "i": 9,
+   "title": "On False Data Injection Attack against Building Automation Systems",
+   "text_obtained": true,
+   "domain": "BAS",
+   "datasets": [
+    "Authors' real KNX testbed captures (Siemens DXR2 controller + QMX3 room unit, MITM via two Raspberry Pis); 24 h attack + 24 h baseline telegram logs",
+    "Dymola/Modelica HVAC simulation (used only for energy-impact analysis, not detection)"
+   ],
+   "ground_truth_source": "recorded_attack_captures",
+   "gt_quote": "We gathered the attack dataset A and baseline dataset B over a 24-hour period each from our real-world testbed.",
+   "gt_locator": "Section 5.3 Defense Effectiveness",
+   "attack_strength_varied": "no",
+   "strength_quote": "We set the detection time window t as 5min, 10min, 20min, 30min, 40min, 50min, and 60min, respectively.",
+   "headline_metric": "detection rate (overall accuracy on attack/no-attack segments)",
+   "headline_value": 1,
+   "headline_quote": "In the case of the SVM-based ML model, the probability distribution similarity feature always outperforms other features, and its corresponding detection rate reaches 100% with each detection time window as shown in Figure 12.",
+   "headline_locator": "Section 5.3; Figure 12 (Weka SMO SVM with JSD feature)",
+   "near_ceiling": true,
+   "injection_description": "Not applicable for ground truth. A real MITM attack rewrote KNX temperature-sensor telegrams on a physical testbed. The detector uses telegram inter-arrival timing, not data values. The bias magnitudes (+1 °C bias; constant 22.005 °C) apply only to the Dymola energy-impact simulation, not to the detection data.",
+   "notes": "There is one attack type (MITM false data injection on one temperature sensor), with 24 h of attack and 24 h of baseline traffic and a 70/30 segment split. What varies in the evaluation is the detection window length, not attack magnitude. Detection relies on timing artefacts of the MITM relay, so it detects the MITM setup rather than the false values themselves. The sample is small, and the paper gives no precision/recall or false-alarm breakdown.",
+   "verification": {
+    "i": 9,
+    "gt_quote_verbatim": true,
+    "gt_verdict_correct": true,
+    "headline_verbatim": true,
+    "headline_correct": true,
+    "strength_correct": true
+   }
+  },
+  {
+   "i": 10,
+   "title": "Challenges in Cyber-Physical Attack Detection for Building Automation Systems",
+   "text_obtained": true,
+   "domain": "BAS",
+   "datasets": [
+    "Authors' real-world VAV HVAC system (three zones; attacks executed via the web-based BAS platform)"
+   ],
+   "ground_truth_source": "recorded_attack_captures",
+   "gt_quote": "The designed attacks were executed for three chosen zones/rooms on a real HVAC system via the web-based BAS platform.",
+   "gt_locator": "Section 3.1 HVAC System and Executed Attacks",
+   "attack_strength_varied": "no",
+   "strength_quote": "Future work will include less drastic attacks for a more detailed algorithm performance evaluation.",
+   "headline_metric": "attack detection rate",
+   "headline_value": 1,
+   "headline_quote": "For the two sets of executed attacks, the attack detection rate was 100%, as attacks heated zones to about 80° F, which causes large residuals.",
+   "headline_locator": "Section 3.3 Employed Attack Detection Scheme",
+   "near_ceiling": true,
+   "injection_description": "Not applicable. The attacks were real: zone temperature sensors on a live HVAC system were recalibrated with a gradually growing negative offset (-0.3 °F per 5 min ramp) until a target of about 80 °F, then held and removed.",
+   "notes": "This is a 4-page BuildSys short paper about challenges. It uses a physics-based grey-box heat-balance model with non-parametric CUSUM. There were only two sets of extreme overheating attacks, and the authors note no false alarms because a high threshold h was used. The authors themselves say only drastic attacks were tested, so the 100% is not a stress test. In related work, the paper notes that prior HVAC ML detectors used simulation-based attack data.",
+   "verification": {
+    "i": 10,
+    "gt_quote_verbatim": true,
+    "gt_verdict_correct": true,
+    "headline_verbatim": true,
+    "headline_correct": true,
+    "strength_correct": true
+   }
+  },
+  {
+   "i": 12,
+   "title": "Cybersecure Intelligent Sensor Framework for Smart Buildings",
+   "text_obtained": true,
+   "domain": "BAS",
+   "datasets": [
+    "Authors' simulated smart-building IoT sensor environment (unnamed, not released; attacks via Hping3, Metasploit; capture via Wireshark)"
+   ],
+   "ground_truth_source": "simulated_testbed_attacks",
+   "gt_quote": "In order to demonstrate the usefulness of the proposed IDS, a set of simulated IoT attacks is injected into the system.",
+   "gt_locator": "Section 4.7 Simulating IoT Attacks (also Section 4.1: sensors deployed 'in a simulated, controlled environment of the smart building')",
+   "attack_strength_varied": "no",
+   "headline_metric": "detection accuracy (FPR 4.7%)",
+   "headline_value": 0.953,
+   "headline_quote": "the system achieved 95.3% accuracy, 4.7% FPR, 3.2 s alert latency, and ~3.2% CPU overhead",
+   "headline_locator": "Section 1 (Novelty and Contributions); Table 1",
+   "near_ceiling": false,
+   "injection_description": "DDoS (Hping3), unauthorized access and privilege escalation (Metasploit), and 'data injection attacks' were launched into a simulated smart-building environment. No magnitudes, durations or counts are given.",
+   "notes": "Serious reporting defects. The published methods still contain unfilled template placeholders: '[insert data size here, e.g., 500 GB]', '[insert time period here, e.g., 30 days]' and '[insert splitting method here...]'. No dataset is identified, no per-model or per-attack results are given, and it is unclear which classifier produced the 95.3%. The ground truth cannot be verified.",
+   "verification": {
+    "i": 12,
+    "gt_quote_verbatim": true,
+    "gt_verdict_correct": true,
+    "headline_verbatim": true,
+    "headline_correct": true,
+    "strength_correct": true
+   }
+  },
+  {
+   "i": 13,
+   "title": "Event-Triggered GAT-LSTM Framework for Attack Detection in HVAC Systems",
+   "text_obtained": true,
+   "domain": "BAS",
+   "datasets": [
+    "LBNL HVAC Fault Detection and Diagnostics (FDD) datasets - rooftop unit (RTU)"
+   ],
+   "ground_truth_source": "unclear",
+   "gt_quote": "These datasets, originally designed for fault detection in rooftop units (RTUs), are repurposed to simulate various attack scenarios on HVAC systems.",
+   "gt_locator": "Section III (intro) and III-A Dataset Description",
+   "attack_strength_varied": "no",
+   "strength_quote": "Specifically, five types of attack scenarios are considered: refrigerant undercharge or overcharge, evaporator coil fouling, condenser coil fouling, economizer faults (e.g., stuck or biased dampers), and temperature sensor bias.",
+   "headline_metric": "accuracy (multi-class attack-type classification; F1 0.987, recall 0.990)",
+   "headline_value": 0.988,
+   "headline_quote": "Compared to GAT-only (94.2% accuracy) and LSTM-only (91.5%) ablations, our full GAT-LSTM model achieves 98.8% overall detection accuracy and reduces data transmission to 15%.",
+   "headline_locator": "Abstract; Table II (Proposed Framework row); Table III",
+   "near_ceiling": false,
+   "injection_description": "No attacks were executed or injected. Fault classes from the LBNL RTU FDD data were simply relabeled as 'attacks' (the paper says it reinterprets those anomalies as attack scenarios rather than simple faults). The paper does not say whether these faults came from simulation or lab experiments. The OpenEI description says the LBNL collection mixes simulation, lab and field data, with faults at several severity levels.",
+   "notes": "Coded 'unclear' because no category fits: the ground truth is HVAC fault data relabeled as attacks, a proxy rather than recorded, injected or simulated attacks, and the paper does not state how the source faults were produced. The source data contain multiple fault severities, but results are aggregate only. The 'No ETU' ablation reaches 99.0% accuracy. The 80/20 split is not described as temporal.",
+   "verification": {
+    "i": 13,
+    "gt_quote_verbatim": true,
+    "gt_verdict_correct": true,
+    "headline_verbatim": true,
+    "headline_correct": true,
+    "strength_correct": true
+   }
+  },
+  {
+   "i": 14,
+   "title": "An optimized anomaly detection framework in ICS through grey wolf optimizer and autoencoder integration",
+   "text_obtained": true,
+   "domain": "ICS",
+   "datasets": [
+    "SWaT",
+    "WADI"
+   ],
+   "ground_truth_source": "recorded_attack_captures",
+   "gt_quote": "The dataset consists of two parts: the training set, which comprises 7 days of regular operations, and the test set, which includes 4 days of regular activities plus 36 attacks",
+   "gt_locator": "Materials and methodology - Dataset subsection",
+   "attack_strength_varied": "no",
+   "headline_metric": "accuracy (SWaT; precision 0.9996, recall 0.9989, F1 0.9987)",
+   "headline_value": 0.9996,
+   "headline_quote": "In terms of outcomes, we achieved a precision of 0.9996, a recall of 0.9989, an F1-score of 0.9987, and an accuracy of 0.9996.",
+   "headline_locator": "Simulation and results section; Table 3 (SWaT); WADI: accuracy 0.9974-0.9975, F1 0.9873 (Table 4)",
+   "near_ceiling": true,
+   "injection_description": "Not applicable for ground truth: the SWaT and WADI attacks were executed on the testbeds. However, SMOTE synthetic attack samples and random undersampling were used in training.",
+   "notes": "Methodological concerns. Features were removed using a K-S test between the training and test distributions, so test data informed feature selection (leakage). An 'unsupervised' autoencoder is trained with SMOTE and class-weighted attack labels. FPR is reported inconsistently (0.0005 vs 0.0001 for SWaT; 0.0007 vs 0.0002 for WADI). WADI NaNs were filled with 0. The conclusion mentions 'three benchmark ICS datasets' but only two were used.",
+   "verification": {
+    "i": 14,
+    "gt_quote_verbatim": true,
+    "gt_verdict_correct": true,
+    "headline_verbatim": true,
+    "headline_correct": true,
+    "strength_correct": true
+   }
+  },
+  {
+   "i": 15,
+   "title": "Time-Series-Based Anomaly Detection in ICS Using GANs",
+   "text_obtained": true,
+   "domain": "ICS",
+   "datasets": [
+    "HAI 22.04 (primary)",
+    "SWaT (secondary validation)"
+   ],
+   "ground_truth_source": "recorded_attack_captures",
+   "gt_quote": "Attack data were generated from 38 scenarios targeting six control loops, simulating a variety of ICS-specific threats.",
+   "gt_locator": "Section 2.7 HAI 22.04 Dataset (SWaT: Section 2.6, 36 executed attack scenarios); test composition in Section 4.1",
+   "attack_strength_varied": "no",
+   "headline_metric": "F1 (time-series-aware TaP/TaR based)",
+   "headline_value": 0.975,
+   "headline_quote": "Notably, on the SWaT dataset, the proposed model reached a precision of 99.73, recall of 97.06, and an F1 score of 97.50, surpassing the performance of all generative and semi-supervised baselines.",
+   "headline_locator": "Section 4.3; Table 3 (HAI 22.04 F1 = 95.42; SWaT F1 = 97.50)",
+   "near_ceiling": false,
+   "injection_description": "Ground-truth labels come from the recorded HAI HIL-testbed and SWaT attack runs. Synthetic windows generated by an SGAN were added to the training data. Section 4.2 also says 'Multiple synthetic datasets are created by adjusting the proportion of anomaly segments in the test set of the synthetic HAI 22.04 dataset', which leaves open whether some evaluation used synthetic test data.",
+   "notes": "Headline is the best value reported (SWaT). The primary dataset is HAI 22.04, F1 = 0.9542. Section 4.1 describes a real HAI test set (349,170 normal / 12,030 abnormal). The split is described inconsistently: 'randomly split in an 80:15:5 ratio' in one place, 80:20 with a 90:10 validation split in another. A random split of time series risks leakage. The reported SWaT F1 of 97.50 does not match its TaP 99.73 and TaR 97.06 (harmonic mean is about 98.4), and the TimeGAN row is also inconsistent.",
+   "verification": {
+    "i": 15,
+    "gt_quote_verbatim": true,
+    "gt_verdict_correct": true,
+    "headline_verbatim": true,
+    "headline_correct": true,
+    "strength_correct": true
+   }
+  },
+  {
+   "i": 16,
+   "title": "Sub-Adjacent Transformer",
+   "text_obtained": true,
+   "domain": "generic_TS",
+   "datasets": [
+    "SWaT",
+    "WADI",
+    "PSM",
+    "MSL",
+    "SMAP",
+    "SMD",
+    "NeurIPS-TS (synthetic)"
+   ],
+   "ground_truth_source": "mixed",
+   "gt_quote": "Extensive experiments show that the proposed Sub-Adjacent Transformer delivers state-of-the-art (SOTA) performance across six real-world benchmarks and one synthetic benchmark.",
+   "gt_locator": "Abstract; Section 4.1 Datasets; Section 4.3 Main Results (NeurIPS-TS paragraph)",
+   "injection_description": "No injection into recorded ICS data. The secondary benchmark NeurIPS-TS is fully synthetic, generated with the Lai et al. (2021) code. It has 5 anomaly types (global, contextual, shapelet, seasonal, trend) and no magnitude is stated. The real-world benchmarks use the original dataset labels: SWaT/WADI testbed attack runs, and real anomalies for PSM/MSL/SMAP/SMD.",
+   "attack_strength_varied": "no",
+   "strength_quote": "it includes 5 anomalous types covering both the point-wise (global and contextual) and pattern-wise (shapelet, seasonal and trend) anomalies",
+   "headline_metric": "F1 (point-adjusted, best-F1 threshold)",
+   "headline_value": 0.993,
+   "headline_quote": "Ours 99.5 99.0 99.7 99.3 99.4 98.9 98.3 96.7 99.1 98.2 98.7 97.7",
+   "headline_locator": "Table 2, 'Ours' row (AUC/F1 pairs for SWaT, WADI, PSM, MSL, SMAP, SMD); best F1 = 99.3 on WADI",
+   "near_ceiling": true,
+   "notes": "Generic MTS method. The ICS datasets (SWaT, WADI) are recorded testbed attack captures; the paper does not describe how they were labelled. Coded 'mixed' because the abstract treats the synthetic NeurIPS-TS benchmark (Table 3, F1 86.6) as part of the evaluation. The headline numbers all come from real recorded datasets. Thresholds are 'chosen to output the best F1 scores' and point adjustment is applied. Without point adjustment (Appendix C, Table 10) F1 drops to 84.2 on SWaT and 63.5 on WADI. Highest AUC is 99.7 (WADI).",
+   "verification": {
+    "i": 16,
+    "gt_quote_verbatim": true,
+    "gt_verdict_correct": true,
+    "headline_verbatim": true,
+    "headline_correct": true,
+    "strength_correct": true
+   }
+  },
+  {
+   "i": 17,
+   "title": "Impact of Machine Learning on Intrusion Detection Systems for the Protection of Critical Infrastructure",
+   "text_obtained": true,
+   "domain": "ICS",
+   "datasets": [
+    "SWaT (July 2019 iTrust dataset)"
+   ],
+   "ground_truth_source": "recorded_attack_captures",
+   "gt_quote": "This dataset encompasses both normal operational periods, spanning 3.5 h, and periods containing six distinct attack scenarios. These attacks were meticulously crafted by the iTrust research team",
+   "gt_locator": "Section 4.2 Data Collection; Section 5.3 Attack Profile (Table 2)",
+   "injection_description": "None. Labels come from the iTrust-provided attack start and end timestamps. The six attacks are spoofing or actuator-switch attacks executed on the SWaT testbed.",
+   "attack_strength_varied": "no",
+   "strength_quote": "Spoof value from 0.8 to 0.5",
+   "headline_metric": "F1 (supervised Random Forest, best of 5 algorithms compared)",
+   "headline_value": 0.996,
+   "headline_quote": "| Random Forest | 0.9989 | 0.9930 | 0.9990 | 0.9960 |",
+   "headline_locator": "Table 13 Summary of reviewed algorithms (also Table 8); columns Accuracy | Precision | Recall | F1",
+   "near_ceiling": true,
+   "notes": "A comparative empirical study, not a single proposed method: 1D CNN, LSTM, RF, OC-SVM and iForest are compared on SWaT 2019. Each of the six attacks has a single magnitude, run once (Table 2). The paper labels data from 'periods of simulated attacks as provided within the dataset documentation', but these are attacks executed on the physical testbed. Supervised RF reaches accuracy 0.9989 and F1 0.9960. The confusion-matrix totals differ across models (e.g., RF ~7,498 test samples vs 1D CNN ~3,749), so the test sets are probably not identical. Unsupervised methods score much lower (F1 0.33-0.53).",
+   "verification": {
+    "i": 17,
+    "gt_quote_verbatim": true,
+    "gt_verdict_correct": true,
+    "headline_verbatim": true,
+    "headline_correct": true,
+    "strength_correct": true
+   }
+  },
+  {
+   "i": 18,
+   "title": "Graph Attention Network and Informer for Multivariate Time Series Anomaly Detection",
+   "text_obtained": true,
+   "domain": "ICS",
+   "datasets": [
+    "SWaT",
+    "WADI"
+   ],
+   "ground_truth_source": "recorded_attack_captures",
+   "gt_quote": "WADI is an extension of SWaT, and the dataset contains 14 days of normal data. Over the next 2 days, the system performed some controlled physical attacks at various intervals.",
+   "gt_locator": "Section 4.1 Datasets",
+   "injection_description": "None. Original SWaT/WADI attack labels are used, downsampled to 10 s with the majority label.",
+   "attack_strength_varied": "no",
+   "strength_quote": "",
+   "headline_metric": "F1 (point-adjusted)",
+   "headline_value": 0.91,
+   "headline_quote": "| Ours | 94.97 | 86.70 | 0.91 | 82.06 | 93.24 | 0.87 |",
+   "headline_locator": "Table 4 (with point-adjust), SWaT F1 = 0.91; WADI F1 = 0.87",
+   "near_ceiling": false,
+   "notes": "Without point adjustment (Table 3, the main comparison and the figure cited in the Conclusions) F1 is 0.82 on SWaT and 0.65 on WADI. The threshold is set by grid search for the best F1. Text was read via the PMC full text.",
+   "verification": {
+    "i": 18,
+    "gt_quote_verbatim": true,
+    "gt_verdict_correct": true,
+    "headline_verbatim": true,
+    "headline_correct": true,
+    "strength_correct": true
+   }
+  },
+  {
+   "i": 19,
+   "title": "Multi-Level Graph Attention Network-Based Anomaly Detection in ICS",
+   "text_obtained": true,
+   "domain": "ICS",
+   "datasets": [
+    "SWaT",
+    "WADI"
+   ],
+   "ground_truth_source": "recorded_attack_captures",
+   "gt_quote": "The dataset includes seven days of normal operations and four days of attack scenarios used for training and testing.",
+   "gt_locator": "Section 5.1 Dataset Description",
+   "injection_description": "None. Original iTrust attack labels are used (36 SWaT and 24 WADI anomaly events, Table 2), downsampled to 10 s with the majority label.",
+   "attack_strength_varied": "no",
+   "strength_quote": "",
+   "headline_metric": "F1",
+   "headline_value": 0.8533,
+   "headline_quote": "On the SWaT dataset, PCGAT achieved the highest F1 score of 0.8533 and AUC of 0.9129, significantly outperforming existing state-of-the-art methods.",
+   "headline_locator": "Section 5.3 Overall Performance; Table 3",
+   "near_ceiling": false,
+   "notes": "WADI F1 is 0.4866 (AUC 0.8753). Section 5.7 has a case study of the recorded SWaT tampering attack that sets AIT-202 to 6; this is a recorded attack, not an injection by the authors. The localization study detects 18 of 36 SWaT events.",
+   "verification": {
+    "i": 19,
+    "gt_quote_verbatim": true,
+    "gt_verdict_correct": true,
+    "headline_verbatim": true,
+    "headline_correct": true,
+    "strength_correct": true
+   }
+  },
+  {
+   "i": 20,
+   "title": "A time-frequency contrastive learning model for anomaly detection in multivariate time series",
+   "text_obtained": true,
+   "domain": "generic_TS",
+   "datasets": [
+    "SWaT",
+    "WADI",
+    "AQMD (real air-quality monitoring data, case study)"
+   ],
+   "ground_truth_source": "recorded_attack_captures",
+   "gt_quote": "SWaT and WADI encompass both normal operating conditions and a spectrum of anomalous scenarios, thereby facilitating a comprehensive analysis of system behavior across diverse circumstances.",
+   "gt_locator": "Section Experiments > Datasets; Table 1 (35 SWaT / 14 WADI anomalies)",
+   "injection_description": "None. SWaT/WADI use the original testbed labels. The AQMD case study uses real sensor and sensor-board faults recorded at micro-stations (8 types, A0-A7), not injected anomalies.",
+   "attack_strength_varied": "no",
+   "strength_quote": "",
+   "headline_metric": "F1 (point-adjusted)",
+   "headline_value": 0.925,
+   "headline_quote": "TFCL(ours) | 0.9126 | 0. 9378 | 0. 9250 | 0.9462 | 0. 9036 | 0. 9244",
+   "headline_locator": "Table 2 Comparison results of TFCL and various models (SWaT P/R/F1, WADI P/R/F1)",
+   "near_ceiling": false,
+   "notes": "Generic multivariate time-series method; the main benchmarks are the ICS water testbeds SWaT and WADI. The paper's text does not explicitly call the SWaT/WADI anomalies attacks ('anomalous scenarios'). The average F1 is 92.47%. Point adjustment is used. The AQMD case study reports FNR 0 and mean FPR 0.0531, but no F1.",
+   "verification": {
+    "i": 20,
+    "gt_quote_verbatim": true,
+    "gt_verdict_correct": true,
+    "headline_verbatim": true,
+    "headline_correct": true,
+    "strength_correct": true
+   }
+  },
+  {
+   "i": 21,
+   "title": "Self-attention-based graph transformation learning for anomaly detection in multivariate time series",
+   "text_obtained": true,
+   "domain": "generic_TS",
+   "datasets": [
+    "MSL",
+    "SWaT",
+    "WADI"
+   ],
+   "ground_truth_source": "recorded_attack_captures",
+   "gt_quote": "SWaT and WADI are datasets based on water treatment physical testbed systems available from iTrust in which operators have simulated attack scenarios from real water treatment plants and recorded them as anomalies.",
+   "gt_locator": "Section Experiments > Dataset",
+   "injection_description": "None by the authors. MSL uses NASA labels and SWaT/WADI use the recorded testbed attack labels. Only the baseline CARLA is described as using anomaly injection, for self-supervised training.",
+   "attack_strength_varied": "no",
+   "strength_quote": "operating continuously for 7 days under normal conditions and the other 4 days containing varying degrees of attack",
+   "headline_metric": "F1 (point-adjusted)",
+   "headline_value": 0.9368,
+   "headline_quote": "AT-GTL(ours) | 92.82 | 92.44 | 92. 63 | 96.83 | 90.72 | 93. 68 | 87.39 | 51.53 | 64. 83",
+   "headline_locator": "Table 3 (MSL, SWaT, WADI precision/recall/F1 in %); best F1 = 93.68 on SWaT",
+   "near_ceiling": false,
+   "notes": "The paper says the attacks vary in degree, but results are not broken down by attack magnitude. WADI F1 is 64.83. Point adjustment is used. The Wilcoxon test is not significant against several baselines.",
+   "verification": {
+    "i": 21,
+    "gt_quote_verbatim": true,
+    "gt_verdict_correct": true,
+    "headline_verbatim": true,
+    "headline_correct": true,
+    "strength_correct": true
+   }
+  },
+  {
+   "i": 22,
+   "title": "Advancing Autoencoder Architectures for Enhanced Anomaly Detection in Multivariate Industrial Time Series",
+   "text_obtained": true,
+   "domain": "ICS",
+   "datasets": [
+    "HAI 23.05"
+   ],
+   "ground_truth_source": "recorded_attack_captures",
+   "gt_quote": "This dataset includes a normal scenario (consisting only of normal system data) and an attack scenario (containing attack signals at specific times).",
+   "gt_locator": "Section 2.1 Dataset",
+   "injection_description": "None. The HAI 23.05 attack-scenario test files are used as provided. HAI is recorded from an HIL-augmented ICS testbed covering boiler, turbine and water treatment processes.",
+   "attack_strength_varied": "no",
+   "strength_quote": "",
+   "headline_metric": "F1",
+   "headline_value": 0.783,
+   "headline_quote": "the ConvBiLSTM-AE model achieved the highest performance across all metrics with an F1 score of 0.783",
+   "headline_locator": "Section 3.3 Ablation Study, Table 4 (Test 1) discussion; also Table 6 and Abstract (0.78)",
+   "near_ceiling": false,
+   "notes": "Test 1 F1 is 0.783 (AUC-ROC 0.929). Test 2 F1 is 0.414 in Table 5, but Table 7 (comparison with SOTA) gives Test 2 F1 = 0.670; the paper does not reconcile the two. HAI is power-generation (thermal/pumped-storage) HIL testbed data. Accuracy is reported: 0.978 on Test 1 and 0.972 on Test 2 (Tables 4 and 5), with precision 0.870 and 0.842. The threshold is set to the value that gives each model its best performance.",
+   "verification": {
+    "i": 22,
+    "gt_quote_verbatim": true,
+    "gt_verdict_correct": true,
+    "headline_verbatim": true,
+    "headline_correct": true,
+    "strength_correct": true
+   }
+  },
+  {
+   "i": 23,
+   "title": "A Comparative Study of Time Series Anomaly Detection Models for ICS",
+   "text_obtained": true,
+   "domain": "ICS",
+   "datasets": [
+    "SWaT",
+    "HAI 21.03"
+   ],
+   "ground_truth_source": "recorded_attack_captures",
+   "gt_quote": "The first seven days were used to collect sensor data under normal operations, while the remaining four days were used to collect sensor data with attacks.",
+   "gt_locator": "Section 6.1 Datasets (SWaT description); HAI: 'In the HAI dataset, an attacker causes constant errors in the physical measure by manipulating packets.'",
+   "attack_strength_varied": "no",
+   "strength_quote": "",
+   "headline_metric": "F1-score",
+   "headline_value": 0.907,
+   "headline_quote": "For SWaT, InterFusion achieves the highest F1-score of 90.7% while RANSynCoder achieves the highest F1-score of 82.9% for HAI.",
+   "headline_locator": "Abstract; Section 6.5, Table 5 (SWaT) and Table 6 (HAI)",
+   "near_ceiling": false,
+   "injection_description": "",
+   "notes": "Benchmark comparison of five existing models (InterFusion, RANSynCoder, GDN, LSTM-ED, USAD); no new method is proposed, so the headline is the best model's F1 (InterFusion on SWaT). The europepmc XML renders 'F1-score' as spaced letters; the quote normalizes this. Section 6.4 says thresholds were tuned to give the highest F1, which is likely optimistic. The other experiments vary training-set size, not attack magnitude.",
+   "verification": {
+    "i": 23,
+    "gt_quote_verbatim": true,
+    "gt_verdict_correct": true,
+    "headline_verbatim": true,
+    "headline_correct": true,
+    "strength_correct": true
+   }
+  },
+  {
+   "i": 24,
+   "title": "Explainable correlation-based anomaly detection for ICS",
+   "text_obtained": true,
+   "domain": "ICS",
+   "datasets": [
+    "SWaT 2015 (A1/A2)",
+    "HIL-HAI (1.0 / '20.7')",
+    "IoT Modbus (TON_IoT)"
+   ],
+   "ground_truth_source": "recorded_attack_captures",
+   "gt_quote": "The 2015 A1 and A2 SWaT Dataset has 53 features, with 496,800 training records from normal operation and 449,919 records for attacks (Birihanu et al., 2022).",
+   "gt_locator": "Section 4.1 Dataset description and exploration; HAI: 'covers a 10-day period for training (normal data only) and 5.5 days for testing (including 38 attacks)'",
+   "attack_strength_varied": "no",
+   "strength_quote": "Different window sizes were tested to detect the optimal one, ranging from 2 to 512.",
+   "headline_metric": "F1-score (precision 0.96)",
+   "headline_value": 0.84,
+   "headline_quote": "Comparative experiments demonstrate the method's effectiveness, achieving a better 0.96% precision and 0.84% F1-score.",
+   "headline_locator": "Abstract; Section 4.3; Table 2 (SWaT)",
+   "near_ceiling": false,
+   "injection_description": "",
+   "notes": "Proposed method: LSTM-AE windowing plus a latent-correlation multivariate Gaussian. The only thing varied is window size; attack magnitude is not varied. Normal and attack records were combined and then split 80/20 rather than by time. Table 1 internally contradicts the text: it reports HAI F1 0.87 at window 256, while the text says HAI F1 is 'over 0.53%'. The paper reports metrics as '0.96%' when it means 0.96. The authors say the IoT Modbus data come from 'simulation test beds', but attacks in that dataset were run on a testbed and captured. SWaT and HAI are recorded attack runs.",
+   "verification": {
+    "i": 24,
+    "gt_quote_verbatim": true,
+    "gt_verdict_correct": true,
+    "headline_verbatim": true,
+    "headline_correct": true,
+    "strength_correct": true
+   }
+  },
+  {
+   "i": 25,
+   "title": "SCADA intrusion detection using deep factorization machines",
+   "text_obtained": true,
+   "domain": "ICS",
+   "datasets": [
+    "WUSTL-IIoT-2018",
+    "WUSTL-IIoT-2021",
+    "HAI",
+    "Sherlock (power grid, Wattson co-simulator)"
+   ],
+   "ground_truth_source": "recorded_attack_captures",
+   "gt_quote": "The testbed we created is similar to industrial systems found in the real world. This design allowed us to conduct real cyberattacks.",
+   "gt_locator": "Section 'WUSTL-IIOT-2018 dataset'; WUSTL-IIoT-2021: 'Our testbed aims to reflect real-life industrial systems correctly while allowing users to attack them realistically.'",
+   "attack_strength_varied": "no",
+   "strength_quote": "",
+   "headline_metric": "F1-score (accuracy 99.98%)",
+   "headline_value": 0.9997,
+   "headline_quote": "On our WUSTL-IIoT-2018 dataset, DeepFM achieves nearly perfect accuracy of 99.98% with an F1-score of 0.9997, significantly outperforming conventional baselines.",
+   "headline_locator": "Abstract; Table 7 (WUSTL-IIoT-2018 test metrics); AUC reported as 1.0",
+   "near_ceiling": true,
+   "injection_description": "",
+   "notes": "Supervised DeepFM classifier. The main evaluation is WUSTL-IIoT-2018 (testbed attacks captured with ARGUS). The paper says 'The model performs best, having been optimized, especially for the 2018 WUSTL-IIOT dataset.' The other three datasets are 'generalization' tests: WUSTL-2021 F1 0.9945, HAI accuracy 0.956, Sherlock F1 0.955. Sherlock was 'modeled through Wattson co-simulator', so it counts as simulated_testbed_attacks; if it is treated as part of the main evaluation, code 'mixed'. The paper uses the public WUSTL data but writes 'the testbed we created'. It wrongly links HAI to 'building automation and control systems'; HAI is a power-generation HIL testbed, so this is not BAS evidence. The split is reported inconsistently: the data-splitting bullet says 70/30, a later preprocessing paragraph says 80/20, and 5-fold CV is also reported on WUSTL-2018.",
+   "verification": {
+    "i": 25,
+    "gt_quote_verbatim": true,
+    "gt_verdict_correct": true,
+    "headline_verbatim": true,
+    "headline_correct": true,
+    "strength_correct": true
+   }
+  },
+  {
+   "i": 26,
+   "title": "Causal Digital Twins for Cyber-Physical Security",
+   "text_obtained": true,
+   "domain": "ICS",
+   "datasets": [
+    "SWaT",
+    "WADI",
+    "HAI"
+   ],
+   "ground_truth_source": "recorded_attack_captures",
+   "gt_quote": "The primary dataset is the SWaT testbed, with 7 days of normal operation (496,800 samples at 1Hz) and 4 days containing 41 documented cyber-physical attacks across 51 variables (25 sensors, 26 actuators) in 6 process stages.",
+   "gt_locator": "Section 5.1 Experimental Framework and Validation Methodology",
+   "attack_strength_varied": "no",
+   "strength_quote": "Stealthy attacks, which involve slow sensor manipulation, are the most challenging, achieving 83.3% ± 6.8% detection rates, but still clearly better than baseline methods.",
+   "headline_metric": "F1-score",
+   "headline_value": 0.944,
+   "headline_quote": "Our CDT framework reaches F1-scores of 0.944 ± 0.014 for SWaT, 0.902 ± 0.021 for WADI, and 0.923 ± 0.018 for HAI.",
+   "headline_locator": "Section 5.2; Tables 4 and 5 (SWaT AUC 0.967)",
+   "near_ceiling": false,
+   "injection_description": "",
+   "notes": "Synthetic SCM-generated 'SWaT-like/WADI-like/HAI-like' data are used only to check causal-graph recovery (SHD 0.133), not as attack ground truth for detection. Table 8 breaks results down by attack category (single-point, multi-point, stealthy, physical, network), not by magnitude. Concept-drift experiments 'simulate seasonal operation changes'; these are not attacks. The SWaT split is temporal. The Data Availability statement says the data and code 'are not in public domain because of institutional limits', which contradicts Section 5.1's 'Full code is available to ensure reproducibility'. The InterFusion baseline F1 of 0.907 matches the value reported in paper 23.",
+   "verification": {
+    "i": 26,
+    "gt_quote_verbatim": true,
+    "gt_verdict_correct": true,
+    "headline_verbatim": true,
+    "headline_correct": true,
+    "strength_correct": true
+   }
+  },
+  {
+   "i": 27,
+   "title": "A stacked deep learning approach to cyber-attacks detection in industrial systems",
+   "text_obtained": true,
+   "domain": "ICS",
+   "datasets": [
+    "MSU/Morris power system attack datasets (15 sets, 3-bus two-line testbed)",
+    "MSU gas pipeline Modbus dataset"
+   ],
+   "ground_truth_source": "recorded_attack_captures",
+   "gt_quote": "Real data sets from two laboratory-scale SCADA systems, a two-line three-bus power transmission system and a gas pipeline are used to evaluate the proposed method's performance.",
+   "gt_locator": "Abstract; Section 4 'SCADA system testbed description' ('The dataset provides measurements during typical activities and when the system runs under the following types of attacks'); Section 5 gas pipeline description",
+   "attack_strength_varied": "no",
+   "strength_quote": "",
+   "headline_metric": "F-measure (gas pipeline DoS, binary)",
+   "headline_value": 1,
+   "headline_quote": "Moreover, the proposed deep learning scheme achieves perfect detection performance when applied to detect DOS attacks (Table 7).",
+   "headline_locator": "Section 5 Command injection results; Table 7 (also Table 6: binary command injection F 0.9961)",
+   "near_ceiling": true,
+   "injection_description": "",
+   "notes": "The headline is the best value reported across the paper's two evaluation systems. If the power-system task (Section 4, 15 datasets) is taken as the main task instead, the best values are binary F 0.9813 and accuracy 97.36%, or multiclass F 0.9861; those are not near ceiling. The power datasets were randomly subsampled at 1%. 'Data injection' and 'command injection' are attack classes run on the MSU testbeds and recorded; they were not injected offline. Results are reported per attack type, not per magnitude. Supervised classification.",
+   "verification": {
+    "i": 27,
+    "gt_quote_verbatim": true,
+    "gt_verdict_correct": true,
+    "headline_verbatim": true,
+    "headline_correct": true,
+    "strength_correct": true
+   }
+  },
+  {
+   "i": 28,
+   "title": "The Effect of Dataset Imbalance on the Performance of SCADA IDS",
+   "text_obtained": true,
+   "domain": "ICS",
+   "datasets": [
+    "Morris power dataset",
+    "CICIDS2017"
+   ],
+   "ground_truth_source": "recorded_attack_captures",
+   "gt_quote": "The Canadian Cyber Security Institute collected and assembled the CICIDS2017 dataset with the help of the B-Profile system at the end of 2017 [16].",
+   "gt_locator": "Section 3.3 Datasets Description (the Morris power dataset is introduced in Section 1 only as comprising 'power grid substation network traffic')",
+   "attack_strength_varied": "no",
+   "strength_quote": "",
+   "headline_metric": "F1-score",
+   "headline_value": 0.9946,
+   "headline_quote": "The accuracy declined from 99.40% when SMOTE was used and to 93.62% when ADASYN was used, and the F1-score dropped from 99.46% to 93.25%.",
+   "headline_locator": "Section 4.2.2; Table 10 and Table 16 (CICIDS2017, SMOTE oversampling)",
+   "near_ceiling": true,
+   "injection_description": "",
+   "notes": "The paper gives almost no provenance for the Morris power data and says nothing about how attacks were generated in either dataset. The recorded-capture coding relies on external knowledge: the Morris data come from an MSU HIL power testbed with executed attacks, as paper 27 describes. A strict text-only reading would give 'unclear'. The headline 0.9946 is on CICIDS2017, an enterprise-IT dataset. On the actual SCADA (Morris power) data the best F1 is only 0.6609 (undersampling, Table 15). Caveat: balancing (RUS, near-miss, SMOTE, ADASYN) was applied before the 70:30 split, so the evaluated test sets in Experiments 2–4, including the headline SMOTE result, contain resampled or SMOTE-synthesized records. This is class oversampling, not attack injection. The text gives SMOTE accuracy as 99.40%, while Table 10 gives 99.47. The paper studies class imbalance with a CNN-LSTM; it does not propose a new detector.",
+   "verification": {
+    "i": 28,
+    "gt_quote_verbatim": true,
+    "gt_verdict_correct": true,
+    "headline_verbatim": true,
+    "headline_correct": true,
+    "strength_correct": true
+   }
+  },
+  {
+   "i": 29,
+   "title": "Secure and Resilient Cyberattack Detection in ICS Networks (ELECTRA Modbus)",
+   "text_obtained": true,
+   "domain": "ICS",
+   "datasets": [
+    "ELECTRA Modbus (electric traction substation testbed)",
+    "DNP3",
+    "PMU",
+    "ICS Flow"
+   ],
+   "ground_truth_source": "recorded_attack_captures",
+   "gt_quote": "A Man-in-the-Middle (MitM) node is added to the network channel in order to mimic cyberattack scenarios. It intercepts and alters packets while they are in transit, mimicking attacks like replay and fake data injection.",
+   "gt_locator": "Section II 'Electra Modbus Dataset', subsection A (Devices and Protocols); also 'network traffic data captured from an electric traction substation operating under normal and attack scenarios'",
+   "attack_strength_varied": "no",
+   "strength_quote": "",
+   "headline_metric": "accuracy (binary)",
+   "headline_value": 1,
+   "headline_quote": "Binary classification achieved 100% accuracy, while multi-class attack identification reached 99.99% accuracy across all tested models.",
+   "headline_locator": "Abstract; Section IV.B, Table 3; Coral Dev Board deployment (accuracy 100%)",
+   "near_ceiling": true,
+   "injection_description": "",
+   "notes": "Attacks (reconnaissance, false data injection, replay) were run online by a MitM node on a PLC/SCADA testbed, and the packets were captured. This is not offline injection into benign data. Supervised RF/XGBoost and other classifiers on packet features, with random 80/20 and 70/30 splits; k-fold metrics are all about 1.0. The paper also covers encryption and protocol hardening, which are not detection ground truth. Extra datasets (DNP3, PMU, ICS Flow) are shown only in tables. The full text was read from the IEEE Access page (open access).",
+   "verification": {
+    "i": 29,
+    "gt_quote_verbatim": true,
+    "gt_verdict_correct": true,
+    "headline_verbatim": true,
+    "headline_correct": true,
+    "strength_correct": true
+   }
+  },
+  {
+   "i": 30,
+   "title": "Perspectives from a Comprehensive Evaluation of Reconstruction-based Anomaly Detection in ICS",
+   "text_obtained": true,
+   "domain": "ICS",
+   "datasets": [
+    "BATADAL",
+    "SWaT",
+    "WADI"
+   ],
+   "ground_truth_source": "mixed",
+   "gt_quote": "The attack dataset contains a sequence of system states during an execution that models an attacker who gains access to the ICS and manipulates a subset of sensor and actuator values in a false-data-injection attack [10].",
+   "gt_locator": "Sec. 2.4 Publicly Available ICS Datasets (datasets listed in Table 1)",
+   "attack_strength_varied": "no",
+   "strength_quote": "",
+   "headline_metric": "point-F1 / range-F1 (benchmark of prior-work models; no new detector proposed)",
+   "headline_value": null,
+   "headline_quote": "Despite far lower point-F1 scores, over 25% of CNNs produce a range-F1 of 1, detecting all attacks without a single false alarm!",
+   "headline_locator": "Sec. 5.4 (Fig. 5); point-F1 results only shown graphically in Fig. 3",
+   "near_ceiling": false,
+   "notes": "Comparative evaluation of AE/CNN/LSTM reconstruction detectors from prior work, so there is no proposed detector and headline_value is null. The best value stated in the text is range-F1 = 1.0 for over 25% of CNN configurations on BATADAL (4 test attacks). Point-F1 values appear only in figures. Ground truth: SWaT and WADI attacks were executed on physical testbeds and recorded. Coded 'mixed' because BATADAL is an EPANET/epanetCPA simulation dataset (Taormina et al. 2018). That fact comes from outside knowledge: this paper only calls BATADAL a public water-distribution dataset and describes all attack sets generically as false-data-injection executions. Paper notes some SWaT attacks did not execute as described and recommends removing them. No attack-magnitude sweep.",
+   "verification": {
+    "i": 30,
+    "gt_quote_verbatim": true,
+    "gt_verdict_correct": true,
+    "headline_verbatim": true,
+    "headline_correct": true,
+    "strength_correct": true
+   }
+  },
+  {
+   "i": 31,
+   "title": "Can Industrial Intrusion Detection Be SIMPLE?",
+   "text_obtained": true,
+   "domain": "ICS",
+   "datasets": [
+    "SWaT",
+    "WADI",
+    "WDT",
+    "HAI"
+   ],
+   "ground_truth_source": "recorded_attack_captures",
+   "gt_quote": "We evaluate our IIDSs on four state-of-the-art industrial datasets based on physical testbeds and including attacks against the industrial process",
+   "gt_locator": "Sec. 5.1 Evaluation Setup (Datasets)",
+   "attack_strength_varied": "no",
+   "strength_quote": "",
+   "headline_metric": "F1 (point-wise, SWaT)",
+   "headline_value": 0.81,
+   "headline_quote": "Steadytime | 38.89 | 16 | 4 | 5033 | 0.96 | 0.89 | 0.75 | 0.81",
+   "headline_locator": "Table 3 (SWaT; columns Detected Attacks %, TPA, FPA, PS, Acc., Prec., Rec., F1)",
+   "near_ceiling": false,
+   "notes": "Proposes four simple min/max, gradient, steady-time and histogram IIDSs. The main evaluation is on SWaT; portability is tested on WADI, WDT (HIL water distribution) and HAI (HIL power/boiler). All attack labels come from attacks executed on physical or HIL testbeds, with no injection. Combined SIMPLE: F1 0.78 and 75% of attacks detected on SWaT. On HAI, combined SIMPLE reaches Acc. 0.99 but only F1 0.55 (Table 4), and 86% of attacks are detected. The paper argues that common dataset attacks are 'not stealthy and thus easy to detect'. Attack magnitude is not varied.",
+   "verification": {
+    "i": 31,
+    "gt_quote_verbatim": true,
+    "gt_verdict_correct": true,
+    "headline_verbatim": true,
+    "headline_correct": true,
+    "strength_correct": true
+   }
+  },
+  {
+   "i": 32,
+   "title": "A False Sense of Security? Revisiting the State of ML-Based Industrial Intrusion Detection",
+   "text_obtained": true,
+   "domain": "ICS",
+   "datasets": [
+    "Morris et al. 2015 gas pipeline Modbus network dataset (Mississippi State lab-scale gas pipeline)"
+   ],
+   "ground_truth_source": "recorded_attack_captures",
+   "gt_quote": "we rely on an established dataset from a gas pipeline ICS that has been specifically designed for cybersecurity research (Morris et al., 2015). At the hardware level, the ICS consists of a pressure sensor and two actuators",
+   "gt_locator": "Sec. 5.1 Experimental Setup (Table 1 lists 7 attack categories, 35 attack types)",
+   "attack_strength_varied": "no",
+   "strength_quote": "",
+   "headline_metric": "recall per attack category (seen vs. unseen attacks); precision",
+   "headline_value": null,
+   "headline_quote": "We discovered that these IIDSs are widely unable to detect unseen attacks and find detection rates dropping to between 3.2% and 14.7% for specific unseen attack types.",
+   "headline_locator": "Sec. 7 Conclusion (also Abstract; Figs. 3-5)",
+   "near_ceiling": false,
+   "notes": "Evaluation-methodology paper with no new detector, so headline_value is null. It re-evaluates supervised RF, SVM and BLSTM IIDSs (Lopez Perez et al. 2018) with leave-attack-out cross-validation. Baseline (seen-attack) performance is near ceiling: RF precision is about 99.5% per the Fig. 3 description, and recall baselines are over 90% for most categories (e.g. 97.8% for Category 4 with RF). Unseen-attack recall falls as low as 2.2%. Ground truth is network packets labelled with attacks from 35 attack types run against a lab-scale gas pipeline. The Morris et al. 2015 source describes data logs captured from a laboratory-scale gas pipeline during 35 cyber attacks; this confirmation comes from outside this paper. No magnitude sweep, although some attack types differ in whether values are in or out of bounds (e.g. Attack 1.2).",
+   "verification": {
+    "i": 32,
+    "gt_quote_verbatim": true,
+    "gt_verdict_correct": true,
+    "headline_verbatim": true,
+    "headline_correct": true,
+    "strength_correct": true
+   }
+  },
+  {
+   "i": 33,
+   "title": "Attributions for ML-based ICS Anomaly Detection: From Theory to Practice",
+   "text_obtained": true,
+   "domain": "ICS",
+   "datasets": [
+    "SWaT",
+    "WADI",
+    "TEP (Tennessee Eastman simulator; 89 synthetic anomalies generated by the authors)"
+   ],
+   "ground_truth_source": "mixed",
+   "gt_quote": "We evaluate against two groups of anomalies: (1) real attacks found in public ICS datasets [7], [27] and (2) synthetic anomalies created with an open-source ICS simulator [14].",
+   "gt_locator": "Sec. III-A Datasets used for training and evaluation (Table II)",
+   "attack_strength_varied": "yes",
+   "strength_quote": "When generating synthetic anomalies, we perform manipulations at four different magnitudes: +2, -2, +3, and +5.",
+   "headline_metric": "AvgRank of manipulated feature (attribution accuracy; lower is better), not a detection metric",
+   "headline_value": null,
+   "headline_quote": "For example, LEMNA improves for all models: the AvgRank drops from 0.246 to 0.112 for CNNs, from 0.242 to 0.083 for GRUs, and from 0.236 vs 0.107 for LSTMS.",
+   "headline_locator": "Sec. IV-B (Fig. 5)",
+   "near_ceiling": false,
+   "notes": "The main task is attributing detected anomalies to the manipulated feature, not detection, so headline_value is null. Detection counts are in Table IX: e.g. PASAD detects 86/89 TEP and 40/43 SWaT manipulations, and the CNN detects 33/43 SWaT. Ground truth has two parts. SWaT/WADI: 67 manipulations from attacks performed by operators on the physical testbeds and recorded. TEP: 89 anomalies produced inside a modified MATLAB TEP simulator, where the process responds to each manipulation; this is simulation-generated, not offline edits to recorded data. Appendix C has a separate benchmark that perturbs model inputs by two standard deviations in feature space, used only to pick attribution methods. Magnitude is varied for TEP (+2, -2, +3, +5 std devs), and attribution accuracy is correlated with magnitude (Sec. IV-C, Table V).",
+   "verification": {
+    "i": 33,
+    "gt_quote_verbatim": true,
+    "gt_verdict_correct": true,
+    "headline_verbatim": true,
+    "headline_correct": true,
+    "strength_correct": true
+   }
+  },
+  {
+   "i": 34,
+   "title": "Towards a Rigorous Evaluation of Time-series Anomaly Detection",
+   "text_obtained": true,
+   "domain": "generic_TS",
+   "datasets": [
+    "SWaT",
+    "WADI",
+    "SMD",
+    "MSL",
+    "SMAP"
+   ],
+   "ground_truth_source": "mixed",
+   "gt_quote": "In the last 4 days, 41 anomalies were injected using diverse attack methods, while only normal data were generated during the first 7 days.",
+   "gt_locator": "Sec. 5.1 Benchmark TAD datasets (SWaT description; Table 1)",
+   "attack_strength_varied": "no",
+   "strength_quote": "",
+   "headline_metric": "F1 / F1_PA (point-adjusted); PA%K AUC",
+   "headline_value": null,
+   "headline_quote": "In this case, the AUC were 0.88 and 0.41 for the trained encoder-decoder and Case 1, respectively",
+   "headline_locator": "Sec. 5.5 Effect of PA%K protocol (Fig. 6); Table 2 for F1/F1_PA",
+   "near_ceiling": false,
+   "notes": "Critique of the point-adjustment (PA) protocol. It proposes a baseline and the PA%K protocol, not a detector, so headline_value is null. Table 2: random anomaly scores (Case 1) reach F1_PA 0.969 on SWaT and 0.965 on WADI, beating published methods (best published SWaT F1_PA is 0.935, GDN), while their unadjusted F1 is 0.216. Ground truth varies by dataset: SWaT/WADI attacks executed on testbeds, which the paper loosely calls 'injected'. SMD anomalies are described as 'intermittently injected', without saying whether this was offline. MSL/SMAP are real spacecraft incident anomalies. Coded 'mixed' with that caveat. No magnitude sweep.",
+   "verification": {
+    "i": 34,
+    "gt_quote_verbatim": true,
+    "gt_verdict_correct": true,
+    "headline_verbatim": true,
+    "headline_correct": true,
+    "strength_correct": true
+   }
+  },
+  {
+   "i": 35,
+   "title": "What the Detector Can See: Evaluating CPS Anomaly Detectors Independently of the Decision Rule",
+   "text_obtained": true,
+   "domain": "ICS",
+   "datasets": [
+    "SWaT",
+    "WADI",
+    "HAI"
+   ],
+   "ground_truth_source": "recorded_attack_captures",
+   "gt_quote": "Each provides an attack-free training recording and a separately recorded test window containing labelled attacks.",
+   "gt_locator": "Sec. VI-A (testbeds; Table II)",
+   "attack_strength_varied": "no",
+   "strength_quote": "",
+   "headline_metric": "ROC-AUC / pAUC@1% / P_FULL (residual-stage evaluation of five prior detectors)",
+   "headline_value": null,
+   "headline_quote": "HAI | TranAD | 0.917 | 0.492 | 0.971",
+   "headline_locator": "Table IV (Stage-1 summary; columns ROC-AUC, pAUC@1%, P_FULL)",
+   "near_ceiling": false,
+   "notes": "Evaluation-methodology paper that splits each detector into residual and alarm stages. It proposes no detector, so headline_value is null. Best ROC-AUC: 0.917 (TranAD, HAI). Best P_FULL: 0.986 (GeCo, HAI). On SWaT, ROC-AUC spans 0.750-0.877 while F1@p99 spans 0.025-0.764. Ground truth is the benchmark-labelled attack segments from the three testbeds. 'inject' appears only in a threat-model sentence (Sec. III-B), and that 'synthetic', 'simulat' and 'magnitude' do not appear in the experiments. The full text is the arXiv HTML; the quotes were not checked against the PDF.",
+   "verification": {
+    "i": 35,
+    "gt_quote_verbatim": true,
+    "gt_verdict_correct": true,
+    "headline_verbatim": true,
+    "headline_correct": true,
+    "strength_correct": true
+   }
+  },
+  {
+   "i": 36,
+   "title": "Did We Actually Fix It? Stress-Test of Post-Point-Adjustment Metrics",
+   "text_obtained": true,
+   "domain": "generic_TS",
+   "datasets": [
+    "UCR Anomaly Archive (250 series)",
+    "SMD",
+    "SMAP",
+    "MSL",
+    "NAB",
+    "PSM"
+   ],
+   "ground_truth_source": "unclear",
+   "gt_quote": "Primary: UCR Anomaly Archive (Wu & Keogh 2021), 250 univariate series (verified: length median 30k, range 6.7k–900k; anomaly length median 101; prevalence median 0.34%), one anomaly per series by construction.",
+   "gt_locator": "Sec. 4.2 (datasets)",
+   "attack_strength_varied": "no",
+   "strength_quote": "",
+   "headline_metric": "affiliation-F1 inflation rate of no-skill detectors (best-of-N)",
+   "headline_value": null,
+   "headline_quote": "affiliation-F1 crosses the GAMEABLE line (25%) by N=3 and reaches 0.98 at the full pool (N=41)",
+   "headline_locator": "Sec. 5.1 (Fig. 1, Table 2)",
+   "near_ceiling": false,
+   "notes": "Audits post-PA TSAD metrics against random/no-skill detectors. It proposes no detector, so headline_value is null. Generic univariate/multivariate anomaly benchmarks; there are no attacks and no ICS/BAS data, and the authors list SWaT/WADI coverage as future work. The paper only cites the benchmarks' existing labels and does not describe where the anomalies come from (the UCR series have 'one anomaly per series by construction'), so ground truth is coded 'unclear'. The 'synthetic ground truth' it mentions is only for unit-testing the harness. Experiments vary the reporting budget N and shift ground-truth labels in time (near-miss analysis, 0.1-4x the median anomaly length), not anomaly magnitude.",
+   "verification": {
+    "i": 36,
+    "gt_quote_verbatim": true,
+    "gt_verdict_correct": true,
+    "headline_verbatim": true,
+    "headline_correct": true,
+    "strength_correct": true
+   }
+  },
+  {
+   "i": 37,
+   "title": "Enhancing Network Security Management in Water Systems using FM-based Attack Attribution",
+   "text_obtained": true,
+   "domain": "ICS",
+   "datasets": [
+    "SWaT",
+    "WADI"
+   ],
+   "ground_truth_source": "recorded_attack_captures",
+   "gt_quote": "The dataset includes 7 days of normal operations and 4 days of attack scenarios, during which 41 carefully crafted cyber attacks, including 13 multi-feature and 28 single-feature attacks, were launched against the system.",
+   "gt_locator": "Section IV-B (Datasets Used for Training and Evaluation), SWaT Dataset paragraph",
+   "injection_description": "",
+   "attack_strength_varied": "no",
+   "strength_quote": "including 13 multi-feature and 28 single-feature attacks",
+   "headline_metric": "Top-10 attribution accuracy (WADI, single-feature attacks)",
+   "headline_value": 0.75,
+   "headline_quote": "| FM (0.7) | 0.1223 | 56.13% | 74.62% | 75.00% |",
+   "headline_locator": "Table II: Attack Attribution Performance Metrics on WADI Dataset (Single-Feature Attacks)",
+   "near_ceiling": false,
+   "notes": "The proposed method (FM explainer) does attack attribution, not detection. The CNN and LSTM detectors get no rate metric, only counts: on SWaT, CNN detected 33 of 41 attacks and LSTM 34 of 41; on WADI, both detected 15 (Section IV-D). WADI is recorded attack runs: 'The attacks were conducted by system operators, emulating various malicious activities...'. The paper is internally inconsistent on WADI: 15 attacks in IV-B, 24 in IV-D. SWaT multi-feature attribution (Table I): FM Top-1 25.00%, Top-5 35.00%, AvgRank 0.1539. Top-10 75.00% on WADI ties SHAP. Results are broken down only by single- vs multi-feature attacks; no attack-magnitude sweep. The Gaussian noise variance in IV-E is an explainer setting, not attack strength.",
+   "verification": {
+    "i": 37,
+    "gt_quote_verbatim": true,
+    "gt_verdict_correct": true,
+    "headline_verbatim": true,
+    "headline_correct": true,
+    "strength_correct": true
+   }
+  },
+  {
+   "i": 38,
+   "title": "ShaTS: A Shapley-based Explainability Method for Time Series AI Models",
+   "text_obtained": true,
+   "domain": "ICS",
+   "datasets": [
+    "SWaT"
+   ],
+   "ground_truth_source": "recorded_attack_captures",
+   "gt_quote": "with data collection split between a seven-day normal operation baseline and four days involving 36 cyberattacks with actual physical impact.",
+   "gt_locator": "Section 5.1 SWAT Dataset",
+   "injection_description": "",
+   "attack_strength_varied": "no",
+   "strength_quote": "The test dataset was designed to include a representative portion of impactful attacks, with 28 out of the 36 attacks containing segments within it.",
+   "headline_metric": "F1",
+   "headline_value": 0.9544,
+   "headline_quote": "the model achieved a test loss of 0.0024, an accuracy of 98.13%, a precision of 98.17%, a recall of 93.09%, and an F1-score of 95.44%.",
+   "headline_locator": "Section 5.3.3 Model Train & Testing",
+   "near_ceiling": false,
+   "notes": "The proposed contribution is the ShaTS explainer. Detection uses a supervised stacked BiLSTM (focal loss, 0.5 threshold) trained on the labelled SWaT subset. The split is segment-wise: 1000-step segments are split 80/20, so train and test contain parts of the same attack episodes. Other metrics: accuracy 0.9813, precision 0.9817. 21 of 28 test attacks were detected, 19 of them fully. On the 21 detected attacks, ShaTS found the attacked sensor/actuator in 14 cases (post hoc SHAP 6) and the process in 19 (SHAP 8). No attack-magnitude variation.",
+   "verification": {
+    "i": 38,
+    "gt_quote_verbatim": true,
+    "gt_verdict_correct": true,
+    "headline_verbatim": true,
+    "headline_correct": true,
+    "strength_correct": true
+   }
+  },
+  {
+   "i": 42,
+   "title": "Explainable Anomaly Detection for ICS Cybersecurity",
+   "text_obtained": true,
+   "domain": "ICS",
+   "datasets": [
+    "Gas Pipeline SCADA dataset (Morris and Gao 2014)"
+   ],
+   "ground_truth_source": "recorded_attack_captures",
+   "gt_quote": "we present the performance and interpretation of the proposed approach based on a real-world dataset logging the network traffic of the SCADA system, namely, the Gas Pipeline dataset in Morris and Gao (2014).",
+   "gt_locator": "Section 4 Illustrative example",
+   "injection_description": "",
+   "attack_strength_varied": "no",
+   "strength_quote": "The performance of the LSTM Autoencoder-OCSVM model is assessed on 10048 normal and abnormal samples, with the percentage of anomalies of roughly 20%",
+   "headline_metric": "Recall",
+   "headline_value": 0.9628,
+   "headline_quote": "the LSTM Autoencoder-OCSVM model outperforms all the other methods in terms of Recall of 96.28%. Moreover, our proposed model also achieved a significant F1-score of 90.12%",
+   "headline_locator": "Section 4, Table 2",
+   "near_ceiling": false,
+   "notes": "The paper does not explain how the attacks or anomalies were produced; it only calls the data 'a real-world dataset logging the network traffic of the SCADA system' (it also refers to 'the simulated scheme from the SCADA'). The recorded-capture coding rests on that wording plus the dataset's known origin (Morris and Gao 2014 lab-scale gas pipeline testbed). Treat it as weakly supported by this paper's own text. Table 2: Precision 0.8470, Recall 0.9628, F1 0.9012. Split is 80/20; training uses 40192 normal samples; the test set has 10048 samples with about 20% anomalies. Baseline figures are copied from other papers. No attack-magnitude variation.",
+   "verification": {
+    "i": 42,
+    "gt_quote_verbatim": true,
+    "gt_verdict_correct": true,
+    "headline_verbatim": true,
+    "headline_correct": true,
+    "strength_correct": true
+   }
+  },
+  {
+   "i": 44,
+   "title": "An Efficient Anomaly Detection Method for ICS: Deep Convolutional Autoencoding Transformer Network",
+   "text_obtained": true,
+   "domain": "ICS",
+   "datasets": [
+    "SWaT",
+    "WADI",
+    "Power System (Mississippi State/UAH ICS dataset)"
+   ],
+   "ground_truth_source": "recorded_attack_captures",
+   "gt_quote": "uses real-time data from a modern water treatment plant, undergoing various attacks throughout the water treatment process, including types like single-point single-stage and multipoint single-stage types.",
+   "gt_locator": "Section 4.1 Dataset",
+   "injection_description": "",
+   "attack_strength_varied": "no",
+   "strength_quote": "Experiments are carried out on three datasets, each derived from real industrial control scenarios.",
+   "headline_metric": "ROC-AUC",
+   "headline_value": 0.9983,
+   "headline_quote": "The full CAE-T model, combining both SVDD and the transformer score, achieved peak performance in F1 score and AUC at 0.9877 and 0.9983, respectively",
+   "headline_locator": "Table 4, Section 4.5 (SWaT 'Ours' row: P 0.9764, R 0.9923, F1 0.9878, AUC 0.9983); quoted sentence from Section 4.6.1 Ablation Study (Table 5, CAE_T row: F1 0.9877, AUC 0.9983)",
+   "near_ceiling": true,
+   "notes": "SWaT F1 is 0.9878 in Table 4 but 0.9877 in the ablation text and Table 5. WADI: F1 0.7274, AUC 0.9694. Power system: F1 0.8659, AUC 0.9032. The test sets are the datasets' own recorded attack periods (Table 1: SWaT 11.98% anomalies, WADI 5.99%, Power system 71%). Training uses normal samples only. Every SWaT baseline has the same recall, 0.9952. The labelling or adjustment protocol behind that is not stated. An ablation variant, CAE_T (Rec + Pre), reaches recall 0.9997 on SWaT, but that is not the full model. No injected anomalies and no attack-magnitude variation.",
+   "verification": {
+    "i": 44,
+    "gt_quote_verbatim": true,
+    "gt_verdict_correct": true,
+    "headline_verbatim": true,
+    "headline_correct": true,
+    "strength_correct": true
+   }
+  },
+  {
+   "i": 45,
+   "title": "MCA-VAE: An Interpretable Anomaly Detection Algorithm Based on VAE",
+   "text_obtained": true,
+   "domain": "ICS",
+   "datasets": [
+    "SWaT"
+   ],
+   "ground_truth_source": "recorded_attack_captures",
+   "gt_quote": "The system operated normally for the first 7 days, and for the last 4 days, network attacks were carried out under 36 different attack scenarios.",
+   "gt_locator": "Section 4.1 Dataset and Experimental Environment",
+   "injection_description": "",
+   "attack_strength_varied": "no",
+   "strength_quote": "Among them, 28 attacks were focused on a single point, and 8 attacks were simultaneously focused on multiple points.",
+   "headline_metric": "ROC-AUC",
+   "headline_value": 0.982,
+   "headline_quote": "Experimental results show that our algorithm achieves an AUC value of 0.982 and an F1 score of 0.905 in anomaly detection, which is 4% higher than the best-performing baseline algorithm, TDAD.",
+   "headline_locator": "Conclusions (also Abstract); comparison shown graphically in Figure 14 (Section 4.4)",
+   "near_ceiling": false,
+   "notes": "F1 is 0.905. No precision/recall table; baseline comparison appears only in Figure 14, an image. The reported score is the best of five runs: 'we conduct five repeated experiments for each method, select the highest score among them'. Only SWaT (Dec 2015 attack period) is used. No injected anomalies and no attack-magnitude variation.",
+   "verification": {
+    "i": 45,
+    "gt_quote_verbatim": true,
+    "gt_verdict_correct": true,
+    "headline_verbatim": true,
+    "headline_correct": true,
+    "strength_correct": true
+   }
+  },
+  {
+   "i": 46,
+   "title": "Enhancing Real-Time Anomaly Detection via Adversarial Autoencoder and PCA",
+   "text_obtained": true,
+   "domain": "ICS",
+   "datasets": [
+    "SWaT",
+    "SMAP"
+   ],
+   "ground_truth_source": "recorded_attack_captures",
+   "gt_quote": "The dataset consists of time series data collected over 11 days, 7 days in normal operations, and 4 days under attack [32].",
+   "gt_locator": "Section 4.1 Dataset; Table 2 (Types of attack in SWaT dataset)",
+   "injection_description": "",
+   "attack_strength_varied": "no",
+   "strength_quote": "The attacks were implemented in four distinct manners, varying by the number of process stages involved and the points targeted.",
+   "headline_metric": "F1",
+   "headline_value": 0.9116,
+   "headline_quote": "applying PCA to the adversarial network (PCA-adv-AAE) achieves the best overall performance on both datasets, where it achieves an F1 score of 0.9116 on SWaT and 0.889 on SMAP.",
+   "headline_locator": "Section 4.5 Ablation Study; Table 4 (PCA-AAE: SWaT P 0.8891, R 0.9352, F1 0.9116)",
+   "near_ceiling": false,
+   "notes": "The paper wrongly calls SWaT a 'virtual testbed' that 'simulates real-world industrial systems'. SWaT is a physical testbed with recorded attack runs, so it is coded as recorded. The second dataset, SMAP, is NASA spacecraft telemetry with expert-labelled real anomalies: not attacks, not ICS, and not injected. Average F1 over both datasets is 0.9003. Table 2 lists attack categories (stages x points), but results are not broken down by category or magnitude.",
+   "verification": {
+    "i": 46,
+    "gt_quote_verbatim": true,
+    "gt_verdict_correct": true,
+    "headline_verbatim": true,
+    "headline_correct": true,
+    "strength_correct": true
+   }
+  },
+  {
+   "i": 47,
+   "title": "Lightweight LSTM VAE for Multivariate Time Series Anomaly Detection in ICS",
+   "text_obtained": true,
+   "domain": "ICS",
+   "datasets": [
+    "SWaT",
+    "WADI"
+   ],
+   "ground_truth_source": "recorded_attack_captures",
+   "gt_quote": "In the last four days of data collection, 36 attack scenarios were executed",
+   "gt_locator": "Section 4.1.1 SWaT (WADI described similarly in 4.1.2)",
+   "injection_description": "",
+   "attack_strength_varied": "no",
+   "strength_quote": "The attacks carried out are reflected in the dataset by modified sensor and actuator values.",
+   "headline_metric": "F1",
+   "headline_value": 0.8446,
+   "headline_quote": "The LW-LSTM-VAE-M models achieve an F1-score of 84.46% on SWaT and 43.72% on WADI.",
+   "headline_locator": "Section 5 Results; Table 7 (LW-LSTM-VAE-M (STD): SWaT Pre 89.88, Rec 79.65, F1 84.46)",
+   "near_ceiling": false,
+   "notes": "AUC is 0.93 on SWaT and 0.81 on WADI (Figures 4-5). The abstract's '82.16% of the anomalies' is the recall of the LW-LSTM-VAE-M (P99%) variant. Section 2 says iTrust anomalous samples were 'created by running false injection attacks against the testbeds'. That means attacks executed on the physical testbed, not offline data injection. WADI F1 is low (0.4372). Training uses normal data only; test is the recorded attack days. No attack-magnitude variation.",
+   "verification": {
+    "i": 47,
+    "gt_quote_verbatim": true,
+    "gt_verdict_correct": true,
+    "headline_verbatim": true,
+    "headline_correct": true,
+    "strength_correct": true
+   }
+  },
+  {
+   "i": 48,
+   "title": "ASTRO: Adaptive Spatio-Temporal Reinforcement Optimization for GNN Anomaly Detection in CPS",
+   "text_obtained": true,
+   "domain": "ICS",
+   "datasets": [
+    "SWaT",
+    "WADI"
+   ],
+   "ground_truth_source": "recorded_attack_captures",
+   "gt_quote": "We take two official log files: a fully normal (clean) dataset and a mixed dataset that contain both normal and attack samples.",
+   "gt_locator": "Section 5.1 Dataset and Evaluation Protocol",
+   "attack_strength_varied": "no",
+   "strength_quote": "the reported metrics represent the mean performance, across multiple runs, with the standard deviations.",
+   "headline_metric": "F1",
+   "headline_value": 0.9902,
+   "headline_quote": "On the SWaT dataset, ASTRO achieves a remarkable F1 score of 0.9902 with a very minimal variance of 0.0021.",
+   "headline_locator": "Section 5.5 (comparison), Table 6 (SWaT); also Table 5",
+   "near_ceiling": true,
+   "injection_description": "",
+   "notes": "Ground truth is the recorded SWaT/WADI attack labels; the authors inject nothing. The SWaT headline comes from a class-balanced subsample of the mixed log, not the standard train-normal/test-attack protocol: 'an equal number of attack and normal samples were selected and divided into training (70%), validation (15%), and test (15%) sets' (Sec 5.1). The paper does not say whether the split is temporal or random. WADI F1 is much lower at 0.7885 (Table 7). Baselines are taken from 'the comprehensive testing conducted in the recent study by Zhao'. The text says ASTRO outperformed every baseline in recall, but Table 7 shows TranAD recall 0.8296 vs ASTRO 0.7002. The Table 4 confusion matrix (TN 7909, FP 80, FN 77, TP 7909) gives P ≈ R ≈ 0.990, which does not match the 0.9831/0.9975 in Table 5. Sec 4.3 mentions 'varying attack intensities', but no results are given by attack magnitude.",
+   "verification": {
+    "i": 48,
+    "gt_quote_verbatim": true,
+    "gt_verdict_correct": true,
+    "headline_verbatim": true,
+    "headline_correct": true,
+    "strength_correct": true
+   }
+  },
+  {
+   "i": 49,
+   "title": "Ti-iLSTM: A TinyDL Approach for Logic-Level Anomaly Detection in Industrial Water Treatment Systems",
+   "text_obtained": true,
+   "domain": "ICS",
+   "datasets": [
+    "SWaT (July 2019 v2)",
+    "WADI"
+   ],
+   "ground_truth_source": "injected_or_synthetic",
+   "gt_quote": "A key contribution of this work is that anomaly labels are constructed without relying on dataset-provided attack annotations.",
+   "gt_locator": "Section 3.2.2 Label Encoding (Eq. 2)",
+   "attack_strength_varied": "no",
+   "strength_quote": "Threshold values 0.3, 0.5, 0.7, and 0.9 were evaluated to reflect progressively stricter anomaly decision criteria.",
+   "headline_metric": "F1",
+   "headline_value": 0.983,
+   "headline_quote": "Experiments on the publicly available SWaT dataset show that the optimised model achieves high detection performance (F1-score ≈ 0.983 and ROC-AUC ≈ 0.998).",
+   "headline_locator": "Abstract; Table 5 (Section 4.5) gives SWaT F1 0.981; Table 7 (window 5) gives F1 0.983",
+   "near_ceiling": false,
+   "injection_description": "No data injection. The ground truth is author-built: each recorded SWaT/WADI timestamp is labelled anomalous if any of three process-logic rules fires (pump-level mismatch, valve-flow mismatch, sensor freeze), combined by logical OR (Eq. 2). The tolerance margins are said to be in Section 4 but no numbers are given. SMOTE synthetic minority samples are also added to the training partition only (Sec 3.2.4).",
+   "notes": "Coded injected_or_synthetic as the closest category, but more precisely this is rule-derived synthetic labelling of recorded data: neither recorded attack labels nor injected anomalies. A separate 'rule-derived labels' code may fit better. The SWaT/WADI attack annotations are explicitly not used. Rule-labelled WADI test data is mostly 'attack' (Table 3: 162,824 attack vs 109,092 benign). The abstract claims ROC-AUC ≈0.998, but in the body ROC-AUC appears only in Fig. 6, as curves over training chunks, with no value given. F1 is therefore coded. The best F1 in the hyperparameter sweeps is 0.986 (Table 8, Sec 4.6.2, batch 16, 'during validation'), still below 0.99. WADI F1 is 0.957 without retraining. Table 5 F1 (0.981) is inconsistent with Table 7 (0.983) and with the confusion matrix in Sec 4.7.",
+   "verification": {
+    "i": 49,
+    "gt_quote_verbatim": true,
+    "gt_verdict_correct": true,
+    "headline_verbatim": true,
+    "headline_correct": true,
+    "strength_correct": true
+   }
+  },
+  {
+   "i": 50,
+   "title": "Intrusion Detection and Identification System Design and Performance Evaluation for Industrial SCADA Networks",
+   "text_obtained": true,
+   "domain": "ICS",
+   "datasets": [
+    "Mississippi State University gas pipeline SCADA dataset (Morris & Gao 2014 / Turnipseed 2015)"
+   ],
+   "ground_truth_source": "recorded_attack_captures",
+   "gt_quote": "The machine learning classifier is trained and tested on the data generated using the laboratory prototype of a gas pipeline SCADA network.",
+   "gt_locator": "Abstract; Section 2 and Conclusions (developed using an academic laboratory setup at Mississippi State University)",
+   "attack_strength_varied": "no",
+   "strength_quote": "Changes the pressure set point outside and inside of the range of normal operation.",
+   "headline_metric": "accuracy",
+   "headline_value": 0.9816,
+   "headline_quote": "For stage 1, the batch size is 1000 for the Random Forest model which classified 89,906 instances correctly from the test set yielding 98.16% accuracy.",
+   "headline_locator": "Section 4.1, Tables 8-9 (Stage 1 binary attack vs normal)",
+   "near_ceiling": false,
+   "injection_description": "",
+   "notes": "Uses the public Morris gas-pipeline Modbus dataset, recorded from a lab testbed; the authors inject nothing. The dataset defines MPCI attack subtypes as in-range vs out-of-range variants (Table 4), but these are separate class labels. Stage-1 detection results are not broken down by magnitude, so this is coded 'no' (borderline: Stage-3 subtype identification covers in/out-of-range variants). Records are split into a stratified random 3-fold 67/33 partition. Stage 1+2 combined accuracy is 92.06%. Per-class Stage-3 accuracy ranges from 82.30% to 100%. Weighted precision/recall for Stage 1 are 0.982/0.982 (Table 9). No F1 reported.",
+   "verification": {
+    "i": 50,
+    "gt_quote_verbatim": true,
+    "gt_verdict_correct": true,
+    "headline_verbatim": true,
+    "headline_correct": true,
+    "strength_correct": true
+   }
+  },
+  {
+   "i": 51,
+   "title": "Industrial Control System Anomaly Detection and Classification Based on Network Traffic",
+   "text_obtained": true,
+   "domain": "ICS",
+   "datasets": [
+    "Electra Modbus",
+    "Electra S7Comm"
+   ],
+   "ground_truth_source": "recorded_attack_captures",
+   "gt_quote": "An extra computing device is deployed in the testbed with the man in the middle (MitM) setting to launch attacks for generating anomalous network packets.",
+   "gt_locator": "Section II (Related work, description of Electra dataset); Section V.A The Dataset",
+   "attack_strength_varied": "no",
+   "strength_quote": "",
+   "headline_metric": "F1",
+   "headline_value": 1,
+   "headline_quote": "The precision, recall and F1-score are all 100%.",
+   "headline_locator": "Section V (Performance Evaluation), Figure 7 confusion matrices and Table 7 (binary anomaly detection)",
+   "near_ceiling": true,
+   "injection_description": "",
+   "notes": "Electra (Gomez et al. 2019) was recorded from an electric traction substation (railway) ICS testbed, with MitM attacks launched and packets recorded for 12 h. The ICS domain coding is based on Modbus/S7Comm SCADA. Evaluation uses a random 80/20 packet-level split. Redundancy removal applies to training data only, and the test set is not de-duplicated. SMOTE+T-Link is used only for the multi-class case; the paper says the binary anomaly-detection case does not use resampling. The perfect detection score is on highly repetitive packet data, for both Modbus and S7Comm. Multi-class classification results (Table 8) are lower. No attack-intensity analysis.",
+   "verification": {
+    "i": 51,
+    "gt_quote_verbatim": true,
+    "gt_verdict_correct": true,
+    "headline_verbatim": true,
+    "headline_correct": true,
+    "strength_correct": true
+   }
+  },
+  {
+   "i": 52,
+   "title": "Deep Learning Anomaly Classification Using Multi-Attention Residual Blocks for ICS",
+   "text_obtained": true,
+   "domain": "ICS",
+   "datasets": [
+    "Electra Modbus"
+   ],
+   "ground_truth_source": "recorded_attack_captures",
+   "gt_quote": "The special device launches attacks, records the features of all packets, and labels packets as normal or anomalous for 12 hours for generating the dataset.",
+   "gt_locator": "Section 4.1 The Electra Modbus Dataset",
+   "attack_strength_varied": "no",
+   "strength_quote": "",
+   "headline_metric": "F1",
+   "headline_value": 0.9999,
+   "headline_quote": "For the binary class case, the precision, recall, and F1-score of the proposed method are all 0.9999, which is quite high.",
+   "headline_locator": "Section 4.3, Table 4 (binary detection); Table 3 gives multi-class F1 0.9998",
+   "near_ceiling": true,
+   "injection_description": "",
+   "notes": "The paper's primary task is multi-class anomaly classification: macro F1 0.9998 (Table 3). The headline coded is the binary detection F1 of 0.9999 (Table 4). Electra is MitM attacks on a railway traction-substation ICS testbed, recorded and labelled during attack periods. The flow-based features are split 60/20/20 (the paper gives ratios, not the splitting procedure). Attack classes are tiny, e.g. replay is 0.006% of samples. No attack-magnitude analysis. Same group as paper 51, which reports 1.0.",
+   "verification": {
+    "i": 52,
+    "gt_quote_verbatim": true,
+    "gt_verdict_correct": true,
+    "headline_verbatim": true,
+    "headline_correct": true,
+    "strength_correct": true
+   }
+  },
+  {
+   "i": 53,
+   "title": "Unsupervised Learning Approach for Anomaly Detection in ICS",
+   "text_obtained": true,
+   "domain": "ICS",
+   "datasets": [
+    "HAI 22.04 (train files only; attack column removed)"
+   ],
+   "ground_truth_source": "injected_or_synthetic",
+   "gt_quote": "we artificially manipulated data values of 3 s randomly selected from the total data points of 3,600 s to create a data anomaly.",
+   "gt_locator": "Section 4.2.1 Single-Variable Abnormal Behavior (also 4.2.2, 4.2.3; Tables 5-7)",
+   "attack_strength_varied": "no",
+   "strength_quote": "We tested the anomalies by changing only one data value of a single tag, which was assumed to indicate subtle changes in the sensor or small system failures.",
+   "headline_metric": "none reported for anomaly detection (only tag-cluster classification accuracy ~0.93, Fig. 9)",
+   "headline_value": null,
+   "headline_quote": "Finally, the overall accuracy is around 0.93, showing that the model correctly classifies most of the total sample.",
+   "headline_locator": "Section 4.1 Classification and Confusion Matrix, Figure 9",
+   "near_ceiling": false,
+   "injection_description": "Raw-signal value manipulation done offline on recorded benign HAI training data. (1) Tag P1_B3005 (baseline ~1014.79 in Table 2) set to 7014.79, 10014.79 and 11014.79 over 3 consecutive seconds (Table 5). (2) Two tags each set to one value of about 5000: P1_B2004 = 5000.08771 (baseline 0.08771) and P1_B3004 = 5000.36264 (Table 6). (3) A 'microscopic' single-value change, P1_B2004 = 5000.08771 at 10:01:38 (Table 7). This is the same point as in Table 6 and a huge offset on a variable shown at about 0.0877.",
+   "notes": "The HAI recorded attacks are discarded: 'We then removed the \"attack\" column, which was deemed irrelevant to our study' (Sec 3.2). Validation is only a few hand-injected spikes, and the results are qualitative (the values were detected). No precision/recall/F1 is given for the injected anomalies. The only quantitative figure (accuracy ~0.93, Fig. 9) is for classification into tag clusters, not attack detection, so headline_value is null. The three injection scenarios vary the number of points and variables, not a controlled magnitude sweep. The 'microscopic' Table 7 anomaly is identical to the Table 6 P1_B2004 point (+5000 offset).",
+   "verification": {
+    "i": 53,
+    "gt_quote_verbatim": true,
+    "gt_verdict_correct": true,
+    "headline_verbatim": true,
+    "headline_correct": true,
+    "strength_correct": true
+   }
+  },
+  {
+   "i": 54,
+   "title": "Trustworthy Adaptive AI for Real-Time Intrusion Detection in Industrial IoT Security",
+   "text_obtained": true,
+   "domain": "other_CPS",
+   "datasets": [
+    "ToN_IoT (binary subset)",
+    "BoT-IoT"
+   ],
+   "ground_truth_source": "recorded_attack_captures",
+   "gt_quote": "The system evaluation used two benchmark datasets, which are BoT-IoT [1] and ToN-IoT [27], both publicly available and rich in diverse attack types relevant to IIoT scenarios as summarized in Table 1.",
+   "gt_locator": "Section 3.2 Dataset and Preprocessing",
+   "attack_strength_varied": "no",
+   "strength_quote": "",
+   "headline_metric": "accuracy",
+   "headline_value": 0.968,
+   "headline_quote": "In comparison, the workstation slightly outperformed the edge device, reaching up to 96.8% accuracy.",
+   "headline_locator": "Section 4 Results and Discussion, Figure 2; Table 3 (workstation 96.8 ± 0.18)",
+   "near_ceiling": false,
+   "injection_description": "",
+   "notes": "Labels come from the ToN_IoT and BoT-IoT benchmark datasets, which are recorded in UNSW testbeds; the paper itself does not describe how the attacks were generated. Data is replayed through an MQTT 'simulated IIoT environment' that also injects high-frequency bursts 'to mimic attack phases or sensor overloads', with anomalous patterns randomly interleaved. It is unclear whether these affect the reported metrics, so this could arguably be coded mixed. Raspberry Pi 5 results: accuracy 96.4%, F1 95.9%, FPR 2.1%. Workstation results (Table 3): accuracy 96.8, precision 96.5, recall 96.2, F1 96.4. Results are not broken down per dataset, and ToN-IoT attack types are collapsed into a binary class. SMOTE is applied before the train/val/test split, which risks leakage. Generic IIoT network IDS, not a specific ICS process, hence coded other_CPS.",
+   "verification": {
+    "i": 54,
+    "gt_quote_verbatim": true,
+    "gt_verdict_correct": true,
+    "headline_verbatim": true,
+    "headline_correct": true,
+    "strength_correct": true
+   }
+  },
+  {
+   "i": 55,
+   "title": "Large Language Models as Explainable Cyberattack Detectors for Energy Industrial Control Systems",
+   "text_obtained": true,
+   "domain": "ICS",
+   "datasets": [
+    "LeMay CSET'16 Modbus dataset",
+    "CIC Modbus Dataset 2023"
+   ],
+   "ground_truth_source": "recorded_attack_captures",
+   "gt_quote": "Two public captures are used. LeMay provides labeled Modbus traces with both normal and attack activity and is widely adopted in SCADA research. CIC offers a recent Modbus capture with packet-level pcaps and attack logs",
+   "gt_locator": "Section 4 (Experimental ICS Datasets and Preprocessing), first paragraph",
+   "injection_description": "No post-hoc injection. Ground truth is the attack periods of two public Modbus/TCP packet captures. CIC labels are derived by aligning the dataset's attack logs with packet timestamps, and any frame inside a merged attack window is labeled 'critical'. LeMay traces carry the dataset's own normal/attack labels. CIC attacks: reconnaissance, query flooding, false-data injection, length manipulation, stacked frames, brute-force writes, delayed responses, replay. All attack types are collapsed into one binary 'critical' class.",
+   "attack_strength_varied": "no",
+   "strength_quote": "by collapsing all attack periods and safety-critical behaviors into a single critical class",
+   "headline_metric": "Accuracy, binary normal/critical, CIC Modbus 2023 held-out test split (LLM prompt-only, GPT-4o)",
+   "headline_value": 0.9842,
+   "headline_quote": "On the same held-out test split, the LLM attains accuracy near 0.984 with recall on the critical class near 0.963.",
+   "headline_locator": "Section 5.1.1 (CIC Dataset); exact value 0.9842 in Table 1, row 'LLM (prompt-only)'",
+   "near_ceiling": false,
+   "notes": "Proposed method is an off-the-shelf GPT-4o used as a prompt-only, few-shot classifier over discretized Modbus tokens. Other values for the proposed method: CIC macro-F1 0.9829 and recall(critical) 0.9625; LeMay accuracy 0.9822, macro-F1 0.9820 and recall(critical) 1.0000 (Table 2). Taking the maximum over every metric would give LeMay recall 1.0000, which is near-ceiling; the accuracy headline is not. Supervised baselines are near-saturated on LeMay (LightGBM accuracy 0.9993). The paper calls both datasets public captures and does not describe how they were generated. Their providers' own documentation (not this paper) says both come from lab testbeds: LeMay from a SCADA sandbox with electrical network simulators and real attack tools, CIC from a simulated Docker substation network captured with tcpdump. In both, attacks were executed and captured, not injected offline. The authors say the binary formulation 'likely makes the task easier than operational deployments' (Section 6).",
+   "verification": {
+    "gt_quote_verbatim": true,
+    "gt_verdict_correct": true,
+    "headline_verbatim": true,
+    "headline_correct": true,
+    "strength_correct": true
+   }
+  },
+  {
+   "i": 56,
+   "title": "An Unsupervised Deep Explainable AI Framework for Localization of Concurrent Replay Attacks in Nuclear Reactor Signals",
+   "text_obtained": true,
+   "domain": "ICS",
+   "datasets": [
+    "PUR-1 (Purdue University research reactor) operational data: 47 full power cycles and 24 SCRAM recordings; six replayed SCRAM datasets (Replay#1-#6)"
+   ],
+   "ground_truth_source": "injected_or_synthetic",
+   "gt_quote": "The use case involves injecting multiple replay attacks into different sensors using data recorded during a past steady-state condition.",
+   "gt_locator": "Use case section, 'Scenario' subsection (p. 6 of arXiv v4 PDF)",
+   "injection_description": "Replay attacks are built from recorded PUR-1 reactor data. A 20 s steady-state segment recorded before a SCRAM is repeated N=5 times (100 s), starting when the SCRAM begins (~300 s), on 1 to 6 signals: ch.1 neutron counts, ch.3 power, ch.4 flux, and the RR, SS1 and SS2 rod positions. This gives six replayed datasets that the paper calls 'simulated'. The three rod active-state signals are left unchanged. The paper also shows a testbed architecture (Fig. 5: an attacker PC connected to the monitoring workstation) 'to inject replay attacks and collect the resulting falsified data'. It never says the six evaluation datasets were made by live injection during real SCRAMs; it says they were 'generated'.",
+   "attack_strength_varied": "yes",
+   "strength_quote": "Following the process described in the scenario section, six replayed datasets were generated, each involving an increasing number of falsified signals",
+   "headline_metric": "Per-time-step detection accuracy on replayed datasets at reconstruction-error threshold 0.15 (LSTM autoencoder)",
+   "headline_value": 0.98,
+   "headline_quote": "0.15 0.97 0.96 0.97 0.97 0.97 0.98 0.98",
+   "headline_locator": "Table 4 (Detection Accuracy for Various Thresholds), row Threshold = 0.15; columns Normal, Replay#1 to Replay#6 (0.98 = Replay#5 and Replay#6). Table cells joined with single spaces.",
+   "near_ceiling": false,
+   "notes": "Method: an unsupervised LSTM autoencoder with a modified windowSHAP, trained only on normal data. The text says a threshold of 0.15 gives detection accuracy 'above 96% for all datasets'; 0.98 is also the highest value anywhere in Table 4 for a replay dataset. Localization (Table 5: % of each replayed signal's duration correctly identified) reaches 99% for RR, SS1 and SS2 and 95-97% for ch.1, ch.3 and ch.4. If localization were the headline, near_ceiling would be true (0.99). Strength is coded 'yes' because the six scenarios vary the number of concurrently replayed signals from 1 to 6 ('increasing complexity'), with results for each. Replay segment length, repetition count and timing stay fixed, so there is no amplitude or duration sweep, and a stricter magnitude-only reading would give 'no'. The evaluation covers one attack type (replay) in one operating condition (SCRAM). GT caveat: if the Fig. 5 architecture had been used live during real SCRAMs, recorded_attack_captures would apply. The paper calls the replayed data 'simulated datasets' built from recorded data, so injected_or_synthetic is coded. Text was read from the arXiv v4 PDF.",
+   "verification": {
+    "gt_quote_verbatim": true,
+    "gt_verdict_correct": true,
+    "headline_verbatim": true,
+    "headline_correct": true,
+    "strength_correct": true
+   }
+  },
+  {
+   "i": 57,
+   "title": "Detection of disturbances and cyber-attacks in smart grids using explainable machine learning",
+   "text_obtained": true,
+   "domain": "ICS",
+   "datasets": [
+    "Mississippi State University / ORNL power system attack datasets (15 subsets Data 1-15, 37 event scenarios, 128 features: PMU, control panel logs, Snort alerts, relay logs)"
+   ],
+   "ground_truth_source": "simulated_testbed_attacks",
+   "gt_quote": "It is derived from a simulated high-fidelity environment for the power transmission system designed to simulate real-world operational dynamics while allowing the controlled injection of both natural disturbances and cyber-attacks.",
+   "gt_locator": "Methodology > Materials and partitioning, first paragraph",
+   "injection_description": "Attacks and disturbances were generated inside the MSU/ORNL power transmission testbed, which the paper describes as a simulated high-fidelity environment with controlled injection. Attack types: remote tripping command injection, false data injection on PMU measurements, replay attacks on relay logs, Aurora-style oscillatory attacks. The data also include natural faults, line maintenance, load shedding and no-event operation. The resulting labeled records (PMU, control panel logs, Snort alerts, relay logs) form the dataset. The authors did no post-hoc injection; they randomly sampled about 1% of the dataset into 15 subsets.",
+   "attack_strength_varied": "no",
+   "strength_quote": "Three classification tests were conducted: binary classification (attack vs. non-attack), three-class classification (attack, natural event, no-event), and multi-class classification with 37 different scenarios",
+   "headline_metric": "Accuracy, binary attack vs. non-attack (Extra Trees, Data 1, MinMax scaling + RFE 45%)",
+   "headline_value": 0.9879,
+   "headline_quote": "Data 1 | MinMax | RFE | 45 | 99.37% | 95.15% | 97.21% | 98.79% | 99.83% | 98.07%",
+   "headline_locator": "Table 2 (binary classification), row Data 1; columns File, Scaler, FS, FS ratio, Precision, Recall, F1, Accuracy, Specificity, Average (table cells joined with ' | ')",
+   "near_ceiling": false,
+   "notes": "Method: supervised ML (Extra Trees, Random Forest, etc., tuned with Optuna) with permutation SHAP. The paper's prose headline is the 5-metric 'highest average score of 98.07%' (binary, D1). Other maxima for the proposed method: binary specificity 99.83% (Data 1, Data 10), binary precision 99.57% (Data 10), three-class accuracy 98.46% (Data 5), and multi-class accuracy up to 99.66% (Data 7). The multi-class accuracy is likely inflated by per-class (one-vs-rest) counting, since multi-class F1 is only about 0.93-0.96. Taking the maximum over every metric would make near_ceiling true. Strength is 'no': results are reported per random subset and per classification granularity, never per attack magnitude. The paper contradicts itself on the subsets, describing them both as distinct scenario/attack-vector combinations and as random ~1% samples of the whole dataset. It mentions synthetic augmentation in passing ('especially when data were augmented synthetically') without describing it. GT alternative: the paper's own related-work section says data for this family were 'collected from a hardware-in-the-loop' setup and that the ORNL dataset 'emulates a power transmission system testbed', so recorded_attack_captures is also defensible. Either way, the attacks were not injected offline into benign data.",
+   "verification": {
+    "gt_quote_verbatim": true,
+    "gt_verdict_correct": true,
+    "headline_verbatim": true,
+    "headline_correct": true,
+    "strength_correct": true
+   }
+  }
+ ]
+}

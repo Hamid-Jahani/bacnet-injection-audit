@@ -1,0 +1,359 @@
+{
+  "phase": "phase17_covert_observability",
+  "definition": "update instant = earliest observed change of any chiller present-value, clustered within 2 s (src/features/windowize.py:update_events); deviation = inter-update interval minus the segment's median interval",
+  "captures": {
+    "Normal-traffic": {
+      "segments": {
+        "all": {
+          "start_utc": "2012-03-09T23:58:31.382333+00:00",
+          "hours": 16.168,
+          "n_chiller_objects": 15,
+          "n_objects_with_value_changes": 15,
+          "n_update_events": 129,
+          "n_value_changes": 1216,
+          "observable": true,
+          "n_intervals": 123,
+          "period_median_s": 180.0635,
+          "dev_quantiles_s": {
+            "q05": -0.2976,
+            "q25": -0.1255,
+            "q50": 0.0,
+            "q75": 0.0776,
+            "q95": 0.4356
+          },
+          "share_abs_dev_ge_0p5": 0.0569,
+          "share_near_minus1": 0.0081,
+          "share_near_plus1": 0.0488,
+          "dev_sd_s": 0.2398,
+          "dev_mad_s": 0.0928,
+          "poll_interval_median_s": 1.0157,
+          "poll_interval_q01_q99_s": [
+            1.0104,
+            1.0292
+          ],
+          "share_poll_interval_gt_1p05": 0.00128,
+          "latency_ms_q50_q90_q99": [
+            2.1012,
+            3.5621,
+            6.3538
+          ],
+          "n_windows": 768,
+          "share_placeholder_timing": 0.0573
+        }
+      }
+    },
+    "Falsifying-in-chiller": {
+      "segments": {
+        "all": {
+          "start_utc": "2012-03-17T06:39:50.987240+00:00",
+          "hours": 18.658,
+          "n_chiller_objects": 15,
+          "n_objects_with_value_changes": 14,
+          "n_update_events": 373,
+          "n_value_changes": 3566,
+          "observable": true,
+          "n_intervals": 372,
+          "period_median_s": 180.0633,
+          "dev_quantiles_s": {
+            "q05": -0.2974,
+            "q25": -0.0943,
+            "q50": 0.0,
+            "q75": 0.078,
+            "q95": 0.2924
+          },
+          "share_abs_dev_ge_0p5": 0.0054,
+          "share_near_minus1": 0.0054,
+          "share_near_plus1": 0.0,
+          "dev_sd_s": 0.1714,
+          "dev_mad_s": 0.0918,
+          "poll_interval_median_s": 1.0157,
+          "poll_interval_q01_q99_s": [
+            1.0074,
+            1.0238
+          ],
+          "share_poll_interval_gt_1p05": 0.00081,
+          "latency_ms_q50_q90_q99": [
+            3.3841,
+            7.56,
+            10.644
+          ],
+          "n_windows": 2239,
+          "share_placeholder_timing": 0.0049
+        }
+      }
+    },
+    "Modifying-in-chiller": {
+      "segments": {
+        "all": {
+          "start_utc": "2012-03-18T01:30:19.227624+00:00",
+          "hours": 24.52,
+          "n_chiller_objects": 15,
+          "n_objects_with_value_changes": 15,
+          "n_update_events": 491,
+          "n_value_changes": 4715,
+          "observable": true,
+          "n_intervals": 490,
+          "period_median_s": 180.035,
+          "dev_quantiles_s": {
+            "q05": -0.2692,
+            "q25": -0.1526,
+            "q50": 0.0,
+            "q75": 0.1227,
+            "q95": 0.3817
+          },
+          "share_abs_dev_ge_0p5": 0.0388,
+          "share_near_minus1": 0.0041,
+          "share_near_plus1": 0.0347,
+          "dev_sd_s": 0.2199,
+          "dev_mad_s": 0.1375,
+          "poll_interval_median_s": 1.0157,
+          "poll_interval_q01_q99_s": [
+            1.007,
+            1.0237
+          ],
+          "share_poll_interval_gt_1p05": 0.00116,
+          "latency_ms_q50_q90_q99": [
+            3.3538,
+            7.854,
+            10.762
+          ],
+          "n_windows": 2942,
+          "share_placeholder_timing": 0.0037
+        }
+      }
+    },
+    "CCA-plaintext": {
+      "segments": {
+        "covert": {
+          "start_utc": "2012-03-12T02:06:23.020221+00:00",
+          "hours": 9.9,
+          "n_chiller_objects": 15,
+          "n_objects_with_value_changes": 0,
+          "n_update_events": 0,
+          "n_value_changes": 0,
+          "observable": false,
+          "n_intervals": 0,
+          "poll_interval_median_s": 1.0157,
+          "poll_interval_q01_q99_s": [
+            1.0095,
+            1.0217
+          ],
+          "share_poll_interval_gt_1p05": 0.0003,
+          "latency_ms_q50_q90_q99": [
+            3.3121,
+            5.9991,
+            8.888
+          ],
+          "n_windows": 1188,
+          "share_placeholder_timing": 1.0
+        },
+        "benign": {
+          "start_utc": "2012-03-12T12:00:23+00:00",
+          "hours": 13.125,
+          "n_chiller_objects": 15,
+          "n_objects_with_value_changes": 0,
+          "n_update_events": 0,
+          "n_value_changes": 0,
+          "observable": false,
+          "n_intervals": 0,
+          "poll_interval_median_s": 1.0157,
+          "poll_interval_q01_q99_s": [
+            1.0072,
+            1.0245
+          ],
+          "share_poll_interval_gt_1p05": 0.00246,
+          "latency_ms_q50_q90_q99": [
+            4.5261,
+            8.2819,
+            11.1001
+          ],
+          "n_windows": 1575,
+          "share_placeholder_timing": 1.0
+        }
+      },
+      "within_capture_univariate": {
+        "n_lookback_cross_dropped": 0,
+        "n_covert": 1188,
+        "n_benign": 1576,
+        "auc_timing_iat_err_abs": 0.5,
+        "auc_timing_frac_ge_0p8": 0.5
+      },
+      "verdict": "unobservable: chiller values never change, no update instant is visible"
+    },
+    "CCA-hash": {
+      "segments": {
+        "covert": {
+          "start_utc": "2012-03-13T01:47:48.878635+00:00",
+          "hours": 25.5,
+          "n_chiller_objects": 14,
+          "n_objects_with_value_changes": 14,
+          "n_update_events": 510,
+          "n_value_changes": 3409,
+          "observable": true,
+          "n_intervals": 509,
+          "period_median_s": 179.5399,
+          "dev_quantiles_s": {
+            "q05": -0.7896,
+            "q25": -0.4456,
+            "q50": 0.0,
+            "q75": 1.5079,
+            "q95": 1.8518
+          },
+          "share_abs_dev_ge_0p5": 0.6562,
+          "share_near_minus1": 0.2063,
+          "share_near_plus1": 0.1965,
+          "dev_sd_s": 1.0254,
+          "dev_mad_s": 0.7893,
+          "poll_interval_median_s": 1.0157,
+          "poll_interval_q01_q99_s": [
+            1.0073,
+            1.024
+          ],
+          "share_poll_interval_gt_1p05": 0.00118,
+          "latency_ms_q50_q90_q99": [
+            3.3958,
+            7.957,
+            10.9031
+          ],
+          "n_windows": 3060,
+          "share_placeholder_timing": 0.0036
+        },
+        "benign": {
+          "start_utc": "2012-03-14T03:17:48+00:00",
+          "hours": 29.028,
+          "n_chiller_objects": 14,
+          "n_objects_with_value_changes": 14,
+          "n_update_events": 581,
+          "n_value_changes": 3763,
+          "observable": true,
+          "n_intervals": 580,
+          "period_median_s": 180.0159,
+          "dev_quantiles_s": {
+            "q05": -0.4527,
+            "q25": -0.1872,
+            "q50": 0.0,
+            "q75": 0.2255,
+            "q95": 0.7044
+          },
+          "share_abs_dev_ge_0p5": 0.1328,
+          "share_near_minus1": 0.0362,
+          "share_near_plus1": 0.0966,
+          "dev_sd_s": 0.3209,
+          "dev_mad_s": 0.2159,
+          "poll_interval_median_s": 1.0156,
+          "poll_interval_q01_q99_s": [
+            1.008,
+            1.0217
+          ],
+          "share_poll_interval_gt_1p05": 0.00087,
+          "latency_ms_q50_q90_q99": [
+            3.2609,
+            5.7752,
+            10.397
+          ],
+          "n_windows": 3483,
+          "share_placeholder_timing": 0.0
+        }
+      },
+      "within_capture_univariate": {
+        "n_lookback_cross_dropped": 119,
+        "n_covert": 3060,
+        "n_benign": 3365,
+        "auc_timing_iat_err_abs": 0.9925,
+        "auc_timing_frac_ge_0p8": 0.9941
+      },
+      "verdict": "observable modulation: update-interval deviations differ between segments"
+    },
+    "CCA-encryption": {
+      "segments": {
+        "covert": {
+          "start_utc": "2012-03-15T08:48:33.832512+00:00",
+          "hours": 12.75,
+          "n_chiller_objects": 15,
+          "n_objects_with_value_changes": 15,
+          "n_update_events": 2216,
+          "n_value_changes": 19597,
+          "observable": true,
+          "n_intervals": 2215,
+          "period_median_s": 10.02,
+          "dev_quantiles_s": {
+            "q05": -0.4614,
+            "q25": -0.0981,
+            "q50": 0.0,
+            "q75": 0.1358,
+            "q95": 0.8913
+          },
+          "share_abs_dev_ge_0p5": 0.1115,
+          "share_near_minus1": 0.0497,
+          "share_near_plus1": 0.0619,
+          "dev_sd_s": 0.357,
+          "dev_mad_s": 0.1317,
+          "poll_interval_median_s": 1.0157,
+          "poll_interval_q01_q99_s": [
+            1.0089,
+            1.0221
+          ],
+          "share_poll_interval_gt_1p05": 0.00048,
+          "latency_ms_q50_q90_q99": [
+            3.269,
+            6.186,
+            9.7668
+          ],
+          "n_windows": 1530,
+          "share_placeholder_timing": 0.4392
+        },
+        "benign": {
+          "start_utc": "2012-03-15T21:33:33+00:00",
+          "hours": 32.878,
+          "n_chiller_objects": 15,
+          "n_objects_with_value_changes": 0,
+          "n_update_events": 0,
+          "n_value_changes": 0,
+          "observable": false,
+          "n_intervals": 0,
+          "poll_interval_median_s": 1.0157,
+          "poll_interval_q01_q99_s": [
+            1.0073,
+            1.0239
+          ],
+          "share_poll_interval_gt_1p05": 0.00166,
+          "latency_ms_q50_q90_q99": [
+            3.4239,
+            8.019,
+            11.0428
+          ],
+          "n_windows": 3945,
+          "share_placeholder_timing": 1.0
+        }
+      },
+      "within_capture_univariate": {
+        "n_lookback_cross_dropped": 6,
+        "n_covert": 1524,
+        "n_benign": 3946,
+        "auc_timing_iat_err_abs": 0.7793,
+        "auc_timing_frac_ge_0p8": 0.5284
+      },
+      "verdict": "updates occur only in the covert segment: separable by the presence of updates, not only by their modulation"
+    }
+  },
+  "provenance": {
+    "utc": "2026-11-24T21:23:04+00:00",
+    "python": "3.12.13",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "torch": "2.15.0+cpu",
+    "numpy": "2.5.5",
+    "sklearn": "1.9.1",
+    "torch_threads": 6,
+    "device": "cpu",
+    "git": "8dc498c+dirty",
+    "config_sha256": "fb32b8b32a7e4173fa50a9cb4d51ad41eb44f0ee480869fb904b650c1b430dad",
+    "data": {
+      "CCA-encryption.labeled.parquet": "c4a9147716cc3c33",
+      "CCA-hash.labeled.parquet": "97fa7a83bdc4d874",
+      "CCA-plaintext.labeled.parquet": "75f7c3316ae39090",
+      "Falsifying-in-chiller.labeled.parquet": "6b5654dbd256d567",
+      "Modifying-in-chiller.labeled.parquet": "d225b2e90cc72aec",
+      "Normal-traffic.labeled.parquet": "988a19c19a385823"
+    }
+  }
+}

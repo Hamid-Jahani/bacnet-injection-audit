@@ -1,13 +1,18 @@
 {
   "within_capture": true,
   "subspace": "period_relative_timing",
+  "version": 2,
   "seeds": [
     42,
     1,
     2,
     3,
     4,
-    5
+    5,
+    6,
+    7,
+    8,
+    9
   ],
   "timing_cols": [
     "timing_iat_err_abs",
@@ -16,84 +21,1532 @@
     "timing_p_plus1",
     "timing_peak_score"
   ],
+  "detectors": [
+    "PCA",
+    "IsolationForest",
+    "OCSVM",
+    "DenseAE",
+    "TCN-AE"
+  ],
+  "guard_band": 2,
+  "split_fractions": [
+    0.7,
+    0.15,
+    0.15
+  ],
+  "seq_len": 16,
+  "tcn_latent": 2,
+  "latents": [
+    2,
+    4
+  ],
+  "bootstrap": {
+    "B": 2000,
+    "block": 16
+  },
   "per_capture": {
     "CCA-plaintext": {
-      "n_benign_test": 235,
-      "n_covert": 1188,
+      "n_benign_test": 190,
+      "n_covert": 1169,
+      "n_benign_segment": 1573,
+      "n_covert_segment": 1184,
+      "n_benign_train": 1101,
+      "n_benign_calib": 237,
+      "n_benign_test_chunks": 235,
+      "n_guard_dropped": 7,
+      "n_time_breaks": 0,
+      "covert_before_benign": true,
       "median_iat_err_abs": {
-        "covert": 0.2857,
-        "benign": 0.2857
+        "covert": 0.0,
+        "benign": 0.0
+      },
+      "bootstrap_seed": 42,
+      "separability": {
+        "n_unique_rows_benign_test": 1,
+        "n_unique_rows_covert": 1,
+        "n_unique_seqs_benign_test": 1,
+        "n_unique_seqs_covert": 1,
+        "covert_share_row_in_benign_test": 1.0,
+        "covert_share_row_in_benign_train": 1.0,
+        "benign_test_share_row_in_covert": 1.0,
+        "oracle_auc_row": 0.5,
+        "oracle_auc_sequence": 0.5,
+        "n_unique_rows_benign_test_res": 1,
+        "n_unique_rows_covert_res": 1,
+        "n_unique_seqs_benign_test_res": 1,
+        "n_unique_seqs_covert_res": 1,
+        "covert_share_row_in_benign_test_res": 1.0,
+        "covert_share_row_in_benign_train_res": 1.0,
+        "benign_test_share_row_in_covert_res": 1.0,
+        "oracle_auc_row_res": 0.5,
+        "oracle_auc_sequence_res": 0.5,
+        "resolution_sd": 0.01,
+        "note": "in-sample ceilings from the empirical likelihood ratio over identical inputs (labels used, so bounds, not detectors): no per-window detector can exceed oracle_auc_row and no detector scoring the L-window sequence can exceed oracle_auc_sequence. '_res' keys treat standardized inputs that agree to resolution_sd benign-train SD as identical: they bound detectors that are insensitive below that resolution, so an observed AUC above the '_res' ceiling rests on sub-resolution input differences (AUC is rank-based)"
+      },
+      "feature_validity": {
+        "share_placeholder_benign_test": 1.0,
+        "share_stale_benign_test": 1.0,
+        "share_constant_context_benign_test": 1.0,
+        "share_placeholder_covert": 1.0,
+        "share_stale_covert": 1.0,
+        "share_constant_context_covert": 1.0,
+        "share_placeholder_benign_train": 1.0,
+        "share_stale_benign_train": 1.0,
+        "share_constant_context_benign_train": 1.0,
+        "longest_identical_run": 2764,
+        "identical_runs_crossing_label_boundary": [
+          {
+            "first_window": 0,
+            "last_window": 2763,
+            "n_covert": 1188,
+            "n_normal": 1576,
+            "placeholder": true
+          }
+        ],
+        "note": "raw-feature diagnostics: placeholder = all-zero timing row (no poll rounds detected); stale = row identical to the previous window's; large shares mean the AUCs measure the feature extractor, not the covert channel"
       },
       "PCA": {
-        "mean": 0.2329,
-        "ci95": 0.0
+        "mean": 0.5,
+        "ci95": 0.0,
+        "ci_lo": 0.5,
+        "ci_hi": 0.5,
+        "per_seed": [
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5
+        ],
+        "block_bootstrap": {
+          "auc": 0.5,
+          "lo": 0.5,
+          "hi": 0.5
+        }
       },
       "IsolationForest": {
-        "mean": 0.6073,
-        "ci95": 0.0033
+        "mean": 0.5,
+        "ci95": 0.0,
+        "ci_lo": 0.5,
+        "ci_hi": 0.5,
+        "per_seed": [
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5
+        ],
+        "block_bootstrap": {
+          "auc": 0.5,
+          "lo": 0.5,
+          "hi": 0.5
+        }
       },
       "OCSVM": {
-        "mean": 0.6801,
-        "ci95": 0.0
+        "mean": 0.5,
+        "ci95": 0.0,
+        "ci_lo": 0.5,
+        "ci_hi": 0.5,
+        "per_seed": [
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5
+        ],
+        "block_bootstrap": {
+          "auc": 0.5,
+          "lo": 0.5,
+          "hi": 0.5
+        }
       },
       "DenseAE": {
-        "mean": 0.4008,
-        "ci95": 0.3882
+        "mean": 0.5,
+        "ci95": 0.0,
+        "ci_lo": 0.5,
+        "ci_hi": 0.5,
+        "per_seed": [
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5
+        ],
+        "block_bootstrap": {
+          "auc": 0.5,
+          "lo": 0.5,
+          "hi": 0.5
+        }
+      },
+      "TCN-AE": {
+        "mean": 0.5,
+        "ci95": 0.0,
+        "ci_lo": 0.5,
+        "ci_hi": 0.5,
+        "per_seed": [
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5
+        ],
+        "block_bootstrap": {
+          "auc": 0.5,
+          "lo": 0.5,
+          "hi": 0.5
+        }
+      },
+      "time_control": {
+        "definition": "benign test windows split at their temporal median; pseudo-positive = half nearer the covert segment; AUC 0.5 = no time-position signal",
+        "PCA": {
+          "mean": 0.5,
+          "ci95": 0.0,
+          "ci_lo": 0.5,
+          "ci_hi": 0.5,
+          "per_seed": [
+            0.5,
+            0.5,
+            0.5,
+            0.5,
+            0.5,
+            0.5,
+            0.5,
+            0.5,
+            0.5,
+            0.5
+          ],
+          "folded_mean": 0.5
+        },
+        "IsolationForest": {
+          "mean": 0.5,
+          "ci95": 0.0,
+          "ci_lo": 0.5,
+          "ci_hi": 0.5,
+          "per_seed": [
+            0.5,
+            0.5,
+            0.5,
+            0.5,
+            0.5,
+            0.5,
+            0.5,
+            0.5,
+            0.5,
+            0.5
+          ],
+          "folded_mean": 0.5
+        },
+        "OCSVM": {
+          "mean": 0.5,
+          "ci95": 0.0,
+          "ci_lo": 0.5,
+          "ci_hi": 0.5,
+          "per_seed": [
+            0.5,
+            0.5,
+            0.5,
+            0.5,
+            0.5,
+            0.5,
+            0.5,
+            0.5,
+            0.5,
+            0.5
+          ],
+          "folded_mean": 0.5
+        },
+        "DenseAE": {
+          "mean": 0.5,
+          "ci95": 0.0,
+          "ci_lo": 0.5,
+          "ci_hi": 0.5,
+          "per_seed": [
+            0.5,
+            0.5,
+            0.5,
+            0.5,
+            0.5,
+            0.5,
+            0.5,
+            0.5,
+            0.5,
+            0.5
+          ],
+          "folded_mean": 0.5
+        },
+        "TCN-AE": {
+          "mean": 0.5,
+          "ci95": 0.0,
+          "ci_lo": 0.5,
+          "ci_hi": 0.5,
+          "per_seed": [
+            0.5,
+            0.5,
+            0.5,
+            0.5,
+            0.5,
+            0.5,
+            0.5,
+            0.5,
+            0.5,
+            0.5
+          ],
+          "folded_mean": 0.5
+        },
+        "TCN-AE[latent=4]": {
+          "mean": 0.5,
+          "ci95": 0.0,
+          "ci_lo": 0.5,
+          "ci_hi": 0.5,
+          "per_seed": [
+            0.5,
+            0.5,
+            0.5,
+            0.5,
+            0.5,
+            0.5,
+            0.5,
+            0.5,
+            0.5,
+            0.5
+          ],
+          "folded_mean": 0.5
+        }
+      },
+      "latent_sensitivity": {
+        "primary_latent": 2,
+        "latent=2": {
+          "mean": 0.5,
+          "ci95": 0.0,
+          "ci_lo": 0.5,
+          "ci_hi": 0.5,
+          "per_seed": [
+            0.5,
+            0.5,
+            0.5,
+            0.5,
+            0.5,
+            0.5,
+            0.5,
+            0.5,
+            0.5,
+            0.5
+          ],
+          "block_bootstrap": {
+            "auc": 0.5,
+            "lo": 0.5,
+            "hi": 0.5
+          }
+        },
+        "latent=4": {
+          "mean": 0.5,
+          "ci95": 0.0,
+          "ci_lo": 0.5,
+          "ci_hi": 0.5,
+          "per_seed": [
+            0.5,
+            0.5,
+            0.5,
+            0.5,
+            0.5,
+            0.5,
+            0.5,
+            0.5,
+            0.5,
+            0.5
+          ],
+          "block_bootstrap": {
+            "auc": 0.5,
+            "lo": 0.5,
+            "hi": 0.5
+          }
+        }
+      },
+      "tcn_minus_baseline": {
+        "PCA": {
+          "mean": 0.0,
+          "ci95": 0.0,
+          "ci_lo": 0.0,
+          "ci_hi": 0.0,
+          "per_seed": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "hier_boot": {
+            "diff": 0.0,
+            "lo": 0.0,
+            "hi": 0.0
+          },
+          "excludes_0": false
+        },
+        "IsolationForest": {
+          "mean": 0.0,
+          "ci95": 0.0,
+          "ci_lo": 0.0,
+          "ci_hi": 0.0,
+          "per_seed": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "hier_boot": {
+            "diff": 0.0,
+            "lo": 0.0,
+            "hi": 0.0
+          },
+          "excludes_0": false
+        },
+        "OCSVM": {
+          "mean": 0.0,
+          "ci95": 0.0,
+          "ci_lo": 0.0,
+          "ci_hi": 0.0,
+          "per_seed": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "hier_boot": {
+            "diff": 0.0,
+            "lo": 0.0,
+            "hi": 0.0
+          },
+          "excludes_0": false
+        },
+        "DenseAE": {
+          "mean": 0.0,
+          "ci95": 0.0,
+          "ci_lo": 0.0,
+          "ci_hi": 0.0,
+          "per_seed": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "hier_boot": {
+            "diff": 0.0,
+            "lo": 0.0,
+            "hi": 0.0
+          },
+          "excludes_0": false
+        }
       }
     },
     "CCA-hash": {
-      "n_benign_test": 523,
-      "n_covert": 3060,
+      "n_benign_test": 460,
+      "n_covert": 3041,
+      "n_benign_segment": 3364,
+      "n_covert_segment": 3056,
+      "n_benign_train": 2353,
+      "n_benign_calib": 506,
+      "n_benign_test_chunks": 505,
+      "n_guard_dropped": 124,
+      "n_time_breaks": 0,
+      "covert_before_benign": true,
       "median_iat_err_abs": {
-        "covert": 0.0003,
-        "benign": 2.7494
+        "covert": 0.9196,
+        "benign": 0.2187
+      },
+      "bootstrap_seed": 42,
+      "separability": {
+        "n_unique_rows_benign_test": 81,
+        "n_unique_rows_covert": 508,
+        "n_unique_seqs_benign_test": 460,
+        "n_unique_seqs_covert": 3041,
+        "covert_share_row_in_benign_test": 0.0,
+        "covert_share_row_in_benign_train": 0.0,
+        "benign_test_share_row_in_covert": 0.0,
+        "oracle_auc_row": 1.0,
+        "oracle_auc_sequence": 1.0,
+        "n_unique_rows_benign_test_res": 65,
+        "n_unique_rows_covert_res": 484,
+        "n_unique_seqs_benign_test_res": 458,
+        "n_unique_seqs_covert_res": 3041,
+        "covert_share_row_in_benign_test_res": 0.0,
+        "covert_share_row_in_benign_train_res": 0.0,
+        "benign_test_share_row_in_covert_res": 0.0,
+        "oracle_auc_row_res": 1.0,
+        "oracle_auc_sequence_res": 1.0,
+        "resolution_sd": 0.01,
+        "note": "in-sample ceilings from the empirical likelihood ratio over identical inputs (labels used, so bounds, not detectors): no per-window detector can exceed oracle_auc_row and no detector scoring the L-window sequence can exceed oracle_auc_sequence. '_res' keys treat standardized inputs that agree to resolution_sd benign-train SD as identical: they bound detectors that are insensitive below that resolution, so an observed AUC above the '_res' ceiling rests on sub-resolution input differences (AUC is rank-based)"
+      },
+      "feature_validity": {
+        "share_placeholder_benign_test": 0.0,
+        "share_stale_benign_test": 0.8304,
+        "share_constant_context_benign_test": 0.0,
+        "share_placeholder_covert": 0.0,
+        "share_stale_covert": 0.8329,
+        "share_constant_context_covert": 0.0,
+        "share_placeholder_benign_train": 0.0,
+        "share_stale_benign_train": 0.8253,
+        "share_constant_context_benign_train": 0.0,
+        "longest_identical_run": 12,
+        "identical_runs_crossing_label_boundary": [
+          {
+            "first_window": 0,
+            "last_window": 11,
+            "n_covert": 11,
+            "n_normal": 1,
+            "placeholder": true
+          },
+          {
+            "first_window": 3060,
+            "last_window": 3065,
+            "n_covert": 1,
+            "n_normal": 5,
+            "placeholder": false
+          }
+        ],
+        "note": "raw-feature diagnostics: placeholder = all-zero timing row (no poll rounds detected); stale = row identical to the previous window's; large shares mean the AUCs measure the feature extractor, not the covert channel"
       },
       "PCA": {
-        "mean": 0.9984,
-        "ci95": 0.0
+        "mean": 0.9934,
+        "ci95": 0.0,
+        "ci_lo": 0.993377,
+        "ci_hi": 0.993377,
+        "per_seed": [
+          0.993377,
+          0.993377,
+          0.993377,
+          0.993377,
+          0.993377,
+          0.993377,
+          0.993377,
+          0.993377,
+          0.993377,
+          0.993377
+        ],
+        "block_bootstrap": {
+          "auc": 0.993377,
+          "lo": 0.986211,
+          "hi": 0.999287
+        }
       },
       "IsolationForest": {
-        "mean": 1.0,
-        "ci95": 0.0
+        "mean": 0.9987,
+        "ci95": 0.0,
+        "ci_lo": 0.99868,
+        "ci_hi": 0.998718,
+        "per_seed": [
+          0.998713,
+          0.998675,
+          0.998688,
+          0.998688,
+          0.998688,
+          0.998713,
+          0.998765,
+          0.998688,
+          0.998688,
+          0.998688
+        ],
+        "block_bootstrap": {
+          "auc": 0.998713,
+          "lo": 0.998284,
+          "hi": 1.0
+        }
       },
       "OCSVM": {
         "mean": 1.0,
-        "ci95": 0.0
+        "ci95": 0.0,
+        "ci_lo": 1.0,
+        "ci_hi": 1.0,
+        "per_seed": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "block_bootstrap": {
+          "auc": 1.0,
+          "lo": 1.0,
+          "hi": 1.0
+        }
       },
       "DenseAE": {
-        "mean": 0.9995,
-        "ci95": 0.0009
+        "mean": 1.0,
+        "ci95": 0.0,
+        "ci_lo": 0.999932,
+        "ci_hi": 0.999997,
+        "per_seed": [
+          0.999966,
+          1.0,
+          0.99994,
+          1.0,
+          1.0,
+          0.999888,
+          1.0,
+          0.999888,
+          1.0,
+          0.999966
+        ],
+        "block_bootstrap": {
+          "auc": 0.999966,
+          "lo": 0.999948,
+          "hi": 1.0
+        }
+      },
+      "TCN-AE": {
+        "mean": 1.0,
+        "ci95": 0.0,
+        "ci_lo": 0.999915,
+        "ci_hi": 0.999993,
+        "per_seed": [
+          0.999996,
+          0.999932,
+          0.999948,
+          0.99998,
+          0.999808,
+          0.999996,
+          0.999976,
+          0.999966,
+          0.99997,
+          0.99997
+        ],
+        "block_bootstrap": {
+          "auc": 0.999996,
+          "lo": 0.999991,
+          "hi": 1.0
+        }
+      },
+      "time_control": {
+        "definition": "benign test windows split at their temporal median; pseudo-positive = half nearer the covert segment; AUC 0.5 = no time-position signal",
+        "PCA": {
+          "mean": 0.6355,
+          "ci95": 0.0,
+          "ci_lo": 0.635473,
+          "ci_hi": 0.635473,
+          "per_seed": [
+            0.635473,
+            0.635473,
+            0.635473,
+            0.635473,
+            0.635473,
+            0.635473,
+            0.635473,
+            0.635473,
+            0.635473,
+            0.635473
+          ],
+          "folded_mean": 0.6355
+        },
+        "IsolationForest": {
+          "mean": 0.7726,
+          "ci95": 0.0255,
+          "ci_lo": 0.747097,
+          "ci_hi": 0.798113,
+          "per_seed": [
+            0.748384,
+            0.793129,
+            0.743053,
+            0.727514,
+            0.805888,
+            0.820747,
+            0.740671,
+            0.803847,
+            0.73897,
+            0.803847
+          ],
+          "folded_mean": 0.7726
+        },
+        "OCSVM": {
+          "mean": 0.6748,
+          "ci95": 0.0,
+          "ci_lo": 0.674849,
+          "ci_hi": 0.674849,
+          "per_seed": [
+            0.674849,
+            0.674849,
+            0.674849,
+            0.674849,
+            0.674849,
+            0.674849,
+            0.674849,
+            0.674849,
+            0.674849,
+            0.674849
+          ],
+          "folded_mean": 0.6748
+        },
+        "DenseAE": {
+          "mean": 0.7438,
+          "ci95": 0.0579,
+          "ci_lo": 0.685954,
+          "ci_hi": 0.801679,
+          "per_seed": [
+            0.821087,
+            0.715794,
+            0.80948,
+            0.585019,
+            0.705699,
+            0.811749,
+            0.660331,
+            0.81156,
+            0.711144,
+            0.806304
+          ],
+          "folded_mean": 0.7438
+        },
+        "TCN-AE": {
+          "mean": 0.7228,
+          "ci95": 0.0492,
+          "ci_lo": 0.673597,
+          "ci_hi": 0.772021,
+          "per_seed": [
+            0.741285,
+            0.768733,
+            0.738469,
+            0.841853,
+            0.727372,
+            0.597108,
+            0.752079,
+            0.732892,
+            0.632023,
+            0.696276
+          ],
+          "folded_mean": 0.7228
+        },
+        "TCN-AE[latent=4]": {
+          "mean": 0.6878,
+          "ci95": 0.0559,
+          "ci_lo": 0.631849,
+          "ci_hi": 0.743675,
+          "per_seed": [
+            0.62845,
+            0.761947,
+            0.795161,
+            0.708866,
+            0.629698,
+            0.645766,
+            0.785898,
+            0.564877,
+            0.722873,
+            0.634083
+          ],
+          "folded_mean": 0.6878
+        }
+      },
+      "latent_sensitivity": {
+        "primary_latent": 2,
+        "latent=2": {
+          "mean": 1.0,
+          "ci95": 0.0,
+          "ci_lo": 0.999915,
+          "ci_hi": 0.999993,
+          "per_seed": [
+            0.999996,
+            0.999932,
+            0.999948,
+            0.99998,
+            0.999808,
+            0.999996,
+            0.999976,
+            0.999966,
+            0.99997,
+            0.99997
+          ],
+          "block_bootstrap": {
+            "auc": 0.999996,
+            "lo": 0.999991,
+            "hi": 1.0
+          }
+        },
+        "latent=4": {
+          "mean": 1.0,
+          "ci95": 0.0,
+          "ci_lo": 0.999959,
+          "ci_hi": 1.000009,
+          "per_seed": [
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            0.999944,
+            0.999897,
+            0.999996,
+            1.0
+          ],
+          "block_bootstrap": {
+            "auc": 1.0,
+            "lo": 1.0,
+            "hi": 1.0
+          }
+        }
+      },
+      "tcn_minus_baseline": {
+        "PCA": {
+          "mean": 0.0066,
+          "ci95": 0.0,
+          "ci_lo": 0.006538,
+          "ci_hi": 0.006616,
+          "per_seed": [
+            0.006618,
+            0.006555,
+            0.00657,
+            0.006603,
+            0.006431,
+            0.006618,
+            0.006599,
+            0.006589,
+            0.006593,
+            0.006593
+          ],
+          "hier_boot": {
+            "diff": 0.006577,
+            "lo": 0.003604,
+            "hi": 0.007991
+          },
+          "excludes_0": true
+        },
+        "IsolationForest": {
+          "mean": 0.0013,
+          "ci95": 0.0,
+          "ci_lo": 0.001218,
+          "ci_hi": 0.001293,
+          "per_seed": [
+            0.001282,
+            0.001257,
+            0.00126,
+            0.001292,
+            0.001121,
+            0.001282,
+            0.001212,
+            0.001279,
+            0.001282,
+            0.001282
+          ],
+          "hier_boot": {
+            "diff": 0.001255,
+            "lo": 1.6e-05,
+            "hi": 0.000624
+          },
+          "excludes_0": true
+        },
+        "OCSVM": {
+          "mean": -0.0,
+          "ci95": 0.0,
+          "ci_lo": -8.5e-05,
+          "ci_hi": -7e-06,
+          "per_seed": [
+            -4e-06,
+            -6.8e-05,
+            -5.2e-05,
+            -2e-05,
+            -0.000192,
+            -4e-06,
+            -2.4e-05,
+            -3.4e-05,
+            -3e-05,
+            -3e-05
+          ],
+          "hier_boot": {
+            "diff": -4.6e-05,
+            "lo": -3.9e-05,
+            "hi": 0.0
+          },
+          "excludes_0": false
+        },
+        "DenseAE": {
+          "mean": -0.0,
+          "ci95": 0.0001,
+          "ci_lo": -6.9e-05,
+          "ci_hi": 4.8e-05,
+          "per_seed": [
+            3e-05,
+            -6.8e-05,
+            8e-06,
+            -2e-05,
+            -0.000192,
+            0.000107,
+            -2.4e-05,
+            7.8e-05,
+            -3e-05,
+            4e-06
+          ],
+          "hier_boot": {
+            "diff": -1.1e-05,
+            "lo": -3.2e-05,
+            "hi": 1.9e-05
+          },
+          "excludes_0": false
+        }
       }
     },
     "CCA-encryption": {
-      "n_benign_test": 591,
-      "n_covert": 1530,
+      "n_benign_test": 546,
+      "n_covert": 1507,
+      "n_benign_segment": 3943,
+      "n_covert_segment": 1522,
+      "n_benign_train": 2761,
+      "n_benign_calib": 591,
+      "n_benign_test_chunks": 591,
+      "n_guard_dropped": 11,
+      "n_time_breaks": 0,
+      "covert_before_benign": true,
       "median_iat_err_abs": {
-        "covert": 0.0,
-        "benign": 1.3208
+        "covert": 0.0771,
+        "benign": 0.0
+      },
+      "bootstrap_seed": 42,
+      "separability": {
+        "n_unique_rows_benign_test": 1,
+        "n_unique_rows_covert": 725,
+        "n_unique_seqs_benign_test": 1,
+        "n_unique_seqs_covert": 755,
+        "covert_share_row_in_benign_test": 0.4446,
+        "covert_share_row_in_benign_train": 0.4446,
+        "benign_test_share_row_in_covert": 1.0,
+        "oracle_auc_row": 0.7777,
+        "oracle_auc_sequence": 0.7827,
+        "n_unique_rows_benign_test_res": 1,
+        "n_unique_rows_covert_res": 90,
+        "n_unique_seqs_benign_test_res": 1,
+        "n_unique_seqs_covert_res": 755,
+        "covert_share_row_in_benign_test_res": 0.4446,
+        "covert_share_row_in_benign_train_res": 0.4446,
+        "benign_test_share_row_in_covert_res": 1.0,
+        "oracle_auc_row_res": 0.7777,
+        "oracle_auc_sequence_res": 0.7827,
+        "resolution_sd": 0.01,
+        "note": "in-sample ceilings from the empirical likelihood ratio over identical inputs (labels used, so bounds, not detectors): no per-window detector can exceed oracle_auc_row and no detector scoring the L-window sequence can exceed oracle_auc_sequence. '_res' keys treat standardized inputs that agree to resolution_sd benign-train SD as identical: they bound detectors that are insensitive below that resolution, so an observed AUC above the '_res' ceiling rests on sub-resolution input differences (AUC is rank-based)"
+      },
+      "feature_validity": {
+        "share_placeholder_benign_test": 1.0,
+        "share_stale_benign_test": 1.0,
+        "share_constant_context_benign_test": 1.0,
+        "share_placeholder_covert": 0.4446,
+        "share_stale_covert": 0.5189,
+        "share_constant_context_covert": 0.5003,
+        "share_placeholder_benign_train": 1.0,
+        "share_stale_benign_train": 1.0,
+        "share_constant_context_benign_train": 1.0,
+        "longest_identical_run": 4617,
+        "identical_runs_crossing_label_boundary": [
+          {
+            "first_window": 859,
+            "last_window": 5475,
+            "n_covert": 672,
+            "n_normal": 3945,
+            "placeholder": true
+          }
+        ],
+        "note": "raw-feature diagnostics: placeholder = all-zero timing row (no poll rounds detected); stale = row identical to the previous window's; large shares mean the AUCs measure the feature extractor, not the covert channel"
       },
       "PCA": {
-        "mean": 0.4268,
-        "ci95": 0.0
+        "mean": 0.7777,
+        "ci95": 0.0,
+        "ci_lo": 0.777704,
+        "ci_hi": 0.777704,
+        "per_seed": [
+          0.777704,
+          0.777704,
+          0.777704,
+          0.777704,
+          0.777704,
+          0.777704,
+          0.777704,
+          0.777704,
+          0.777704,
+          0.777704
+        ],
+        "block_bootstrap": {
+          "auc": 0.777704,
+          "lo": 0.729263,
+          "hi": 0.824818
+        }
       },
       "IsolationForest": {
-        "mean": 0.6512,
-        "ci95": 0.0022
+        "mean": 0.5,
+        "ci95": 0.0,
+        "ci_lo": 0.5,
+        "ci_hi": 0.5,
+        "per_seed": [
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5
+        ],
+        "block_bootstrap": {
+          "auc": 0.5,
+          "lo": 0.5,
+          "hi": 0.5
+        }
       },
       "OCSVM": {
-        "mean": 0.8359,
-        "ci95": 0.0
+        "mean": 0.7777,
+        "ci95": 0.0,
+        "ci_lo": 0.777704,
+        "ci_hi": 0.777704,
+        "per_seed": [
+          0.777704,
+          0.777704,
+          0.777704,
+          0.777704,
+          0.777704,
+          0.777704,
+          0.777704,
+          0.777704,
+          0.777704,
+          0.777704
+        ],
+        "block_bootstrap": {
+          "auc": 0.777704,
+          "lo": 0.729263,
+          "hi": 0.824818
+        }
       },
       "DenseAE": {
-        "mean": 0.8572,
-        "ci95": 0.0946
+        "mean": 0.7752,
+        "ci95": 0.0029,
+        "ci_lo": 0.772339,
+        "ci_hi": 0.778158,
+        "per_seed": [
+          0.777704,
+          0.77704,
+          0.777704,
+          0.772395,
+          0.777704,
+          0.777704,
+          0.777704,
+          0.770405,
+          0.766423,
+          0.777704
+        ],
+        "block_bootstrap": {
+          "auc": 0.777704,
+          "lo": 0.729263,
+          "hi": 0.824818
+        }
+      },
+      "TCN-AE": {
+        "mean": 0.7817,
+        "ci95": 0.0015,
+        "ci_lo": 0.780184,
+        "ci_hi": 0.783187,
+        "per_seed": [
+          0.777704,
+          0.782681,
+          0.782681,
+          0.777704,
+          0.782681,
+          0.782681,
+          0.782681,
+          0.782681,
+          0.782681,
+          0.782681
+        ],
+        "block_bootstrap": {
+          "auc": 0.777704,
+          "lo": 0.729263,
+          "hi": 0.824818
+        }
+      },
+      "time_control": {
+        "definition": "benign test windows split at their temporal median; pseudo-positive = half nearer the covert segment; AUC 0.5 = no time-position signal",
+        "PCA": {
+          "mean": 0.5,
+          "ci95": 0.0,
+          "ci_lo": 0.5,
+          "ci_hi": 0.5,
+          "per_seed": [
+            0.5,
+            0.5,
+            0.5,
+            0.5,
+            0.5,
+            0.5,
+            0.5,
+            0.5,
+            0.5,
+            0.5
+          ],
+          "folded_mean": 0.5
+        },
+        "IsolationForest": {
+          "mean": 0.5,
+          "ci95": 0.0,
+          "ci_lo": 0.5,
+          "ci_hi": 0.5,
+          "per_seed": [
+            0.5,
+            0.5,
+            0.5,
+            0.5,
+            0.5,
+            0.5,
+            0.5,
+            0.5,
+            0.5,
+            0.5
+          ],
+          "folded_mean": 0.5
+        },
+        "OCSVM": {
+          "mean": 0.5,
+          "ci95": 0.0,
+          "ci_lo": 0.5,
+          "ci_hi": 0.5,
+          "per_seed": [
+            0.5,
+            0.5,
+            0.5,
+            0.5,
+            0.5,
+            0.5,
+            0.5,
+            0.5,
+            0.5,
+            0.5
+          ],
+          "folded_mean": 0.5
+        },
+        "DenseAE": {
+          "mean": 0.5,
+          "ci95": 0.0,
+          "ci_lo": 0.5,
+          "ci_hi": 0.5,
+          "per_seed": [
+            0.5,
+            0.5,
+            0.5,
+            0.5,
+            0.5,
+            0.5,
+            0.5,
+            0.5,
+            0.5,
+            0.5
+          ],
+          "folded_mean": 0.5
+        },
+        "TCN-AE": {
+          "mean": 0.5,
+          "ci95": 0.0,
+          "ci_lo": 0.5,
+          "ci_hi": 0.5,
+          "per_seed": [
+            0.5,
+            0.5,
+            0.5,
+            0.5,
+            0.5,
+            0.5,
+            0.5,
+            0.5,
+            0.5,
+            0.5
+          ],
+          "folded_mean": 0.5
+        },
+        "TCN-AE[latent=4]": {
+          "mean": 0.5,
+          "ci95": 0.0,
+          "ci_lo": 0.5,
+          "ci_hi": 0.5,
+          "per_seed": [
+            0.5,
+            0.5,
+            0.5,
+            0.5,
+            0.5,
+            0.5,
+            0.5,
+            0.5,
+            0.5,
+            0.5
+          ],
+          "folded_mean": 0.5
+        }
+      },
+      "latent_sensitivity": {
+        "primary_latent": 2,
+        "latent=2": {
+          "mean": 0.7817,
+          "ci95": 0.0015,
+          "ci_lo": 0.780184,
+          "ci_hi": 0.783187,
+          "per_seed": [
+            0.777704,
+            0.782681,
+            0.782681,
+            0.777704,
+            0.782681,
+            0.782681,
+            0.782681,
+            0.782681,
+            0.782681,
+            0.782681
+          ],
+          "block_bootstrap": {
+            "auc": 0.777704,
+            "lo": 0.729263,
+            "hi": 0.824818
+          }
+        },
+        "latent=4": {
+          "mean": 0.7827,
+          "ci95": 0.0,
+          "ci_lo": 0.782681,
+          "ci_hi": 0.782681,
+          "per_seed": [
+            0.782681,
+            0.782681,
+            0.782681,
+            0.782681,
+            0.782681,
+            0.782681,
+            0.782681,
+            0.782681,
+            0.782681,
+            0.782681
+          ],
+          "block_bootstrap": {
+            "auc": 0.782681,
+            "lo": 0.734572,
+            "hi": 0.830126
+          }
+        }
+      },
+      "tcn_minus_baseline": {
+        "PCA": {
+          "mean": 0.004,
+          "ci95": 0.0015,
+          "ci_lo": 0.00248,
+          "ci_hi": 0.005483,
+          "per_seed": [
+            0.0,
+            0.004977,
+            0.004977,
+            0.0,
+            0.004977,
+            0.004977,
+            0.004977,
+            0.004977,
+            0.004977,
+            0.004977
+          ],
+          "hier_boot": {
+            "diff": 0.003981,
+            "lo": 0.001659,
+            "hi": 0.006702
+          },
+          "excludes_0": true
+        },
+        "IsolationForest": {
+          "mean": 0.2817,
+          "ci95": 0.0015,
+          "ci_lo": 0.280184,
+          "ci_hi": 0.283187,
+          "per_seed": [
+            0.277704,
+            0.282681,
+            0.282681,
+            0.277704,
+            0.282681,
+            0.282681,
+            0.282681,
+            0.282681,
+            0.282681,
+            0.282681
+          ],
+          "hier_boot": {
+            "diff": 0.281685,
+            "lo": 0.265926,
+            "hi": 0.297214
+          },
+          "excludes_0": true
+        },
+        "OCSVM": {
+          "mean": 0.004,
+          "ci95": 0.0015,
+          "ci_lo": 0.00248,
+          "ci_hi": 0.005483,
+          "per_seed": [
+            0.0,
+            0.004977,
+            0.004977,
+            0.0,
+            0.004977,
+            0.004977,
+            0.004977,
+            0.004977,
+            0.004977,
+            0.004977
+          ],
+          "hier_boot": {
+            "diff": 0.003981,
+            "lo": 0.001659,
+            "hi": 0.006702
+          },
+          "excludes_0": true
+        },
+        "DenseAE": {
+          "mean": 0.0064,
+          "ci95": 0.0032,
+          "ci_lo": 0.003197,
+          "ci_hi": 0.009676,
+          "per_seed": [
+            0.0,
+            0.00564,
+            0.004977,
+            0.005309,
+            0.004977,
+            0.004977,
+            0.004977,
+            0.012276,
+            0.016257,
+            0.004977
+          ],
+          "hier_boot": {
+            "diff": 0.006437,
+            "lo": 0.003086,
+            "hi": 0.010617
+          },
+          "excludes_0": true
+        }
       }
     }
   },
   "mean_over_captures": {
-    "PCA": 0.5527,
-    "IsolationForest": 0.7528,
-    "OCSVM": 0.8387,
-    "DenseAE": 0.7525
+    "PCA": 0.757,
+    "IsolationForest": 0.6662,
+    "OCSVM": 0.7592,
+    "DenseAE": 0.7584,
+    "TCN-AE": 0.7606
+  },
+  "mean_over_captures_seed_ci": {
+    "PCA": {
+      "mean": 0.757,
+      "ci95": 0.0,
+      "ci_lo": 0.757027,
+      "ci_hi": 0.757027,
+      "per_seed": [
+        0.757027,
+        0.757027,
+        0.757027,
+        0.757027,
+        0.757027,
+        0.757027,
+        0.757027,
+        0.757027,
+        0.757027,
+        0.757027
+      ]
+    },
+    "IsolationForest": {
+      "mean": 0.6662,
+      "ci95": 0.0,
+      "ci_lo": 0.666227,
+      "ci_hi": 0.666239,
+      "per_seed": [
+        0.666238,
+        0.666225,
+        0.666229,
+        0.666229,
+        0.666229,
+        0.666238,
+        0.666255,
+        0.666229,
+        0.666229,
+        0.666229
+      ]
+    },
+    "OCSVM": {
+      "mean": 0.7592,
+      "ci95": 0.0,
+      "ci_lo": 0.759235,
+      "ci_hi": 0.759235,
+      "per_seed": [
+        0.759235,
+        0.759235,
+        0.759235,
+        0.759235,
+        0.759235,
+        0.759235,
+        0.759235,
+        0.759235,
+        0.759235,
+        0.759235
+      ]
+    },
+    "DenseAE": {
+      "mean": 0.7584,
+      "ci95": 0.001,
+      "ci_lo": 0.757435,
+      "ci_hi": 0.759374,
+      "per_seed": [
+        0.759223,
+        0.759013,
+        0.759215,
+        0.757465,
+        0.759235,
+        0.759197,
+        0.759235,
+        0.756764,
+        0.755474,
+        0.759223
+      ]
+    },
+    "TCN-AE": {
+      "mean": 0.7605,
+      "ci95": 0.0005,
+      "ci_lo": 0.76005,
+      "ci_hi": 0.761043,
+      "per_seed": [
+        0.759233,
+        0.760871,
+        0.760876,
+        0.759228,
+        0.76083,
+        0.760892,
+        0.760886,
+        0.760882,
+        0.760884,
+        0.760884
+      ]
+    }
+  },
+  "loco": {
+    "CCA-plaintext": {
+      "selected": "TCN-AE",
+      "selection_auc_other_captures": 0.8908,
+      "heldout_auc": 0.5,
+      "heldout_ci95": 0.0,
+      "heldout_per_seed": [
+        0.5,
+        0.5,
+        0.5,
+        0.5,
+        0.5,
+        0.5,
+        0.5,
+        0.5,
+        0.5,
+        0.5
+      ]
+    },
+    "CCA-hash": {
+      "selected": "TCN-AE",
+      "selection_auc_other_captures": 0.6408,
+      "heldout_auc": 1.0,
+      "heldout_ci95": 0.0,
+      "heldout_per_seed": [
+        0.999996,
+        0.999932,
+        0.999948,
+        0.99998,
+        0.999808,
+        0.999996,
+        0.999976,
+        0.999966,
+        0.99997,
+        0.99997
+      ]
+    },
+    "CCA-encryption": {
+      "selected": "OCSVM",
+      "selection_auc_other_captures": 0.75,
+      "heldout_auc": 0.7777,
+      "heldout_ci95": 0.0,
+      "heldout_per_seed": [
+        0.777704,
+        0.777704,
+        0.777704,
+        0.777704,
+        0.777704,
+        0.777704,
+        0.777704,
+        0.777704,
+        0.777704,
+        0.777704
+      ]
+    },
+    "mean_over_captures": 0.7592
+  },
+  "provenance": {
+    "utc": "2026-11-24T22:14:00+00:00",
+    "python": "3.12.13",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "torch": "2.15.0+cpu",
+    "numpy": "2.5.5",
+    "sklearn": "1.9.1",
+    "torch_threads": 1,
+    "device": "cpu",
+    "git": "5161d85+dirty",
+    "config_sha256": "fb32b8b32a7e4173fa50a9cb4d51ad41eb44f0ee480869fb904b650c1b430dad",
+    "data": {
+      "CCA-encryption.labeled.parquet": "c4a9147716cc3c33",
+      "CCA-hash.labeled.parquet": "97fa7a83bdc4d874",
+      "CCA-plaintext.labeled.parquet": "75f7c3316ae39090",
+      "Falsifying-in-chiller.labeled.parquet": "6b5654dbd256d567",
+      "Modifying-in-chiller.labeled.parquet": "d225b2e90cc72aec",
+      "Normal-traffic.labeled.parquet": "988a19c19a385823"
+    }
   }
 }

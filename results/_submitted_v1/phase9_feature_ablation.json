@@ -1,0 +1,150 @@
+{
+  "seeds": [
+    42,
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "modes": {
+    "all": {
+      "n_features": 71,
+      "auc": {
+        "falsifying": {
+          "PCA": 1.0,
+          "IsolationForest": 0.9602,
+          "OCSVM": 0.9875,
+          "DenseAE": 0.9977,
+          "TCN-AE": 1.0
+        },
+        "modifying": {
+          "PCA": 1.0,
+          "IsolationForest": 0.9405,
+          "OCSVM": 1.0,
+          "DenseAE": 1.0,
+          "TCN-AE": 1.0
+        },
+        "covert": {
+          "PCA": 0.9975,
+          "IsolationForest": 0.9384,
+          "OCSVM": 0.9981,
+          "DenseAE": 0.9969,
+          "TCN-AE": 1.0
+        }
+      },
+      "dropped": []
+    },
+    "no_derived": {
+      "n_features": 63,
+      "auc": {
+        "falsifying": {
+          "PCA": 0.9792,
+          "IsolationForest": 0.6019,
+          "OCSVM": 0.2888,
+          "DenseAE": 0.7001,
+          "TCN-AE": 0.8774
+        },
+        "modifying": {
+          "PCA": 1.0,
+          "IsolationForest": 0.8679,
+          "OCSVM": 1.0,
+          "DenseAE": 1.0,
+          "TCN-AE": 1.0
+        },
+        "covert": {
+          "PCA": 0.9968,
+          "IsolationForest": 0.981,
+          "OCSVM": 0.9981,
+          "DenseAE": 0.999,
+          "TCN-AE": 1.0
+        }
+      },
+      "dropped": [
+        "capacity_check",
+        "chiller_on_derived",
+        "delta_t",
+        "delta_t_negative",
+        "flow_is_missing",
+        "pump_flow_violation",
+        "return_temp",
+        "supply_temp"
+      ]
+    },
+    "no_physical": {
+      "n_features": 24,
+      "auc": {
+        "falsifying": {
+          "PCA": 0.5,
+          "IsolationForest": 0.5,
+          "OCSVM": 0.5,
+          "DenseAE": 0.5,
+          "TCN-AE": 0.5
+        },
+        "modifying": {
+          "PCA": 0.5,
+          "IsolationForest": 0.5,
+          "OCSVM": 0.5,
+          "DenseAE": 0.5,
+          "TCN-AE": 0.5
+        },
+        "covert": {
+          "PCA": 0.9959,
+          "IsolationForest": 0.9972,
+          "OCSVM": 0.9962,
+          "DenseAE": 0.9955,
+          "TCN-AE": 1.0
+        }
+      },
+      "dropped": [
+        "ahu_co2",
+        "ahu_humidity",
+        "ahu_offcoil_temp",
+        "ahu_on",
+        "ahu_static_press",
+        "ahu_supply_temp",
+        "capacity_check",
+        "chiller_on",
+        "chiller_on_derived",
+        "chw_flow",
+        "chw_return_temp",
+        "chw_supply_temp",
+        "condenser_flow",
+        "condenser_pump_status",
+        "condenser_return_temp",
+        "condenser_supply_temp",
+        "cooling_tons",
+        "cooling_tower7_temp",
+        "cooling_tower8_temp",
+        "cooling_tower9_temp",
+        "delta_t",
+        "delta_t_negative",
+        "efficiency",
+        "flow_is_missing",
+        "outdoor_humidity",
+        "outdoor_temp",
+        "outdoor_wetbulb_temp",
+        "power",
+        "pump_flow_violation",
+        "pump_status",
+        "return_temp",
+        "supply_temp",
+        "vav_zone1_airflow",
+        "vav_zone1_temp",
+        "vav_zone2_airflow",
+        "vav_zone2_temp",
+        "vav_zone3_airflow",
+        "vav_zone3_temp",
+        "vav_zone4_airflow",
+        "vav_zone4_temp",
+        "vav_zone5_airflow",
+        "vav_zone5_temp",
+        "vav_zone6_airflow",
+        "vav_zone6_temp",
+        "vav_zone7_airflow",
+        "vav_zone7_temp",
+        "vav_zone8_airflow"
+      ]
+    }
+  }
+}

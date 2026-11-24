@@ -5,15 +5,15 @@
     "falsifying": {
       "n": 20,
       "error_topK_direct_hit": 1.0,
-      "error_topK_direct_mrr": 0.244,
-      "n_feasible_rank_distributions": 5,
+      "error_topK_direct_mrr": 0.252,
+      "n_feasible_rank_distributions": 8,
       "rank_support": [
-        2,
+        1,
         5
       ],
       "seed_path_hit_fraction_bounds": [
         0.0,
-        0.1
+        0.15
       ],
       "shap_integrated_direct_hit": 0.0,
       "contributor_path_required_bounds": [
@@ -26,19 +26,19 @@
     "modifying": {
       "n": 20,
       "error_topK_direct_hit": 1.0,
-      "error_topK_direct_mrr": 0.492,
-      "n_feasible_rank_distributions": 33,
+      "error_topK_direct_mrr": 0.5,
+      "n_feasible_rank_distributions": 38,
       "rank_support": [
         1,
         5
       ],
       "seed_path_hit_fraction_bounds": [
         0.25,
-        0.95
+        1.0
       ],
       "shap_integrated_direct_hit": 1.0,
       "contributor_path_required_bounds": [
-        0.05,
+        0.0,
         0.75
       ],
       "seed_forced_majority": false,
@@ -47,20 +47,20 @@
     "covert": {
       "n": 20,
       "error_topK_direct_hit": 0.95,
-      "error_topK_direct_mrr": 0.8,
-      "n_feasible_rank_distributions": 4,
+      "error_topK_direct_mrr": 0.95,
+      "n_feasible_rank_distributions": 1,
       "rank_support": [
         1,
-        4
+        1
       ],
       "seed_path_hit_fraction_bounds": [
-        0.75,
+        0.95,
         0.95
       ],
       "shap_integrated_direct_hit": 0.95,
       "contributor_path_required_bounds": [
         0.0,
-        0.2
+        0.0
       ],
       "seed_forced_majority": true,
       "seed_cannot_explain": false

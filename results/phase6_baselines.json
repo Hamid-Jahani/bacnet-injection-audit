@@ -1,23 +1,23 @@
 {
   "falsifying": {
     "PCA": 1.0,
-    "IsolationForest": 0.9759,
-    "OCSVM": 0.9891,
+    "IsolationForest": 0.9192,
+    "OCSVM": 0.9868,
     "DenseAE": 1.0,
     "TCN-AE": 1.0
   },
   "modifying": {
     "PCA": 1.0,
-    "IsolationForest": 0.9286,
+    "IsolationForest": 0.9707,
     "OCSVM": 1.0,
     "DenseAE": 1.0,
     "TCN-AE": 1.0
   },
   "covert": {
-    "PCA": 0.9905,
-    "IsolationForest": 0.9157,
-    "OCSVM": 0.9937,
-    "DenseAE": 0.9897,
+    "PCA": 0.9882,
+    "IsolationForest": 0.878,
+    "OCSVM": 0.9769,
+    "DenseAE": 0.9427,
     "TCN-AE": 1.0
   }
 }

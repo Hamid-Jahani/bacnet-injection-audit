@@ -48,21 +48,25 @@ def fig_dose_response(res_dir, dirs):
         return
     d = json.load(open(p))
     grid = d["grid"]
-    atts = list(d["attacks"])
-    fig, axes = plt.subplots(1, len(atts), figsize=(4.0 * len(atts), 3.2), sharey=True)
+    # the covert curve is a cross-capture transplant (confounded with its capture of origin),
+    # so the figure shows the two physical attacks only
+    atts = [a for a in d["attacks"] if a in ("falsifying", "modifying")]
+    fig, axes = plt.subplots(1, len(atts), figsize=(3.6 * len(atts), 2.9), sharey=True)
     for ax, a in zip(np.atleast_1d(axes), atts):
-        for det, curve in d["attacks"][a]["auc_by_severity"].items():
-            ax.plot(grid, curve, marker="o", ms=3, lw=1.4,
+        A = d["attacks"][a]
+        for det, curve in A["auc_by_severity"].items():
+            ax.plot(grid, curve, marker="o", ms=2.5, lw=1.3,
                     color=COLORS.get(det), label=LABEL.get(det, det))
+            lo, hi = A.get("auc_min_by_severity", {}).get(det), A.get("auc_max_by_severity", {}).get(det)
+            if lo and hi:
+                ax.fill_between(grid, lo, hi, color=COLORS.get(det), alpha=0.15, lw=0)
         ax.axhline(0.9, ls="--", lw=0.8, color="0.4")
         ax.axhline(0.5, ls=":", lw=0.8, color="0.6")
-        ax.set_title(a.capitalize())
+        ax.set_title(a.capitalize(), fontsize=9)
         ax.set_xlabel("attack severity $s$")
         ax.set_ylim(0.15, 1.03)
     np.atleast_1d(axes)[0].set_ylabel("ROC-AUC")
-    np.atleast_1d(axes)[0].legend(fontsize=7, loc="lower right", framealpha=0.9)
-    fig.suptitle("Detection vs attack strength: every detector is tied at $s{=}1$, "
-                 "and separates below it", fontsize=10)
+    np.atleast_1d(axes)[-1].legend(fontsize=6.5, loc="lower right", framealpha=0.9)
     fig.tight_layout()
     _save(fig, "fig_dose_response", dirs)
 
