@@ -67,13 +67,15 @@ def tost_paired(diff: np.ndarray, delta: float, alpha: float = 0.05) -> dict:
 
 def main() -> None:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--results", default="results/phase7_multiseed.json")
+    ap.add_argument("--results", default=None, help="default <results_dir>/phase7_multiseed.json")
     ap.add_argument("--margins", type=float, nargs="*", default=DEFAULT_MARGINS)
     ap.add_argument("--reference", default="TCN-AE")
-    ap.add_argument("--out", default="results/phase11_equivalence.json")
-    ap.add_argument("--config", default=None,
-                    help="accepted so run_all can forward it uniformly; the\n                          default paths below are already repo-relative")
+    ap.add_argument("--out", default=None, help="default <results_dir>/phase11_equivalence.json")
+    ap.add_argument("--config", default=None, help="config whose results_dir sets the default paths")
     args = ap.parse_args()
+    from src.config import results_path
+    args.results = args.results or results_path("phase7_multiseed.json", args.config)
+    args.out = args.out or results_path("phase11_equivalence.json", args.config)
 
     blob = json.load(open(args.results))
     raw = blob["raw_auc"]

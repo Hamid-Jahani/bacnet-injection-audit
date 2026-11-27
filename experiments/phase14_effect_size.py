@@ -380,18 +380,23 @@ def read_phase8(results_dir: str, name: str = "phase8_doseresponse") -> dict | N
     p = Path(results_dir) / f"{name}.json"
     if not p.exists():
         return None
+    from src.config import PROJECT_ROOT
+    try:  # record a repository-relative path, never the machine's absolute one
+        shown = p.resolve().relative_to(PROJECT_ROOT).as_posix()
+    except ValueError:
+        shown = p.name
     try:
         with open(p) as f:
             d = json.load(f)
         # phase 8 retrains the TCN-AE per seed by default; its TCN-AE thresholds are then
         # those of retrained models, not of the published model scored here
-        return {"path": str(p), "grid": d["grid"], "mode": d.get("mode"),
+        return {"path": shown, "grid": d["grid"], "mode": d.get("mode"),
                 "retrain": d.get("retrain"), "seeds": d.get("seeds"), "attacks": {
             a: {"auc_by_severity": v.get("auc_by_severity", {}),
                 "detection_threshold": v.get("detection_threshold", {})}
             for a, v in d.get("attacks", {}).items()}}
     except Exception as e:  # unreadable or schema drift: report and fall back
-        return {"path": str(p), "error": repr(e)}
+        return {"path": shown, "error": repr(e)}
 
 
 def D_at(ctx: Context, attack: str, s: float, seeds: list[int], pool: np.ndarray) -> dict:

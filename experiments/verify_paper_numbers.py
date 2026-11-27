@@ -91,6 +91,10 @@ def main() -> None:
         print("\n".join(sorted(set(fails))))
         print(f"\nFAILED ({len(set(fails))} problems)")
         raise SystemExit(1)
+    if not sources:
+        print(f"OK: {len(defined)} generated macros in {gen} are current. No manuscript sources "
+              f"under {tex}: checks 2-4 need them (pass --tex <manuscript dir>)")
+        return
     print(f"OK: {len(defined)} generated macros, {len(sources)} source files, all checks pass")
 
 

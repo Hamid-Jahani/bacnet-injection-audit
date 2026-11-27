@@ -28,7 +28,7 @@ CHECKS = [f"C{i}" for i in range(1, 11)]
 
 
 def is_preprint(venue: str) -> bool:
-    """Preprint = no peer-reviewed version located (the coder's venue record says so). A
+    """Preprint = no peer-reviewed version located (the coded venue record says so). A
     paper read as an arXiv copy of a journal/proceedings/accepted paper is peer-reviewed."""
     v = venue.lower()
     return "not peer" in v or "no peer-reviewed venue" in v

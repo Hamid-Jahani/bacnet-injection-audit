@@ -59,6 +59,12 @@ def load_config(path: str | Path = DEFAULT_CONFIG) -> dict:
     return cfg
 
 
+def results_path(name: str, config: str | Path | None = None) -> str:
+    """Default location of a result file, <results_dir>/<name> (honours BACNET_RESULTS_DIR)."""
+    cfg = load_config(config) if config else load_config()
+    return str(Path(cfg["paths"]["results_dir"]) / name)
+
+
 def get_device(cfg: dict | None = None) -> str:
     """Torch device for training and scoring ("cpu" unless overridden)."""
     dev = os.environ.get("BACNET_DEVICE") or (cfg or {}).get("device", "cpu")

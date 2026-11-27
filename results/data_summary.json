@@ -1,0 +1,13 @@
+{
+ "normal_traffic_h": 6.433333333333334,
+ "normal_span_h": 16.183333333333334,
+ "normal_gaps_s": [
+  5040.0,
+  30120.0
+ ],
+ "shift_new_days": [
+  "Tuesday",
+  "Thursday",
+  "Saturday"
+ ]
+}

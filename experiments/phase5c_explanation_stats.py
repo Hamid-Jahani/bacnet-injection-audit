@@ -132,13 +132,17 @@ def exact_contrasts_from_hits(hits_path: str, alpha: float = ALPHA) -> dict:
 
 def main() -> None:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--results", default="results/phase5_injected_explanation.json")
-    ap.add_argument("--hits", default="results/phase5_hits.json",
-                    help="per-window indicators from phase5b; enables exact (not bounded) McNemar")
-    ap.add_argument("--out", default="results/phase5c_explanation_stats.json")
-    ap.add_argument("--config", default=None,
-                    help="accepted so run_all can forward it uniformly; the\n                          default paths below are already repo-relative")
+    ap.add_argument("--results", default=None, help="default <results_dir>/phase5_injected_explanation.json")
+    ap.add_argument("--hits", default=None,
+                    help="per-window indicators from phase5b (default <results_dir>/phase5_hits.json); "
+                         "enables exact (not bounded) McNemar")
+    ap.add_argument("--out", default=None, help="default <results_dir>/phase5c_explanation_stats.json")
+    ap.add_argument("--config", default=None, help="config whose results_dir sets the default paths")
     args = ap.parse_args()
+    from src.config import results_path
+    args.results = args.results or results_path("phase5_injected_explanation.json", args.config)
+    args.hits = args.hits or results_path("phase5_hits.json", args.config)
+    args.out = args.out or results_path("phase5c_explanation_stats.json", args.config)
 
     res = json.load(open(args.results))
     out: dict = {"alpha": ALPHA, "intervals": {}, "contrasts": {}}

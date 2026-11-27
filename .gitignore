@@ -5,21 +5,18 @@ __pycache__/
 *.egg-info/
 .pytest_cache/
 
-# Committed (small, reproducibility-critical): data/processed (features+labels),
-# results/ (model, scaler, error cache, metrics json, figures).
-# NOT committed: 3.9 GB raw pcaps, and the large per-packet interim parquet
-# (regenerable; kept on disk and reused via idempotent extraction -> no rerun).
+# The BACnet dataset is not redistributed: data/ (raw pcaps, the Kaggle archive, interim and
+# processed features) is never committed. Checksums of the six captures: data_SHA256SUMS.txt.
+/data/
 *.pcap
-data/interim/
+*.pcapng
+*.zip
 
-# Source documents (inputs; persist on disk, not committed)
+# Source documents
 *.pdf
 *.docx
 
-# Raw dataset (referenced in place, not committed)
-/​BacNet/
-
-# Paper build
+# LaTeX build products
 paper/*.aux
 paper/*.log
 paper/*.out
@@ -28,16 +25,19 @@ paper/*.blg
 paper/*.fls
 paper/*.fdb_latexmk
 paper/*.synctex.gz
-paper/sn-template/
+paper/*.spl
+
+# Schematics drawn by make_schematics that the article does not use
+paper/figures/fig_threat.png
+paper/figures/fig_tcn_arch.png
+paper/figures/fig_residual.png
+paper/figures/fig_dilated.png
 
 # OS
 Thumbs.db
 .DS_Store
-paper/*.spl
 
-# Local-only result archives (not part of the public release)
-results/_stale_pre_canonical/
-results/_published_backup/
-dev_results/
+# Local working folders
+results/_local/
 results/_run1/
 results/cache/

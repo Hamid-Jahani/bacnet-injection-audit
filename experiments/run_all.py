@@ -86,10 +86,13 @@ def main() -> None:
         run("experiments.phase15_shape_location", "--jobs", jobs, config=args.config)
         run("experiments.phase16_signature_fidelity", config=args.config)
 
+    run("experiments.make_survey_stats", config=args.config)     # survey prevalence (coded data in results/)
     run("experiments.make_figures", config=args.config)
     run("experiments.make_audit_figures", config=args.config)
+    run("experiments.make_revision_figures", config=args.config)  # fig_leakage, fig_covert_observability
+    run("experiments.make_schematics")                            # fig_network (and the other schematics)
     run("experiments.make_tables", config=args.config)           # paper/generated/*.tex from JSON
-    run("experiments.verify_paper_numbers", config=args.config)  # fails loudly on any mismatch
+    run("experiments.verify_paper_numbers", config=args.config)  # generated files current (+ manuscript with --tex)
     print("\n=== pipeline complete; artifacts under data/ and results/ ===")
 
 

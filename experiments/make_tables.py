@@ -96,6 +96,56 @@ def thr_disp(s: dict) -> str:
 
 
 # ------------------------------------------------------------------ sections
+SUMMARY_FILE = "data_summary.json"
+_SUMMARY: dict | None = None
+
+
+def capture_summary(res: Path, cfg: dict) -> dict:
+    """The few numbers that need the dataset itself (benign-capture extent and gaps, weekdays
+    new to the adaptation split). Computed from data/processed when it is present; otherwise
+    read from results/data_summary.json, which a run with the data writes, so that every
+    manuscript number can be regenerated from a clone without the dataset."""
+    global _SUMMARY
+    if _SUMMARY is not None:
+        return _SUMMARY
+    lp = Path(cfg["paths"]["processed_dir"]) / "Normal-traffic.labeled.parquet"
+    if not lp.exists():
+        p = res / SUMMARY_FILE
+        _SUMMARY = json.loads(p.read_text(encoding="utf-8")) if p.exists() else {}
+        _SUMMARY["_computed"] = False
+        return _SUMMARY
+    import datetime as dt
+    import polars as pl
+    from src.models.dataset import load_labeled
+    stride, w = cfg["windowing"]["stride_s"], cfg["windowing"]["window_s"]
+    ws = np.sort(pl.read_parquet(lp, columns=["_window_start"])["_window_start"]
+                 .cast(pl.Float64).to_numpy())
+    d = np.diff(ws)
+    runs = np.split(ws, np.where(d > 1.5 * stride)[0] + 1)
+    s: dict = {
+        "normal_traffic_h": float(sum((r[-1] - r[0] + w) for r in runs) / 3600),
+        "normal_span_h": float((ws[-1] + w - ws[0]) / 3600),
+        "normal_gaps_s": [float(g) for g in d[d > 1.5 * stride] - stride],
+    }
+    # weekdays present in the evaluation half but absent from the adaptation half
+    days: set[str] = set()
+    for stem in CAP_MAC:
+        try:
+            df = load_labeled(stem, cfg["paths"]["processed_dir"]).filter(pl.col("attack_type") == "normal")
+        except Exception:
+            continue
+        cw = df["_window_start"].cast(pl.Float64).to_numpy()
+        # the phase-12 benign segment is the longest contiguous run (the stray window 0 is excluded)
+        seg = max(np.split(cw, np.where(np.diff(cw) > 1.5 * stride)[0] + 1), key=len)
+        h = len(seg) // 2
+        wd = lambda a: {dt.datetime.fromtimestamp(x, dt.timezone.utc).strftime("%A") for x in a}
+        days |= wd(seg[h:]) - wd(seg[:h])
+    order = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"]
+    s["shift_new_days"] = [x for x in order if x in days]
+    _SUMMARY = {**s, "_computed": True}
+    return _SUMMARY
+
+
 def data_numbers(o: Out, res: Path, cfg: dict) -> None:
     p4 = load(res, "phase4_detection")
     o.m("nSeeds", str(len(cfg["seeds"])))
@@ -103,19 +153,12 @@ def data_numbers(o: Out, res: Path, cfg: dict) -> None:
     p8 = load(res, "phase8_doseresponse")
     if p8:
         o.m("nTestOn", str(p8["attacks"]["falsifying"]["n_windows"]))
-    lp = Path(cfg["paths"]["processed_dir"]) / "Normal-traffic.labeled.parquet"
-    if lp.exists():
-        import polars as pl
-        ws = np.sort(pl.read_parquet(lp, columns=["_window_start"])["_window_start"]
-                     .cast(pl.Float64).to_numpy())
-        stride, w = cfg["windowing"]["stride_s"], cfg["windowing"]["window_s"]
-        d = np.diff(ws)
-        gaps = d[d > 1.5 * stride]
-        runs = np.split(ws, np.where(d > 1.5 * stride)[0] + 1)
-        traffic_h = sum((r[-1] - r[0] + w) for r in runs) / 3600
-        o.m("capNormalTrafficH", f3(traffic_h, 1))
-        o.m("capNormalSpanWinH", f3((ws[-1] + w - ws[0]) / 3600, 1))
-        gtxt = [f"{g / 60:.0f}\\,min" if g < 3600 else f"{g / 3600:.1f}\\,h" for g in gaps - stride]
+    cs = capture_summary(res, cfg)
+    if "normal_traffic_h" in cs:
+        gaps = cs["normal_gaps_s"]
+        o.m("capNormalTrafficH", f3(cs["normal_traffic_h"], 1))
+        o.m("capNormalSpanWinH", f3(cs["normal_span_h"], 1))
+        gtxt = [f"{g / 60:.0f}\\,min" if g < 3600 else f"{g / 3600:.1f}\\,h" for g in gaps]
         o.m("capNormalGaps", " and ".join(gtxt))
         o.m("capNormalNgaps", str(len(gaps)))
     th = res / "model" / "training_history.json"
@@ -833,26 +876,8 @@ def review_fixes(o: Out, res: Path, cfg: dict) -> None:
     if d12:
         o.m("nModelSeeds", str(len(d12["model_seeds"]) if isinstance(d12["model_seeds"], list) else d12["model_seeds"]))
     # weekdays present in the evaluation half but absent from the adaptation half
-    import datetime as dt
-    import polars as pl
-    from src.models.dataset import load_labeled
-    days = set()
-    for stem in CAP_MAC:
-        try:
-            df = load_labeled(stem, cfg["paths"]["processed_dir"]).filter(pl.col("attack_type") == "normal")
-        except Exception:
-            continue
-        ws = df["_window_start"].cast(pl.Float64).to_numpy()
-        # the phase-12 benign segment is the longest contiguous run (the stray window 0 is excluded)
-        brk = np.where(np.diff(ws) > 1.5 * cfg["windowing"]["stride_s"])[0] + 1
-        runs = np.split(ws, brk)
-        seg = max(runs, key=len)
-        h = len(seg) // 2
-        wd = lambda a: {dt.datetime.fromtimestamp(x, dt.timezone.utc).strftime("%A") for x in a}
-        days |= wd(seg[h:]) - wd(seg[:h])
-    if days:
-        order = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"]
-        dd = [x for x in order if x in days]
+    dd = capture_summary(res, cfg).get("shift_new_days") or []
+    if dd:
         o.m("shiftNewDays", ", ".join(dd[:-1]) + (" and " if len(dd) > 1 else "") + dd[-1])
     # supplementary: feature factorial per capture
     f12 = load(res, "phase12b_feature_factorial")
@@ -900,6 +925,14 @@ def main() -> None:
     o = Out(out_dir)
     for fn in SECTIONS:
         fn(o, res, cfg) if fn in (data_numbers, review_fixes) else fn(o, res)
+    cs = capture_summary(res, cfg)
+    if not cs.get("_computed") and "normal_traffic_h" not in cs:
+        print(f"WARNING: no data/processed and no results/{SUMMARY_FILE}: the capture-extent "
+              "macros (capNormal*, shiftNewDays) are omitted")
+    elif cs.get("_computed") and not args.check:
+        (res / SUMMARY_FILE).write_text(
+            json.dumps({k: v for k, v in cs.items() if not k.startswith("_")}, indent=1) + "\n",
+            encoding="utf-8")
     files = o.render()
     if args.check:
         stale = [n for n, t in files.items()

@@ -67,13 +67,16 @@ def seed_hit_bounds(sols: list[tuple], n: int, top_m: int) -> tuple[float, float
 
 def main() -> None:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--results", default="results/phase5_injected_explanation.json")
-    ap.add_argument("--config", default="configs/default.yaml")
-    ap.add_argument("--out", default="results/phase5d_integrated_shap_audit.json")
+    ap.add_argument("--results", default=None, help="default <results_dir>/phase5_injected_explanation.json")
+    ap.add_argument("--config", default=None, help="default configs/default.yaml")
+    ap.add_argument("--out", default=None, help="default <results_dir>/phase5d_integrated_shap_audit.json")
     args = ap.parse_args()
+    from src.config import DEFAULT_CONFIG, results_path
+    args.results = args.results or results_path("phase5_injected_explanation.json", args.config)
+    args.out = args.out or results_path("phase5d_integrated_shap_audit.json", args.config)
 
     res = json.load(open(args.results))
-    cfg_txt = Path(args.config).read_text(encoding="utf-8")
+    cfg_txt = Path(args.config or DEFAULT_CONFIG).read_text(encoding="utf-8")
     top_m = int(next(l for l in cfg_txt.splitlines()
                      if l.strip().startswith("top_m_error_features")).split(":")[1].split("#")[0])
     k = int(next(l for l in cfg_txt.splitlines()

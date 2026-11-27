@@ -1,0 +1,6 @@
+# Text files are stored with LF, so reruns compare clean on every platform
+* text=auto
+# sha256sum -c needs LF line endings on every platform
+data_SHA256SUMS.txt text eol=lf
+# the provenance blocks record the SHA-256 of the LF config file
+configs/*.yaml text eol=lf

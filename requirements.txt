@@ -15,7 +15,8 @@ torch
 # attributions do not depend on that default, but the pin keeps the published numbers exactly
 # reproducible.
 shap==0.52.*
-lime
+joblib
+threadpoolctl
 
 # Test
 pytest
