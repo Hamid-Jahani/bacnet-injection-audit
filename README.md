@@ -47,8 +47,9 @@ manuscript prints (`paper/generated/`) from the result files in `results/`.
 S. A. Moosavi, M. Asgari, S. R. Kamel, *Developing a comprehensive BACnet attack dataset:
 A step towards improved cybersecurity in building automation systems*, Data in Brief 57
 (2024) 111192, <https://doi.org/10.1016/j.dib.2024.111192>. The captures (six pcap files,
-4.2 GB) are published on Kaggle as "BACnet network dataset" (version 3,
-<https://www.kaggle.com/datasets/amirhousein/bacnet-network-dataset>). The Kaggle record
+4.2 GB) are published on Kaggle as "BACnet network dataset", at the link given in the article
+(<https://www.kaggle.com/datasets/78eb45aeaac481853135d90738672111e46fe2a4ce653573e8856fc920f3da68>);
+`data_SHA256SUMS.txt` identifies the exact files used here. The Kaggle record
 states no licence, so the captures are **not redistributed here**; obtain them from Kaggle
 under Kaggle's terms. The values replayed in the captures come from C. Miller's *Large
 Building Management System Time-Series Data* (Kaggle, CC BY-SA 3.0).

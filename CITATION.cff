@@ -52,8 +52,7 @@ references:
     authors:
       - family-names: Moosavi
         given-names: Seyed Amirhossein
-    version: "3"
-    url: "https://www.kaggle.com/datasets/amirhousein/bacnet-network-dataset"
+    url: "https://www.kaggle.com/datasets/78eb45aeaac481853135d90738672111e46fe2a4ce653573e8856fc920f3da68"
     year: 2024
   - type: data
     title: "Large Building Management System Time-Series Data"
