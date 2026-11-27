@@ -1,8 +1,14 @@
 # When injection benchmarks saturate — code and results
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24583631.svg)](https://doi.org/10.5281/zenodo.24583631)
+
 Code, configuration and results for the article *When Injection Benchmarks Saturate:
 Diagnosing and Repairing the Evaluation of Explainable BACnet Intrusion Detection*
 (International Journal of Critical Infrastructure Protection, under review).
+
+Release v1.0.0, the version the article cites, is archived on Zenodo as
+[doi:10.5281/zenodo.24583631](https://doi.org/10.5281/zenodo.24583631); all versions:
+[doi:10.5281/zenodo.24583630](https://doi.org/10.5281/zenodo.24583630).
 
 The repository audits how an unsupervised BACnet intrusion detector is evaluated. The
 detector itself — windowed features, a TCN autoencoder, a multivariate CUSUM chart on its

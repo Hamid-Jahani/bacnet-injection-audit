@@ -7,6 +7,14 @@ authors:
     given-names: Hamid
     affiliation: "Tarbiat Modares University"
 repository-code: "https://github.com/Hamid-Jahani/bacnet-injection-audit"
+doi: "10.5281/zenodo.24583630"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.24583630"
+    description: "Zenodo archive, all versions"
+  - type: doi
+    value: "10.5281/zenodo.24583631"
+    description: "Zenodo archive of release v1.0.0, cited in the article"
 license: MIT
 version: "1.0.0"
 date-released: "2026-11-27"
